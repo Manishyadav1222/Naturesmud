@@ -504,6 +504,7 @@ async function main() {
     'products/nm-blueberry-purple.jpeg',
     'products/nm-blueberry-shoot.jpeg',
     'products/dried-mix-berries-clean.jpg',
+    'products/dried-mix-berries-bowl.jpg',
     'products/kiwi-chips-detail-2k.jpg',
     'products/daraz/coconut-oil-180ml-white-hero.jpg',
     'products/daraz/coconut-oil-180ml-ingredients.jpg',

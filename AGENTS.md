@@ -15,3 +15,4 @@
 - **Himalayan Pink Salt (`himalayan-pink-salt`)**: Net weight is **200 GM**. All gallery photos must show **200GM** jars, never 100GM.
 - **Extra Virgin Coconut Oil 180ml (`virgin-coconut-oil-180ml`)**: Must only display **180ml** bottle photos, never 500ml bottle photos.
 - **Kiwi Chips (`kiwi-chips`)**: Only display authentic dehydrated kiwi chip imagery (never cranberries or mixed fruit photos).
+- **Dried Mix Berries (`dried-mix-berries`)**: Only display authentic mixed-berry imagery (never Dried Cranberries jar photos such as `cranberries-yogurt-splash.jpg` or `sprinkling-cranberries-yogurt.jpg`).

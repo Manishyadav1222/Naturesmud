@@ -256,8 +256,8 @@ export default function BlogPostClient({
       raw.push(
         '/products/posters/kiwi-chips-mountain-snack-2k.jpg',
         '/products/kiwi-chips.jpg',
-        '/images/recipes/cranberries-yogurt-splash.jpg',
-        '/images/blog/fresh-vs-dried-fruits-weight-loss.jpg',
+        '/products/kiwi-chips-detail-2k.jpg',
+        '/images/recipes/kiwi-chips-tiffin-crunch.jpg',
         '/images/combos/healthy-snack-powder-combo.jpg'
       );
     }
@@ -272,10 +272,9 @@ export default function BlogPostClient({
     }
     if (slugLower.includes('mix-berries') || slugLower.includes('mixed-berries')) {
       raw.push(
-        '/products/dried-mix-berries.jpg',
+        '/products/dried-mix-berries-clean.jpg',
+        '/products/dried-mix-berries-bowl.jpg',
         '/images/recipes/dried-mix-berries-parfait-bowl.jpg',
-        '/images/recipes/cranberries-yogurt-splash.jpg',
-        '/images/blog/diabetes-low-gi-berries-avocado-almonds.jpg',
         '/images/combos/healthy-snack-powder-combo.jpg'
       );
     }

@@ -756,8 +756,7 @@ export const recipes: ExtendedRecipe[] = [
       "dried-cranberries",
       "dehydrated-papaya"
     ]
-  }
-,
+  },
   {
     "id": "r-banana-powder-weaning-lito",
     "slug": "banana-powder-baby-weaning-lito-6-months-recipe",
@@ -1372,7 +1371,7 @@ export const recipes: ExtendedRecipe[] = [
     "metaTitle": "Gym Pre-Cardio Kiwi Chips & Chia Yogurt Bowl | NaturesMud Nepal",
     "metaDescription": "Light, fast-digesting 3-minute pre-run/pre-gym bowl with tangy Kiwi Chips (Rs. 550), hydrated Chia Seeds, and protein curd—zero heaviness.",
     "excerpt": "Naturally rich in fast fruit carbs, potassium, and actinidin enzyme to settle stomach heaviness before morning runs, cycling, or HIIT sessions.",
-    "image": "/images/recipes/cranberries-yogurt-splash.jpg",
+    "image": "/images/recipes/kiwi-chips-tiffin-crunch.jpg",
     "category": "Fitness & Gym",
     "prepTime": 5,
     "cookTime": 0,
@@ -1448,7 +1447,7 @@ export const recipes: ExtendedRecipe[] = [
     "title": "5-Berry Antioxidant Dahi & Chia Morning Breakfast Bowl",
     "metaTitle": "Dried Mix Berries & Chia Dahi Breakfast Bowl Recipe | NaturesMud",
     "metaDescription": "Wholesome 4-minute morning bowl combining NaturesMud Dried Mix Berries (Rs. 650), soaked Chia Seeds, fresh Nepali dahi, and natural Dates Powder.",
-    "excerpt": "Five colorful berries meet omega-rich chia seeds and creamy dahi for a gut-friendly, 0%-white-sugar morning routine ready in 4 minutes.",
+    "excerpt": "Five colorful berries meet omega-rich chia seeds and creamy dahi for a gut-friendly morning routine ready in 4 minutes.",
     "image": "/images/recipes/dried-mix-berries-parfait-bowl.jpg",
     "category": "Breakfast",
     "prepTime": 4,
@@ -1471,8 +1470,7 @@ export const recipes: ExtendedRecipe[] = [
     "tags": [
       "dried mix berries yogurt bowl",
       "antioxidant breakfast nepal",
-      "chia berry bowl kathmandu",
-      "sugar free dahi oats"
+      "chia berry bowl kathmandu"
     ],
     "featured": true,
     "productSlugs": [
@@ -1489,7 +1487,7 @@ export const recipes: ExtendedRecipe[] = [
     "metaTitle": "Mothers Dried Mix Berries & Seed Trail Mix Recipe | NaturesMud",
     "metaDescription": "Antioxidant afternoon energy jar for expectant and nursing mothers in Nepal combining Dried Mix Berries (Rs. 650), Pumpkin Seeds, Almonds & Makhana.",
     "excerpt": "Tangy Vitamin C berries paired alongside zinc-rich pumpkin seeds and whole almonds for busy mothers needing clean, sustained afternoon nourishment.",
-    "image": "/products/dried-mix-berries.jpg",
+    "image": "/products/dried-mix-berries-clean.jpg",
     "category": "Mother Care",
     "prepTime": 3,
     "cookTime": 0,
@@ -1505,13 +1503,12 @@ export const recipes: ExtendedRecipe[] = [
     "instructions": [
       "Combine Dried Mix Berries, raw Pumpkin Seeds, Raw Almonds, and crunchy roasted Makhana in an airtight glass jar.",
       "Shake gently so the tangy strawberries, blueberries, raspberries, blackberries, and cranberries distribute evenly.",
-      "Keep on your bedside or work desk for a zero-sugar 30g snack handful between meals."
+      "Keep on your bedside or work desk for a wholesome 30g snack handful between meals."
     ],
     "tags": [
       "mothers healthy trail mix nepal",
       "pregnancy berry nut mix",
-      "dried mix berries mothers",
-      "sugar free dry fruit mix"
+      "dried mix berries mothers"
     ],
     "featured": true,
     "productSlugs": [
@@ -1528,7 +1525,7 @@ export const recipes: ExtendedRecipe[] = [
     "metaTitle": "Post-Workout Dried Mix Berries Smoothie Recipe | NaturesMud Nepal",
     "metaDescription": "Blend a rich antioxidant gym recovery shake using NaturesMud Dried Mix Berries (Rs. 650), Banana Powder, and soaked Raw Almonds in 3 minutes.",
     "excerpt": "Replenish muscle glycogen and fight training oxidative stress with real dehydrated strawberries, blueberries, raspberries & potassium-rich banana.",
-    "image": "/images/recipes/sprinkling-cranberries-yogurt.jpg",
+    "image": "/products/dried-mix-berries-bowl.jpg",
     "category": "Fitness & Gym",
     "prepTime": 3,
     "cookTime": 0,
@@ -1564,11 +1561,11 @@ export const recipes: ExtendedRecipe[] = [
   {
     "id": "r-mix-berries-kids-pancakes",
     "slug": "dried-mix-berries-kids-oats-pancakes-no-sugar-nepal",
-    "title": "Kids No-Sugar Berry Burst Whole-Wheat & Oat Pancakes",
+    "title": "Kids Whole-Berry Burst Whole-Wheat & Oat Pancakes",
     "metaTitle": "Kids Dried Mix Berries Oats Pancakes Recipe | NaturesMud Nepal",
-    "metaDescription": "Fluffy school-tiffin pancakes studded with NaturesMud Dried Mix Berries (Rs. 650) and naturally sweetened with Dates Powder — 0% white sugar.",
+    "metaDescription": "Fluffy school-tiffin pancakes studded with NaturesMud Dried Mix Berries (Rs. 650) and naturally sweetened with Dates Powder.",
     "excerpt": "Soft, naturally colorful berry pancakes made with whole wheat, oats, and Dates Powder so kids enjoy real strawberries & blueberries in every bite.",
-    "image": "/images/blog/diabetes-low-gi-berries-avocado-almonds.jpg",
+    "image": "/products/dried-mix-berries-bowl.jpg",
     "category": "Kids & Tiffin",
     "prepTime": 5,
     "cookTime": 8,
@@ -1589,7 +1586,6 @@ export const recipes: ExtendedRecipe[] = [
     ],
     "tags": [
       "kids berry pancakes nepal",
-      "no sugar school tiffin pancakes",
       "dried mix berries kids recipe",
       "healthy breakfast kathmandu"
     ],

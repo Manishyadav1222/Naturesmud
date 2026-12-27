@@ -416,16 +416,16 @@ const COMPACT_SPECS: CompactSpec[] = [
     vblogSlug: 'dried-mix-berries-video-blog-parfait-bowl-script-recipe',
     heroImage: '/images/recipes/dried-mix-berries-parfait-bowl.jpg',
     stepImages: [
-      '/products/dried-mix-berries.jpg',
-      '/images/recipes/sprinkling-cranberries-yogurt.jpg',
-      '/images/recipes/cranberries-yogurt-splash.jpg',
+      '/products/dried-mix-berries-clean.jpg',
+      '/products/dried-mix-berries-bowl.jpg',
+      '/images/recipes/dried-mix-berries-parfait-bowl.jpg',
       '/images/recipes/dried-mix-berries-parfait-bowl.jpg',
     ],
     signatureRatio: '2 tbsp (25g) Dried Mix Berries + 150g Greek Yogurt + 1 tbsp Chia Gel',
     creatorResearchSummary:
-      'Layering whole dehydrated strawberries, blueberries, raspberries, blackberries & cranberries directly into chilled yogurt for 10 minutes lets natural fruit acids hydrate and stain the yogurt ruby without added jam sugar.',
-    hookEn: 'Five real berries in one glass jar — 0% cane sugar syrup, 100% cafe-grade parfait crunch.',
-    hookNp: 'चिनी र रङ बिना ५ थरी बेरीको स्वादिष्ट दही चिया पार्फे २ मिनेटमै तयार!',
+      'Layering whole dehydrated strawberries, blueberries, raspberries, blackberries & cranberries directly into chilled yogurt for 10 minutes lets natural fruit acids hydrate and stain the yogurt ruby.',
+    hookEn: 'Five real berries in one glass jar — 100% cafe-grade parfait crunch with zero preservatives.',
+    hookNp: 'कृत्रिम रङ बिना ५ थरी बेरीको स्वादिष्ट दही चिया पार्फे २ मिनेटमै तयार!',
     stepTitles: ['Prepare Base Chia-Yogurt Swirl', 'Chop Larger Berries & Layer', 'Toast Nuts / Seeds for Crunch', 'Swirl & Rest 5 Minutes'],
     stepDetails: [
       'Whisk 150g thick Greek yogurt or Nepali juju dhau style curd with 1 tbsp pre-soaked Chia Seeds and 1 tsp Dates Powder.',

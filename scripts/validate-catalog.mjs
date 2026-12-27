@@ -139,6 +139,13 @@ products.forEach((p, index) => {
       }
     });
   }
+  if (p.slug === 'dried-mix-berries' && Array.isArray(p.images)) {
+    p.images.forEach((img) => {
+      if (/cranberr|diabetes-low-gi-berries-avocado-almonds/i.test(img)) {
+        errors.push(`${prefix} Dried Mix Berries gallery contains wrong image: "${img}"`);
+      }
+    });
+  }
   if (['pure-himalayan-black-salt-bire-noon', 'himalayan-pink-salt'].includes(p.slug) && String(p.weight).trim().toUpperCase() !== '200 GM') {
     errors.push(`${prefix} Salt product must be "200 GM", found "${p.weight}"`);
   }

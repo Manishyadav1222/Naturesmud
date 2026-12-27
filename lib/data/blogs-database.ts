@@ -16074,7 +16074,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
     "galleryImages": [
       "/products/posters/kiwi-chips-mountain-snack-2k.jpg",
       "/products/kiwi-chips.jpg",
-      "/images/recipes/cranberries-yogurt-splash.jpg",
+      "/products/kiwi-chips-detail-2k.jpg",
       "/images/blog/fresh-vs-dried-fruits-weight-loss.jpg",
       "/images/combos/healthy-snack-powder-combo.jpg"
     ],
@@ -16096,7 +16096,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
       {
         "id": "kiwi-w3",
         "title": "Vitamin C Yogurt Parfait Bowl",
-        "url": "/images/recipes/cranberries-yogurt-splash.jpg",
+        "url": "/products/kiwi-chips-detail-2k.jpg",
         "quote": "Wholesome Clean Snacking for Kids & Active Mornings",
         "aspectRatio": "16:9"
       }
@@ -16165,7 +16165,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
       "- **School Kids Tiffin (4+ Years):** Pair 5 crisp slices with Dahi & Dates Powder via our [Kids 0%-Sugar Kiwi Chips & Almond Crunch Parfait](/recipes/kiwi-chips-kids-crunchy-school-tiffin-parfait-nepal) — soaking slices smooth for toddlers 12M+.",
       "- **Mothers Vitamin C Snack:** Combine tangy rings with Dried Cranberries and Walnuts in [Mothers Tangy Kiwi & Seed Trail Mix](/recipes/kiwi-chips-pregnant-mothers-tangy-vitamin-c-trail-mix).",
       "- **Pre-Cardio Gym Fuel:** Try our [Pre-Cardio Kiwi Chips & Chia Protein Bowl](/recipes/kiwi-chips-gym-pre-workout-cardio-fuel-curd-bowl) or [Kiwi & Bire Noon Digestive Detox Pitcher](/recipes/kiwi-chips-actinidin-digestive-herbal-detox-water).",
-      "![Fresh Yogurt Bowl Ready for Crunchy Kiwi Fruit Toppings](/images/recipes/cranberries-yogurt-splash.jpg)"
+      "![Fresh Yogurt Bowl Ready for Crunchy Kiwi Fruit Toppings](/products/kiwi-chips-detail-2k.jpg)"
     ],
     "contentNp": [
       "ताजा पहाडी किविलाई चिनी, कृत्रिम रङ र प्रिजर्भेटिभ बिना कम तापक्रममा सुकाएर तयार पारिएको [नेचर्समड किवि चिप्स (रु. ५५० / १०० ग्राम)](/products/kiwi-chips) बालबालिकाको टिफिन, जिम र आमाहरूको स्वस्थ स्न्याकको उत्कृष्ट विकल्प हो।",
@@ -16173,7 +16173,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
       "## टिफिन, जिम र पाचनका लागि उत्कृष्ट ३ रेसिपी",
       "- [बच्चाको टिफिन दही-किवि पार्फेट](/recipes/kiwi-chips-kids-crunchy-school-tiffin-parfait-nepal) (४ वर्षमुनिका बच्चालाई भिजाएर मात्र खुवाउनुहोस्)।",
       "- [आमाहरूको भिटामिन सी ट्रेल मिक्स](/recipes/kiwi-chips-pregnant-mothers-tangy-vitamin-c-trail-mix) र [पाचन डिटक्स पानी](/recipes/kiwi-chips-actinidin-digestive-herbal-detox-water)।",
-      "![दही र फलफूल बोल स्न्याक](/images/recipes/cranberries-yogurt-splash.jpg)"
+      "![दही र फलफूल बोल स्न्याक](/products/kiwi-chips-detail-2k.jpg)"
     ]
   },
   {
@@ -16621,9 +16621,8 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
     "image": "/products/dried-mix-berries-clean.jpg",
     "galleryImages": [
       "/products/dried-mix-berries-clean.jpg",
-      "/images/recipes/cranberries-yogurt-splash.jpg",
-      "/images/recipes/sprinkling-cranberries-yogurt.jpg",
-      "/images/blog/diabetes-low-gi-berries-avocado-almonds.jpg",
+      "/products/dried-mix-berries-bowl.jpg",
+      "/images/recipes/dried-mix-berries-parfait-bowl.jpg",
       "/images/combos/healthy-snack-powder-combo.jpg"
     ],
     "wallpapers": [
@@ -16637,7 +16636,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
       {
         "id": "mixberry-w2",
         "title": "Morning Dahi & Berry Antioxidant Bowl",
-        "url": "/images/recipes/cranberries-yogurt-splash.jpg",
+        "url": "/products/dried-mix-berries-bowl.jpg",
         "quote": "Daily Berry Polyphenols & Fiber — Rs. 650 / 100 GM",
         "aspectRatio": "16:9"
       }
@@ -16657,7 +16656,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
     "tags": [
       "dried mix berries nepal",
       "mixed berries price nepal",
-            "berry antioxidant bowl"
+      "berry antioxidant bowl"
     ],
     "tagsNp": [
       "मिक्स बेरी",
@@ -16705,16 +16704,16 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
       "- **Expectant & Nursing Mothers:** Pair Vitamin C berries with seeds & nuts via [Mothers Iron-Pairing Berry & Pumpkin Seed Trail Mix](/recipes/dried-mix-berries-mothers-iron-vitamin-c-trail-mix).",
       "- **Post-Workout Smoothie:** Blend with [Banana Powder](/products/banana-powder) and soaked almonds in our [Post-Workout Berry Recovery Smoothie](/recipes/dried-mix-berries-post-workout-gym-protein-smoothie).",
       "- **Kids Weekend Pancakes:** Stud whole-wheat batter with berries via [Kids Berry Burst Pancakes](/recipes/dried-mix-berries-kids-oats-pancakes-no-sugar-nepal) *(soak & puree smooth for toddlers under 4)*.",
-      "![Yogurt Parfait Bowl Topped with Gently Dried Berries](/images/recipes/cranberries-yogurt-splash.jpg)"
+      "![Yogurt Parfait Bowl Topped with Gently Dried Berries](/products/dried-mix-berries-bowl.jpg)"
     ],
     "contentNp": [
-      "स्ट्रबेरी, ब्लुबेरी, रास्पबेरी, ब्ल्याकबेरी र क्र्यानबेरी जस्ता पाँचै थरी सुपरबेरी एकै ठाउँमा पाउन अब महँगो ताजा बेरी बिग्रने चिन्ता गर्नुपर्दैन। [नेचर्समड सुकाएको मिक्स बेरी (रु. ६५० / १०० ग्राम सिसाको जार)](/products/dried-mix-berries) मा चिनी र प्रिजर्भेटिभ बिनाको शतप्रतिशत शुद्ध फलफूल पाइन्छ।",
+      "स्ट्रबेरी, ब्लुबेरी, रास्पबेरी, ब्ल्याकबेरी र क्र्यानबेरी जस्ता पाँचै थरी सुपरबेरी एकै ठाउँमा पाउन अब महँगो ताजा बेरी बिग्रने चिन्ता गर्नुपर्दैन। [नेचर्समड सुकाएको मिक्स बेरी (रु. ६५० / १०० ग्राम सिसाको जार)](/products/dried-mix-berries) मा प्रिजर्भेटिभ बिनाको शतप्रतिशत शुद्ध फलफूल पाइन्छ।",
       "![नेचर्समड सुकाएको मिक्स बेरी सिसाको जार र ताजा बेरीहरू](/products/dried-mix-berries-clean.jpg)",
       "## दैनिक भान्सामा प्रयोग गर्ने ४ सजिलो तरिका",
       "- **बिहानको दही र चिया बोल:** [दही र चिया सिड्स एन्टिअक्सिडेन्ट बोल](/recipes/dried-mix-berries-yogurt-chia-antioxidant-breakfast-bowl) मा १–२ चम्चा छर्केर खानुहोस्।",
       "- **आमाहरूको पौष्टिक खाजा:** [फर्सीको बिया र बदामसँगको बेरी ट्रेल मिक्स](/recipes/dried-mix-berries-mothers-iron-vitamin-c-trail-mix) तयार पार्नुहोस्।",
       "- **जिम र बालबालिका (४+ वर्ष):** [पोस्ट-वर्कआउट बेरी स्मूदी](/recipes/dried-mix-berries-post-workout-gym-protein-smoothie) वा [बच्चाको बेरी प्यानकेक](/recipes/dried-mix-berries-kids-oats-pancakes-no-sugar-nepal) मा प्रयोग गर्नुहोस्।",
-      "![दही र बेरी बोल खाजा](/images/recipes/cranberries-yogurt-splash.jpg)"
+      "![दही र बेरी बोल खाजा](/products/dried-mix-berries-bowl.jpg)"
     ]
   },
   {
@@ -16989,8 +16988,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
     "galleryImages": [
       "/images/recipes/dried-mix-berries-parfait-bowl.jpg",
       "/products/dried-mix-berries-clean.jpg",
-      "/images/recipes/sprinkling-cranberries-yogurt.jpg",
-      "/images/recipes/cranberries-yogurt-splash.jpg",
+      "/products/dried-mix-berries-bowl.jpg",
       "/images/lifestyle/naturesmud-refreshing-trio-jars.jpg"
     ],
     "wallpapers": [
@@ -17011,7 +17009,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
       {
         "id": "dried-mix-berries-vblog-w3",
         "title": "Dried Mix Berries — Toast Nuts / Seeds for Crunch",
-        "url": "/images/recipes/sprinkling-cranberries-yogurt.jpg",
+        "url": "/images/recipes/dried-mix-berries-parfait-bowl.jpg",
         "quote": "2 tbsp (25g) Dried Mix Berries + 150g Greek Yogurt + 1 tbsp Chia Gel · Rs. 650 / 100 GM",
         "aspectRatio": "1:1"
       }
@@ -17080,7 +17078,7 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
       "| Scene Window | Purpose | Spoken Script & Visual Direction |\n|---|---|---|\n| **0–3s Hook** | Thumb-stop contrast | [0–3s Visual Contrast Hook] Five real berries in one glass jar — 100% cafe-grade parfait crunch. Text on screen: \"2 tbsp (25g) Dried Mix Berries + 150g Greek Yogurt + 1 tbsp Chia Gel\" |\n| **3–12s Prep Ratio** | Tactile credibility | [3–12s Kitchen Ratio & Prep] Open the airtight NaturesMud Dried Mix Berries (100 GM) pack cleanly in window light. Execute \"Prepare Base Chia-Yogurt Swirl\" & \"Chop Larger Berries & Layer\" focusing on tactile sound (spoon whisk, pan hiss, or crisp snap): Roughly halve larger strawberries in NaturesMud Dried Mix Berries while keeping blueberries, raspberries, blackberries, and cranberries whole. |\n| **12–25s Hybrid Build** | DIY personalization | [12–25s Hybrid Dish & Genre Twist] \"Toast Nuts / Seeds for Crunch\" -> \"Swirl & Rest 5 Minutes\". Show a split-caption option bar so viewers know they can customize it their own way: Cafe Yogurt & Chia Parfait / Mothers & Trek Energy Trail Jar / Post-Workout Berry Protein Shake / Kids Berry Oat Pancakes. |\n| **25–35s CTA** | Pantry conversion | [25–35s Direct CTA] \"No messy hours of prep—just 100% pure single-ingredient Dried Mix Berries (Rs. 650 / 100 GM). Customize the full interactive recipe on naturesmud.com/recipes/dried-mix-berries-yogurt-chia-antioxidant-breakfast-bowl — 24h Kathmandu delivery & All-Nepal COD!\" |",
       "**4-Shot Camera Checklist:**\n- Shot 1 (0–3s): Tight close-up pouring/spooning Dried Mix Berries showing true natural color & texture.\n- Shot 2 (3–12s): Overhead process shot following ratio \"2 tbsp (25g) Dried Mix Berries + 150g Greek Yogurt + 1 tbsp Chia Gel\" (Chop Larger Berries & Layer).\n- Shot 3 (12–24s): Sizzle/swirl/crunch hero action + customizing garnish options (Cafe Yogurt & Chia Parfait vs Mothers & Trek Energy Trail Jar).\n- Shot 4 (24–35s): Finished plating alongside the NaturesMud Dried Mix Berries pack with overlay \"Rs. 650 · 100 GM\".",
       "## Visual Step-by-Step Guide (Follow & Customize)",
-      "### Step 1: Prepare Base Chia-Yogurt Swirl (2 min)\n- **Visual Cue:** `Silky chia-curd emulsion`\n- **Method:** Whisk 150g thick Greek yogurt or Nepali juju dhau style curd with 1 tbsp pre-soaked Chia Seeds and 1 tsp Dates Powder.\n![Dried Mix Berries Step 1: Prepare Base Chia-Yogurt Swirl](/products/dried-mix-berries-clean.jpg)\n\n### Step 2: Chop Larger Berries & Layer (1 min)\n- **Visual Cue:** `Jewel-tone berry mix`\n- **Method:** Roughly halve larger strawberries in NaturesMud Dried Mix Berries while keeping blueberries, raspberries, blackberries, and cranberries whole.\n![Dried Mix Berries Step 2: Chop Larger Berries & Layer](/images/recipes/sprinkling-cranberries-yogurt.jpg)\n\n### Step 3: Toast Nuts / Seeds for Crunch (1 min)\n- **Visual Cue:** `Nutty crunch contrast`\n- **Method:** Scatter toasted oats, pumpkin seeds, or slivered almonds over one half of the chilled bowl.\n![Dried Mix Berries Step 3: Toast Nuts / Seeds for Crunch](/images/recipes/cranberries-yogurt-splash.jpg)\n\n### Step 4: Swirl & Rest 5 Minutes (5 min rest)\n- **Visual Cue:** `Ruby marbled streaks`\n- **Method:** Let the berries sit 5 minutes in the cold yogurt so tart-sweet juices marble into purple streaks before scooping.\n![Dried Mix Berries Step 4: Swirl & Rest 5 Minutes](/images/recipes/dried-mix-berries-parfait-bowl.jpg)",
+      "### Step 1: Prepare Base Chia-Yogurt Swirl (2 min)\n- **Visual Cue:** `Silky chia-curd emulsion`\n- **Method:** Whisk 150g thick Greek yogurt or Nepali juju dhau style curd with 1 tbsp pre-soaked Chia Seeds and 1 tsp Dates Powder.\n![Dried Mix Berries Step 1: Prepare Base Chia-Yogurt Swirl](/products/dried-mix-berries-clean.jpg)\n\n### Step 2: Chop Larger Berries & Layer (1 min)\n- **Visual Cue:** `Jewel-tone berry mix`\n- **Method:** Roughly halve larger strawberries in NaturesMud Dried Mix Berries while keeping blueberries, raspberries, blackberries, and cranberries whole.\n![Dried Mix Berries Step 2: Chop Larger Berries & Layer](/images/recipes/dried-mix-berries-parfait-bowl.jpg)\n\n### Step 3: Toast Nuts / Seeds for Crunch (1 min)\n- **Visual Cue:** `Nutty crunch contrast`\n- **Method:** Scatter toasted oats, pumpkin seeds, or slivered almonds over one half of the chilled bowl.\n![Dried Mix Berries Step 3: Toast Nuts / Seeds for Crunch](/products/dried-mix-berries-bowl.jpg)\n\n### Step 4: Swirl & Rest 5 Minutes (5 min rest)\n- **Visual Cue:** `Ruby marbled streaks`\n- **Method:** Let the berries sit 5 minutes in the cold yogurt so tart-sweet juices marble into purple streaks before scooping.\n![Dried Mix Berries Step 4: Swirl & Rest 5 Minutes](/images/recipes/dried-mix-berries-parfait-bowl.jpg)",
       "## Make It Hybrid: 4 Ways to Customize It Yourself",
       "Instead of locking you into one rigid bowl or roti, pick any of the four chef-tested variations below — or use the **Interactive Hybrid Customizer** directly inside [Dried Mix Berries Interactive Recipe](/recipes/dried-mix-berries-yogurt-chia-antioxidant-breakfast-bowl) to scale servings (`1x / 2x / 4x`) and toggle extra pantry add-ons:\n\n| Style Mode & Genre | Base Swap | Liquid / Heat | Seasoning & Garnish | Best For |\n|---|---|---|---|---|\n| **Cafe Yogurt & Chia Parfait** (`Cafe & Superfood Bowls`) | 150g thick curd + 1 tbsp soaked chia + 2 tbsp Dried Mix Berries | Chilled bowl (5-min rest to release berry juice swirls) | 1 tsp Dates Powder + vanilla bean dash | Daily high-fiber probiotic breakfast with crisp tart-sweet berry pop |\n| **Mothers & Trek Energy Trail Jar** (`Tiffin & Mountain Crunch`) | 2 tbsp Dried Mix Berries + 2 tbsp Roasted Cashews + 1 tbsp Pumpkin Seeds | Dry pocket-ready mason jar snack (0 refrigeration needed) | Zero extra seasoning — sweet-tart berries balance creamy nuts | Maternal iron-Vitamin C snacking, office drawers & Annapurna/Langtang hikes |\n| **Post-Workout Berry Protein Shake** (`Gym & Performance Lab`) | 2.5 tbsp Dried Mix Berries (5-min warm water soak) + 1 scoop whey or 120g paneer/curd | High-speed blender with 250ml cold milk + ice | 1 tbsp rolled oats + 1/2 frozen banana | Antioxidant recovery smoothie that never bruises or spoils like fresh berries |\n| **Kids Berry Oat Pancakes** (`Baby & Family Care`) | Finely minced Dried Mix Berries + 1 cup oat batter + mashed banana | Low-medium greased pan 2 min/side | Pinch cinnamon · 0% white sugar | Colorful school tiffin pancakes (pediatric note: finely chop or puree berries for under-4s to prevent choking) |",
       "**Safe Serving & Purity Guidance:** Choking prevention note: serve whole dried fruits, crunchy chips, seeds, and whole nuts only to children aged 4+ years; for babies 6–12+ months (as advised by your pediatrician), soak until tender and puree or grind ultra-smooth.",
@@ -17092,9 +17090,9 @@ export const masterBlogCatalog: ExtendedBlogPost[] = [
       "## मुख्य भान्सा अनुपात: `2 tbsp (25g) Dried Mix Berries + 150g Greek Yogurt + 1 tbsp Chia Gel`",
       "Layering whole dehydrated strawberries, blueberries, raspberries, blackberries & cranberries directly into chilled yogurt for 10 minutes lets natural fruit acids hydrate and stain the yogurt ruby naturally.",
       "## ३५-सेकेन्ड परिष्कृत नेपाली भिडियो स्क्रिप्ट (Vlog Script)",
-      "- [०–३ सेकेन्ड हुक] चिनी र रङ बिना ५ थरी बेरीको स्वादिष्ट दही चिया पार्फे २ मिनेटमै तयार!\n- [३–१२ सेकेन्ड रेसियो र तयारी] NaturesMud को १००% शुद्ध सुकाएको मिक्स बेरी (५-बेरी मिश्रण) (100 GM, मूल्य Rs. 650) खोल्नुहोस् — 2 tbsp (25g) Dried Mix Berries + 150g Greek Yogurt + 1 tbsp Chia Gel।\n- [१२–२५ सेकेन्ड हाइब्रिड रेसिपी] घरमै मनपर्ने तरिकाले बनाउनुहोस्: Scatter toasted oats, pumpkin seeds, or slivered almonds over one half of the chilled bowl.\n- [२५–३५ सेकेन्ड अर्डर] काठमाडौँ उपत्यकामा २४ घण्टा भित्र होम डेलिभरी र नेपालभरि COD उपलब्ध!",
+      "- [०–३ सेकेन्ड हुक] कृत्रिम रङ बिना ५ थरी बेरीको स्वादिष्ट दही चिया पार्फे २ मिनेटमै तयार!\n- [३–१२ सेकेन्ड रेसियो र तयारी] NaturesMud को १००% शुद्ध सुकाएको मिक्स बेरी (५-बेरी मिश्रण) (100 GM, मूल्य Rs. 650) खोल्नुहोस् — 2 tbsp (25g) Dried Mix Berries + 150g Greek Yogurt + 1 tbsp Chia Gel।\n- [१२–२५ सेकेन्ड हाइब्रिड रेसिपी] घरमै मनपर्ने तरिकाले बनाउनुहोस्: Scatter toasted oats, pumpkin seeds, or slivered almonds over one half of the chilled bowl.\n- [२५–३५ सेकेन्ड अर्डर] काठमाडौँ उपत्यकामा २४ घण्टा भित्र होम डेलिभरी र नेपालभरि COD उपलब्ध!",
       "## ४-चरणको फोटोसहित पकाउने तरिका",
-      "- **चरण 1 (Prepare Base Chia-Yogurt Swirl · 2 min):** Whisk 150g thick Greek yogurt or Nepali juju dhau style curd with 1 tbsp pre-soaked Chia Seeds and 1 tsp Dates Powder.\n\n![चरण 1](/products/dried-mix-berries-clean.jpg)\n\n- **चरण 2 (Chop Larger Berries & Layer · 1 min):** Roughly halve larger strawberries in NaturesMud Dried Mix Berries while keeping blueberries, raspberries, blackberries, and cranberries whole.\n\n![चरण 2](/images/recipes/sprinkling-cranberries-yogurt.jpg)\n\n- **चरण 3 (Toast Nuts / Seeds for Crunch · 1 min):** Scatter toasted oats, pumpkin seeds, or slivered almonds over one half of the chilled bowl.\n\n![चरण 3](/images/recipes/cranberries-yogurt-splash.jpg)\n\n- **चरण 4 (Swirl & Rest 5 Minutes · 5 min rest):** Let the berries sit 5 minutes in the cold yogurt so tart-sweet juices marble into purple streaks before scooping.\n\n![चरण 4](/images/recipes/dried-mix-berries-parfait-bowl.jpg)",
+      "- **चरण 1 (Prepare Base Chia-Yogurt Swirl · 2 min):** Whisk 150g thick Greek yogurt or Nepali juju dhau style curd with 1 tbsp pre-soaked Chia Seeds and 1 tsp Dates Powder.\n\n![चरण 1](/products/dried-mix-berries-clean.jpg)\n\n- **चरण 2 (Chop Larger Berries & Layer · 1 min):** Roughly halve larger strawberries in NaturesMud Dried Mix Berries while keeping blueberries, raspberries, blackberries, and cranberries whole.\n\n![चरण 2](/images/recipes/dried-mix-berries-parfait-bowl.jpg)\n\n- **चरण 3 (Toast Nuts / Seeds for Crunch · 1 min):** Scatter toasted oats, pumpkin seeds, or slivered almonds over one half of the chilled bowl.\n\n![चरण 3](/products/dried-mix-berries-bowl.jpg)\n\n- **चरण 4 (Swirl & Rest 5 Minutes · 5 min rest):** Let the berries sit 5 minutes in the cold yogurt so tart-sweet juices marble into purple streaks before scooping.\n\n![चरण 4](/images/recipes/dried-mix-berries-parfait-bowl.jpg)",
       "## आफ्नै तरिकाले कस्टमाइज गर्ने ४ हाइब्रिड विकल्प",
       "- **Cafe Yogurt & Chia Parfait (Cafe & Superfood Bowls):** 150g thick curd + 1 tbsp soaked chia + 2 tbsp Dried Mix Berries + Chilled bowl (5-min rest to release berry juice swirls) — *Daily high-fiber probiotic breakfast with crisp tart-sweet berry pop*\n- **Mothers & Trek Energy Trail Jar (Tiffin & Mountain Crunch):** 2 tbsp Dried Mix Berries + 2 tbsp Roasted Cashews + 1 tbsp Pumpkin Seeds + Dry pocket-ready mason jar snack (0 refrigeration needed) — *Maternal iron-Vitamin C snacking, office drawers & Annapurna/Langtang hikes*\n- **Post-Workout Berry Protein Shake (Gym & Performance Lab):** 2.5 tbsp Dried Mix Berries (5-min warm water soak) + 1 scoop whey or 120g paneer/curd + High-speed blender with 250ml cold milk + ice — *Antioxidant recovery smoothie that never bruises or spoils like fresh berries*\n- **Kids Berry Oat Pancakes (Baby & Family Care):** Finely minced Dried Mix Berries + 1 cup oat batter + mashed banana + Low-medium greased pan 2 min/side — *Colorful school tiffin pancakes (pediatric note: finely chop or puree berries for under-4s to prevent choking)*",
       "**पवित्रता तथा सुरक्षा जानकारी:** सुरक्षा सुझाव: सिंगो ड्राई फ्रुट्स, चिप्स र बदाम–काजु ४ वर्षमाथिका बालबालिकालाई मात्र सिधै दिनुहोस्; साना नानीहरूलाई (६+ महिनापछि चिकित्सकको सल्लाहअनुसार) भिजाएर मसिनो प्युरी वा धुलो बनाएर मात्र दिनुहोस्।",
