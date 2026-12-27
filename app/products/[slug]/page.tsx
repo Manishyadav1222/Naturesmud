@@ -15,15 +15,23 @@ import {
   Utensils,
 } from 'lucide-react';
 import { categories } from '@/lib/data/categories';
+import { fetchLiveProductBySlug, fetchLiveProducts, fetchLiveCategories } from '@/lib/live-catalog';
 import { getProductBySlug, normalizeProduct, products } from '@/lib/data/products';
 import { getProductDossier, getNepaliLayer, formatUnitPrice } from '@/lib/data/product-seo-dossier';
+import {
+  getProductGeoProfile,
+  buildProductAiOverviewParagraph,
+  buildAvailableOptionSpec,
+  NEPAL_SEVEN_PROVINCES,
+} from '@/lib/data/nepal-geo-seo';
+import { NepalGeoOverviewSection } from '@/components/product/NepalGeoOverviewSection';
 import { ProductCard } from '@/components/ProductCard';
 import { AddToCartButton } from '@/components/AddToCartButton';
 import { BuyNowButton } from '@/components/BuyNowButton';
 import ProductImageGallery from '@/components/ProductImageGallery';
 import ProductVisualsGallery from '@/components/ProductVisualsGallery';
 import ProductLeftVideoReel, { ProductVideoClip } from '@/components/ProductLeftVideoReel';
-import { formatPrice, calculateDiscount } from '@/lib/utils';
+import { formatPrice, calculateDiscount, isNoAddedSugarRestricted } from '@/lib/utils';
 import ProductReviews from './ProductReviews';
 import { api } from '@/lib/api';
 import { Product } from '@/lib/types';
@@ -42,27 +50,7 @@ export const revalidate = 0;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const localFallback = getProductBySlug(slug) || null;
-  let product: Product | null = localFallback ? normalizeProduct(localFallback) : null;
-  try {
-    const res = await api.get(`/products/${slug}`, {
-      params: { nocache: 1, _t: Date.now() },
-    });
-    if (res.data) {
-      const payload = res.data.data || res.data;
-      product = normalizeProduct(payload, localFallback);
-      if (
-        product &&
-        ((product as any).isActive === false ||
-          (product as any).is_active === 0 ||
-          (product as any).status === 'ARCHIVED')
-      ) {
-        product = null;
-      }
-    }
-  } catch {
-    // Keep localFallback if API is unreachable
-  }
+  const product = await fetchLiveProductBySlug(slug);
 
   if (!product) {
     return {
@@ -72,18 +60,41 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
-  const baseUrl = siteConfig.url || 'https://naturesmud.shop';
+  const baseUrl = siteConfig.url || 'https://naturesmud.com';
   const officialName = product.official_label_name || product.name;
   const weightLabel = product.weight || '100 GM';
   const dossier = getProductDossier(product.slug, product);
+  const geo = getProductGeoProfile(product.slug, product);
 
-  const rawTitle = dossier?.seoTitle || `${officialName} Price in Nepal | NaturesMud`;
-  const title = rawTitle.length <= 60 ? rawTitle : rawTitle.slice(0, 60);
+  const hasAdminSeoTitle = Boolean(
+    product.seo_title && product.seo_title !== getProductBySlug(product.slug)?.seo_title
+  );
+  const rawTitle =
+    (hasAdminSeoTitle ? product.seo_title : null) ||
+    product.seo_title ||
+    dossier?.seoTitle ||
+    `${officialName} Price in Nepal (${weightLabel}) | NatureMud`;
+  let title = rawTitle;
+  if (title.length > 65) {
+    const pipeIdx = title.lastIndexOf('|');
+    if (pipeIdx > 35) {
+      title = title.slice(0, pipeIdx).trim() + ' | NatureMud';
+    } else {
+      title = title.slice(0, 62).trim() + '...';
+    }
+  }
 
-  let description = dossier?.metaDescription;
+  const hasAdminMetaDesc = Boolean(
+    product.meta_description && product.meta_description !== getProductBySlug(product.slug)?.meta_description
+  );
+  let description = (hasAdminMetaDesc ? product.meta_description : null) || product.meta_description || dossier?.metaDescription;
   if (!description) {
-    const baseDesc = `Buy pure ${officialName} (${weightLabel}) at Rs. ${product.price} in Nepal. 100% pure whole food with 0 additives. Fast delivery in Kathmandu & Nepal.`;
-    description = baseDesc.length > 155 ? baseDesc.slice(0, 155) : baseDesc.padEnd(142, ' ');
+    const primaryAlias = geo.nepaliAliases[0] || officialName;
+    const purityPhrase = isNoAddedSugarRestricted(product.slug)
+      ? 'Pure whole fruit, 0 preservatives'
+      : 'Pure whole food, 0 added sugar';
+    const baseDesc = `Buy ${officialName} (${weightLabel}) at Rs. ${product.price} in Nepal (${primaryAlias}). ${purityPhrase}. Fast Kathmandu & 77-district delivery.`;
+    description = baseDesc.length > 158 ? baseDesc.slice(0, 158) : baseDesc.padEnd(142, ' ');
   }
 
   const img =
@@ -92,25 +103,55 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     '/products/naturesmud-all-products-100g.jpg';
   const canonicalUrl = `${baseUrl}/products/${product.slug}`;
 
+  const metadataKeywords = Array.from(
+    new Set(
+      [
+        `${officialName} price in Nepal`,
+        `buy ${officialName} online Nepal`,
+        `${officialName} Kathmandu`,
+        `${officialName} Pokhara`,
+        `${officialName} Madhesh Province`,
+        `pure ${officialName} Nepal`,
+        `organic ${officialName} Nepal`,
+        dossier?.nepaliNameDevanagari || '',
+        dossier?.nepaliNameRoman || '',
+        geo.nepaliScript,
+        ...geo.nepaliAliases,
+        ...geo.searchKeywords,
+        `NatureMud ${officialName}`,
+        `NaturesMud ${officialName}`,
+        `${officialName} benefits Nepal`,
+        `${officialName} price in NPR`,
+      ].filter(Boolean)
+    )
+  );
+
   return {
     title: {
       absolute: title,
     },
     description,
+    keywords: metadataKeywords,
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        'en-NP': canonicalUrl,
+        'ne-NP': canonicalUrl,
+        'x-default': canonicalUrl,
+      },
     },
     openGraph: {
       title,
       description,
       url: canonicalUrl,
-      siteName: 'NaturesMud Nepal',
+      siteName: 'NatureMud',
+      locale: 'en_NP',
       images: [
         {
           url: img.startsWith('http') ? img : `${baseUrl}${img}`,
-          width: 800,
-          height: 800,
-          alt: `${officialName} ${weightLabel} - NaturesMud Nepal`,
+          width: 1200,
+          height: 1200,
+          alt: `${officialName} (${weightLabel}) Price in Nepal - 100% Pure NatureMud Glass Jar`,
         },
       ],
       type: 'website',
@@ -119,7 +160,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       'og:type': 'product',
       'product:price:amount': String(product.price),
       'product:price:currency': 'NPR',
-      'product:availability': product.inStock !== false ? 'in stock' : 'out of stock',
+      'product:availability': product.stock > 0 && product.inStock !== false ? 'in stock' : 'out of stock',
       'product:condition': 'new',
       'product:retailer_item_id': product.slug,
     },
@@ -135,31 +176,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  const localFallback = getProductBySlug(slug) || null;
-  let product: Product | null = localFallback ? normalizeProduct(localFallback) : null;
+  const [product, liveCatalog] = await Promise.all([
+    fetchLiveProductBySlug(slug),
+    fetchLiveProducts(),
+  ]);
+  const liveCategories = await fetchLiveCategories(liveCatalog);
   let rawApiReviews: any[] = [];
 
   try {
     const res = await api.get(`/products/${slug}`, {
       params: { nocache: 1, _t: Date.now() },
     });
-    if (res.data) {
-      const payload = res.data.data || res.data;
-      if (Array.isArray(payload.reviews) && payload.reviews.length > 0) {
-        rawApiReviews = payload.reviews;
-      }
-      product = normalizeProduct(payload, localFallback);
-      if (
-        product &&
-        ((product as any).isActive === false ||
-          (product as any).is_active === 0 ||
-          (product as any).status === 'ARCHIVED')
-      ) {
-        product = null;
-      }
+    const payload = res.data?.data || res.data;
+    if (payload && Array.isArray(payload.reviews) && payload.reviews.length > 0) {
+      rawApiReviews = payload.reviews;
     }
   } catch {
-    // Keep localFallback if API is unreachable
+    // Non-blocking review fetch
   }
 
   if (rawApiReviews.length === 0) {
@@ -217,34 +250,39 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       : 0;
 
   const dossier = getProductDossier(product.slug, product);
+  const geo = getProductGeoProfile(product.slug, product);
+  const aiOverviewParagraph = buildProductAiOverviewParagraph(product, dossier, geo);
+  const availableOptionSpec = buildAvailableOptionSpec(product, dossier, geo);
   const officialName = product.official_label_name || product.name;
+  const weightLabel = product.weight || '100g';
   const unitPriceLabel = formatUnitPrice(product.price, product.weight);
 
-  // Build complementary & related products (prioritize dossier.complementarySlugs, then same-category)
+  // Build complementary & related products from live catalog (prioritize dossier.complementarySlugs, then same-category)
   const complementaryProducts: Product[] = [];
   if (dossier?.complementarySlugs) {
     for (const cSlug of dossier.complementarySlugs) {
-      const found = getProductBySlug(cSlug);
+      const found = liveCatalog.find((p) => p.slug === cSlug) || getProductBySlug(cSlug);
       if (found && found.slug !== product.slug) {
         complementaryProducts.push(normalizeProduct(found));
       }
     }
   }
-  for (const p of products) {
+  for (const p of liveCatalog) {
     if (
       complementaryProducts.length < 4 &&
       p.slug !== product.slug &&
       !complementaryProducts.some((cp) => cp.slug === p.slug) &&
       p.categorySlug === product.categorySlug
     ) {
-      complementaryProducts.push(normalizeProduct(p));
+      complementaryProducts.push(p);
     }
   }
 
   const categoryName =
     typeof product.category === 'object'
       ? (product.category as any)?.name
-      : categories.find((c) => c.slug === product.categorySlug)?.name ||
+      : liveCategories.find((c) => c.slug === product.categorySlug)?.name ||
+        categories.find((c) => c.slug === product.categorySlug)?.name ||
         product.category ||
         'Superfoods';
 
@@ -261,7 +299,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       : [product.image || '/products/sweet-potato-powder-100g.jpg'];
   const productImages = Array.from(new Set(rawImages));
 
-  const faqItems =
+  const nepalGeoFaq = {
+    q: `Where to buy NaturesMud ${officialName} (${geo.nepaliAliases[0] || officialName}) in Nepal and Madhesh Province?`,
+    a: `${aiOverviewParagraph} Available Option in Nepal: ${availableOptionSpec}`,
+  };
+
+  const baseFaqItems =
     dossier?.faqs && dossier.faqs.length > 0
       ? dossier.faqs
       : [
@@ -289,6 +332,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             a: `NaturesMud ${officialName} (${product.weight || '100 GM'}) is priced at Rs. ${product.price} (${unitPriceLabel}) in Nepal. We deliver in 24–48 hours across Kathmandu Valley and 2–5 business days across all 77 districts.`,
           },
         ];
+
+  const faqItems = [...baseFaqItems, nepalGeoFaq];
 
   // Product-specific & category-matched video reels for the Left Column and Lower Video Showcase
   const productVideoClipsMap: Record<string, ProductVideoClip[]> = {
@@ -504,6 +549,26 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         title: 'Dried Cranberries, Banana Powder & Sweet Potato Powder',
         desc: 'Pair tangy Dried Cranberries with naturally sweet fruit and root powders.',
         badge: 'Family Combo',
+      },
+    ],
+    'dried-mix-berries': [
+      {
+        videoUrl: '/videos/blueberries-harvest-reel.mp4',
+        title: 'Dried Mix Berries (100 GM Glass Jar) — 5-Berry Antioxidant Blend',
+        desc: 'Gently low-temperature dried strawberries, blueberries, raspberries, blackberries, and cranberries with 0% preservatives.',
+        badge: '5-Berry Blend',
+      },
+      {
+        videoUrl: '/videos/cranberries-yogurt-reel.mp4',
+        title: 'Dried Mix Berries over Morning Dahi, Chia Pudding & Oats',
+        desc: 'Sprinkle 1–2 tablespoons over thick Nepali curd, overnight oats, or smoothies for natural berry flavor and crisp-chewy crunch.',
+        badge: 'Yogurt & Oats',
+      },
+      {
+        videoUrl: '/videos/blueberries-kitchen-reel.mp4',
+        title: 'Clean Natural Fruit Snacking — 0% Sulphites, 0% Artificial Dyes',
+        desc: 'Tamper-sealed in a reusable 100 GM airtight Glass Jar.',
+        badge: 'Pure 5-Berry Blend',
       },
     ],
     'dried-blueberries': [
@@ -804,34 +869,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         badge: 'Kitchen Staples',
       },
     ],
-    'pure-himalayan-black-salt-bire-noon': [
-      {
-        videoUrl: '/videos/sweet-potato-powder-video.mp4',
-        title: 'Pure Himalayan Black Salt (Bire Noon) — Digestive Mineral Salt',
-        desc: 'Authentic kiln-fired Himalayan black salt crystals ground fine for fruit salads, lemon pani, chaat, and digestive remedies.',
-        badge: 'Authentic Bire Noon',
-      },
-      {
-        videoUrl: '/videos/makhana-fox-nuts-reel.mp4',
-        title: 'Seasoning Roasted Makhana & Snacks with Bire Noon',
-        desc: 'Toss warm roasted Fox Nuts (Makhana) with a pinch of Bire Noon for a classic Nepali snack.',
-        badge: 'Kitchen Pairing',
-      },
-    ],
-    'himalayan-pink-salt': [
-      {
-        videoUrl: '/videos/sweet-potato-powder-video.mp4',
-        title: 'Himalayan Pink Salt (200 GM) — Unrefined 84 Trace Minerals',
-        desc: 'Naturally mined ancient rock salt free from chemical bleaching and synthetic anti-caking agents.',
-        badge: 'Unrefined Rock Salt',
-      },
-      {
-        videoUrl: '/videos/roasted-cashews-reel.mp4',
-        title: 'Clean Everyday Cooking & Dry-Roasting with Pink Salt',
-        desc: 'Used across our own dry-roasted nuts and everyday Nepali dal-bhat kitchens.',
-        badge: 'Daily Mineral Salt',
-      },
-    ],
+    'pure-himalayan-black-salt-bire-noon': [],
+    'himalayan-pink-salt': [],
     'pure-mountain-himalayan-shilajit-resin': [
       {
         videoUrl: '/videos/beetroot-stamina-drink.mp4',
@@ -863,7 +902,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     },
   ];
 
-  const productVideoClips = productVideoClipsMap[product.slug] || defaultCategoryClips;
+  const productVideoClips = productVideoClipsMap[product.slug] ?? defaultCategoryClips;
   const matchedVideo = productVideoClips[0] || null;
 
   return (
@@ -1010,11 +1049,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 </div>
               </div>
 
-              {/* Glowing Dashain Offer Perks Box */}
-              <div className="mt-3.5 rounded-xl bg-gradient-to-r from-[#5a0b0b] via-[#7f1d1d] to-[#1a3826] p-3.5 text-white border border-amber-400/50">
+              {/* Free Delivery & Pink Salt Offer Perks Box */}
+              <div className="mt-3.5 rounded-xl bg-gradient-to-r from-[#143025] via-[#1f4831] to-[#1a3826] p-3.5 text-white border border-emerald-400/40">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-black uppercase tracking-wider text-amber-300 dashain-glow-text">
-                    ✨ Dashain Blessings &amp; Health Offer (Valid Till Dashain End)
+                  <span className="text-xs font-black uppercase tracking-wider text-amber-300">
+                    🚚 Free Delivery &amp; Himalayan Pink Salt Offers
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1023,7 +1062,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                     <span className="text-emerald-100/90 text-[11px]">100% Free express delivery across Nepal</span>
                   </div>
                   <div className="bg-black/25 rounded-lg p-2 border border-rose-300/30">
-                    <strong className="text-rose-300 block">🎁 Free Pink Salt &gt; Rs. 5,000+</strong>
+                    <strong className="text-rose-300 block">🧂 Free Pink Salt &gt; Rs. 5,000+</strong>
                     <span className="text-rose-100/90 text-[11px]">Free Delivery + Free Himalayan Pink Salt (200g)</span>
                   </div>
                 </div>
@@ -1125,8 +1164,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 <MapPin className="w-4 h-4 text-[#3A6B35] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-stone-900">Outside Valley (All 77 Districts):</strong> 2–5
-                  business days to Pokhara, Chitwan, Butwal, Biratnagar, Dharan, Hetauda, Nepalgunj
-                  &amp; Surkhet.
+                  business days to Pokhara, Madhesh Province (Janakpur, Birgunj), Chitwan, Butwal,
+                  Biratnagar, Dharan, Itahari, Hetauda, Nepalgunj, Surkhet &amp; Dhangadhi.
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
@@ -1208,6 +1247,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             )}
           </div>
         </div>
+
+        {/* AI Overview & All-77-Districts Nepal Availability Block */}
+        <NepalGeoOverviewSection product={product} dossier={dossier} />
 
         {/* SKU-Specific 300–500 Word Nepal Kitchen, Storage & Comparison Guide */}
         {dossier && (
@@ -1631,17 +1673,43 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 '@type': 'Product',
                 '@id': `${siteConfig.url}/products/${product.slug}#product`,
                 name: officialName,
-                image: productImages.map((img) =>
-                  img.startsWith('http') ? img : `${siteConfig.url}${img}`
-                ),
-                description: dossier?.whatItIs || product.description || product.shortDescription,
-                sku: `NM-${product.slug.toUpperCase()}`,
-                mpn: `NM-${product.slug.toUpperCase()}`,
+                image: [
+                  ...productImages.map((img) =>
+                    img.startsWith('http') ? img : `${siteConfig.url}${img}`
+                  ),
+                  {
+                    '@type': 'ImageObject',
+                    '@id': `${siteConfig.url}/products/${product.slug}#primaryimage`,
+                    url: productImages[0]?.startsWith('http')
+                      ? productImages[0]
+                      : `${siteConfig.url}${productImages[0] || '/products/naturesmud-all-products-100g.jpg'}`,
+                    contentUrl: productImages[0]?.startsWith('http')
+                      ? productImages[0]
+                      : `${siteConfig.url}${productImages[0] || '/products/naturesmud-all-products-100g.jpg'}`,
+                    caption: `${officialName} (${weightLabel}) by NatureMud Nepal - 100% Pure & Cold-Dehydrated in Airtight Glass Jar`,
+                    name: `${officialName} Price in Nepal (${weightLabel}) - NatureMud`,
+                    width: 1200,
+                    height: 1200,
+                  },
+                ],
+                description: `${dossier?.whatItIs || product.description || product.shortDescription} ${availableOptionSpec}`,
+                keywords: Array.from(
+                  new Set([
+                    officialName,
+                    ...geo.nepaliAliases,
+                    geo.nepaliScript,
+                    ...geo.searchKeywords,
+                  ])
+                ).join(', '),
+                sku: product.sku || `NM-${product.slug.toUpperCase()}`,
+                mpn: product.sku || `NM-${product.slug.toUpperCase()}`,
                 category: categoryName || product.category || 'Superfoods',
                 brand: {
                   '@type': 'Brand',
                   '@id': `${siteConfig.url}/#organization`,
-                  name: 'NaturesMud',
+                  name: 'NatureMud',
+                  alternateName: ["Nature's Mud", 'NaturesMud', 'NatureMud Nepal'],
+                  url: siteConfig.url,
                 },
                 ...(product.weight
                   ? {
@@ -1655,6 +1723,13 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                         value: parseFloat(product.weight) || 100,
                         unitCode: product.weight.includes('ML') ? 'MLT' : 'GRM',
                         unitText: product.weight,
+                      },
+                    }
+                  : {}),
+                ...(dossier?.variants && dossier.variants.length > 1
+                  ? {
+                      isVariantOf: {
+                        '@id': `${siteConfig.url}/products/${[...dossier.variants].map((v) => v.slug).sort()[0]}#product-group`,
                       },
                     }
                   : {}),
@@ -1697,11 +1772,26 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                     product.stock > 0
                       ? 'https://schema.org/InStock'
                       : 'https://schema.org/OutOfStock',
+                  areaServed: [
+                    { '@type': 'Country', name: 'Nepal' },
+                    ...NEPAL_SEVEN_PROVINCES.map((provinceName) => ({
+                      '@type': 'AdministrativeArea',
+                      name: provinceName,
+                    })),
+                  ],
                   seller: {
                     '@type': 'Organization',
                     '@id': `${siteConfig.url}/#organization`,
-                    name: 'NaturesMud',
+                    name: 'NatureMud',
                     url: siteConfig.url,
+                    founder: {
+                      '@type': 'Person',
+                      '@id': `${siteConfig.url}/#founder`,
+                      name: siteConfig.founder.name,
+                      alternateName: siteConfig.founder.alternateNames,
+                      jobTitle: siteConfig.founder.role,
+                      url: siteConfig.founder.profileUrl,
+                    },
                   },
                   hasMerchantReturnPolicy: {
                     '@type': 'MerchantReturnPolicy',
@@ -1778,6 +1868,33 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   ],
                 },
               },
+              ...(dossier?.variants && dossier.variants.length > 1
+                ? [
+                    {
+                      '@type': 'ProductGroup',
+                      '@id': `${siteConfig.url}/products/${[...dossier.variants].map((v) => v.slug).sort()[0]}#product-group`,
+                      name: `${officialName.replace(/\s*\(.*?\)\s*/g, '').trim()} Options`,
+                      productGroupID: [...dossier.variants].map((v) => v.slug).sort()[0],
+                      variesBy: ['https://schema.org/size'],
+                      hasVariant: dossier.variants.map((v) => {
+                        const matchedVar = liveCatalog.find((p) => p.slug === v.slug);
+                        const varInStock = matchedVar ? matchedVar.stock > 0 && matchedVar.inStock !== false : true;
+                        return {
+                          '@type': 'Product',
+                          name: `${v.label} (${v.weight})`,
+                          url: `${siteConfig.url}/products/${v.slug}`,
+                          offers: {
+                            '@type': 'Offer',
+                            priceCurrency: 'NPR',
+                            price: v.price,
+                            availability: varInStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                            url: `${siteConfig.url}/products/${v.slug}`,
+                          },
+                        };
+                      }),
+                    },
+                  ]
+                : []),
               {
                 '@type': 'BreadcrumbList',
                 '@id': `${siteConfig.url}/products/${product.slug}#breadcrumb`,

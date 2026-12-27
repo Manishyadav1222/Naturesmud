@@ -924,14 +924,14 @@ export const PRODUCT_SEO_DOSSIERS: Record<string, ProductSeoDossier> = {
 
   'beetroot-powder': {
     slug: 'beetroot-powder',
-    seoTitle: 'Beetroot Powder Price in Nepal | 100g Jar | NaturesMud',
-    metaDescription: 'Buy Beetroot Powder (100 GM) at Rs. 430 in Nepal. 100% pure cold-milled Nepali beetroot (Chukandar) for stamina drinks, rotis & smoothies. Fast delivery.',
+    seoTitle: 'Beetroot Powder Price in Nepal (100g Jar) | NatureMud',
+    metaDescription: 'Buy 100% pure cold-milled Nepali Beetroot Powder (100g glass jar) at Rs. 430 in Nepal. 0 additives, rich in nitrates for stamina & smoothies. 24hr delivery.',
     nepaliNameDevanagari: 'चुकन्दर पाउडर',
     nepaliNameRoman: 'Chukandar Powder (100% Pure Red Beetroot Powder)',
     originBelt: 'Kavre, Bhaktapur & Chitwan Farms (300m–1,500m)',
     shelfLife: '12 months in a tightly sealed glass jar away from light',
     whatItIs:
-      'NaturesMud Beetroot Powder is cold-milled from 100% deep-crimson Nepali beetroots (Chukandar). Roughly 1 kilogram of fresh washed beetroots is thinly sliced, dehydrated below 42°C in closed sanitary trays to protect heat-sensitive betalain pigments and dietary nitrates, and ground into an ultra-fine ruby powder—with 0% added sugar, 0% artificial red dye, and 0% preservatives.',
+      'NatureMud Beetroot Powder is cold-milled from 100% deep-crimson Nepali beetroots (Chukandar). Roughly 1 kilogram of fresh washed beetroots is thinly sliced, dehydrated below 42°C in closed sanitary trays to protect heat-sensitive betalain pigments and dietary nitrates, and ground into an ultra-fine ruby powder—with 0% added sugar, 0% artificial red dye, and 0% preservatives.',
     nepaliKitchenUses: [
       'Pre-Workout Stamina & Running Drink: Whisk 1 teaspoon (5g) into 250ml of cold water with a squeeze of lemon and a pinch of Himalayan Pink Salt 30–45 minutes before gym or running.',
       'Pink Chapati, Puri & Momo Wrappers: Knead 1 tablespoon into whole-wheat atta or flour to make vibrant crimson rotis, puris, or vegetable momo wrappers that kids love.',
@@ -942,7 +942,7 @@ export const PRODUCT_SEO_DOSSIERS: Record<string, ProductSeoDossier> = {
       'Favored by runners, gym athletes, trekkers, parents making colourful nutrient-rich rotis and baby meals (from 6 months, as advised by your pediatrician), and natural skin/hair mask enthusiasts.',
     monsoonStorage:
       'Beetroot contains natural root sugars that pull moisture from humid air. Keep the glass jar tightly closed in a cool, dark cupboard away from stove steam, and always scoop with a dry spoon.',
-    comparisonTitle: 'NaturesMud Beetroot Powder vs Boiled Fresh Beetroot / Dyed Powders',
+    comparisonTitle: 'NatureMud Beetroot Powder vs Boiled Fresh Beetroot / Dyed Powders',
     comparisonRows: [
       {
         feature: 'Nutrient & Nitrate Retention',
@@ -963,10 +963,18 @@ export const PRODUCT_SEO_DOSSIERS: Record<string, ProductSeoDossier> = {
     faqs: [
       {
         q: 'What is the price of Beetroot Powder (चुकन्दर पाउडर) in Nepal?',
-        a: 'NaturesMud Beetroot Powder (100 GM Glass Jar) costs Rs. 430 in Nepal (Rs. 430 per 100g). Each jar is made from nearly 1 kg of fresh beetroots.',
+        a: 'NatureMud Beetroot Powder (100 GM Glass Jar) costs Rs. 430 in Nepal (Rs. 430 per 100g). Each jar is made from nearly 1 kg of fresh washed Nepali beetroots.',
       },
       {
-        q: 'Is NaturesMud Beetroot Powder edible food-grade or only for face packs?',
+        q: 'Where can I buy pure Beetroot Powder near me in Kathmandu and across Nepal?',
+        a: 'You can order 100% pure NatureMud Beetroot Powder directly online with express 24-hour home delivery across Kathmandu Valley (Baneshwor, Patan, Bhaktapur) and 2–4 days delivery to Pokhara, Chitwan, Butwal, Biratnagar, and all 77 districts of Nepal. Cash on Delivery (COD) and FonePay QR accepted.',
+      },
+      {
+        q: 'What are the health benefits of Beetroot Powder (चुकन्दरको फाइदाहरू)?',
+        a: 'Nepali Beetroot Powder is rich in dietary nitrates that convert into nitric oxide to support cardiovascular blood flow, healthy blood pressure, and athletic stamina. It also supplies natural iron, folate, and betalain antioxidants without any added sugar or chemicals.',
+      },
+      {
+        q: 'Is NatureMud Beetroot Powder edible food-grade or only for face packs?',
         a: 'It is 100% pure culinary food-grade Beetroot Powder meant for drinking, cooking, and baby weaning—and because it has 0 additives, it is also completely safe for natural DIY lip balms and face masks.',
       },
       {
@@ -1644,7 +1652,7 @@ export const PRODUCT_SEO_DOSSIERS: Record<string, ProductSeoDossier> = {
       },
       {
         q: 'Is it sweetened or heavily salted?',
-        a: 'It is unsweetened (natural tart-sweetness comes from the dried cranberries and blueberries) and free from heavy salt or MSG.',
+        a: 'It has a natural tart-sweet balance from the dried cranberries and blueberries, and is free from heavy salt or MSG.',
       },
       {
         q: 'Can I gift this jar for Dashain, Tihar, or corporate wellness?',
@@ -2191,6 +2199,550 @@ export const PRODUCT_SEO_DOSSIERS: Record<string, ProductSeoDossier> = {
     ],
     complementarySlugs: ['macadamia-nuts', 'raw-himalayan-almonds', 'dry-figs-anjeer'],
   },
+
+  'dried-prunes': {
+    slug: 'dried-prunes',
+    seoTitle: 'Dried Prunes Price in Nepal | 100g Glass Jar | NaturesMud',
+    metaDescription: 'Buy Premium Dried Prunes (100 GM Glass Jar) at Rs. 495 in Nepal. 100% pure pitted prunes with 0 added sugar for gentle digestion & constipation relief.',
+    nepaliNameDevanagari: 'सुकेको आलुबखडा (प्रुन्स)',
+    nepaliNameRoman: 'Dried Prunes / Sukeko Alubukhara',
+    originBelt: 'Selected California-Style Pitted Plums (Packed in Kathmandu, Nepal)',
+    shelfLife: '12 months when tightly sealed in its airtight glass jar away from heat',
+    whatItIs:
+      'NaturesMud Premium Dried Prunes (100 GM Glass Jar) are naturally pitted, plump sun-dehydrated plums crafted with 0% added cane sugar, 0% sulphur dioxide preservatives, and 0% mineral oil glossing. Naturally concentrated in soluble and insoluble dietary fiber (7.1g per 100g) alongside gentle plant sorbitol and potassium, our prunes serve as a trusted whole-food digestive pantry staple for families, seniors, and babies starting solids (8+ months, pureed smooth).',
+    nepaliKitchenUses: [
+      'Morning Soaked Digestive Ritual: Soak 3 to 4 pitted dried prunes overnight in warm water; eat the softened fruit and drink the sweet ruby soak liquid on an empty stomach.',
+      'Warm Baby Prune Puree (8M+, Pediatrician-Advised): Simmer 2 pitted prunes in 1/3 cup water for 5–7 minutes until very soft, then mash or blend into a silky puree to stir into warm rice jaulo or oat porridge.',
+      'Oatmeal, Chiura & Yogurt Bowl Topper: Chop 2 prunes and mix into morning rolled oats, curd (dahi), or kheer for rich caramel sweetness without white sugar.',
+      'No-Bake Energy Bites & Homemade Chutneys: Blend soaked prunes with roasted almonds, walnuts, or flax seeds for healthy tiffin energy balls.',
+    ],
+    whoItSuits:
+      'Ideal for working professionals with sluggish digestion, expecting mothers, senior family members looking for natural fiber regularity, fitness lovers, and parents preparing gentle digestive purees for babies (8M+, as advised by a pediatrician).',
+    monsoonStorage:
+      'Because pitted dried prunes contain zero artificial preservatives or anti-humectants, always seal the glass jar lid tightly and refrigerate during humid monsoon months (Ashadh–Bhadra) for extended freshness.',
+    comparisonTitle: 'NaturesMud Pitted Dried Prunes (Glass Jar) vs Loose Market Prunes',
+    comparisonRows: [
+      {
+        feature: 'Added Sugar & Syrups',
+        naturesMud: '0% Added Sugar, 0% Corn Syrup, 0% Sulphur (E220)',
+        typicalMarket: 'Often glazed with sugar syrup, vegetable oil, or potassium sorbate',
+      },
+      {
+        feature: 'Convenience & Texture',
+        naturesMud: '100% Pitted (Seedless), Plump & Moist',
+        typicalMarket: 'Bone-dry chewy skins or unpitted stones posing choking risk',
+      },
+      {
+        feature: 'Packaging Safety',
+        naturesMud: 'Reusable Food-Grade Glass Jar with inner airtight seal',
+        typicalMarket: 'Loose bulk plastic pouches exposed to ambient dust & moisture',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of Dried Prunes (सुकेको आलुबखडा / प्रुन्स) in Nepal?',
+        a: 'NaturesMud Premium Dried Prunes (100 GM Glass Jar) is priced at Rs. 495 in Nepal. We deliver within 24 hours in Kathmandu Valley and 2–5 days across all 77 districts of Nepal.',
+      },
+      {
+        q: 'How many Dried Prunes should I eat daily for constipation relief?',
+        a: 'Start with 3 to 4 whole pitted prunes per day alongside plenty of drinking water. You can soak them overnight in lukewarm water for faster morning digestive comfort.',
+      },
+      {
+        q: 'Can I give Dried Prunes to my baby for constipation?',
+        a: 'Stewed and finely pureed prune mash is a classic pediatric whole-food option from 8+ months, as advised by your pediatrician. Never feed whole sticky dried fruits to infants or toddlers due to choking risk—always stew and puree smooth.',
+      },
+      {
+        q: 'Do NaturesMud Dried Prunes contain seeds or added sugar?',
+        a: 'No! Every prune is 100% naturally pitted (seedless) and contains only natural fruit sweetness with 0% added cane sugar or artificial preservatives.',
+      },
+      {
+        q: 'Are Dried Prunes safe to eat during pregnancy?',
+        a: 'Prunes are a natural whole-food source of dietary fiber, potassium, and vitamin K. Pregnant mothers should consult their OB-GYN for personalized portion advice.',
+      },
+    ],
+    complementarySlugs: ['dry-figs-anjeer', 'chia-seeds', 'flax-seeds'],
+  },
+
+  'amla-powder': {
+    slug: 'amla-powder',
+    seoTitle: 'Amla Powder Price in Nepal | 100g Glass Jar | NaturesMud',
+    metaDescription: 'Buy 100% Pure Himalayan Amla Powder (100 GM Glass Jar) at Rs. 495 in Nepal. Cold-milled Indian Gooseberry rich in Vitamin C for immunity, hair & skin.',
+    nepaliNameDevanagari: 'अमला पाउडर (अमलाको धुलो)',
+    nepaliNameRoman: 'Amla Powder / Amala ko Dhulo (Indian Gooseberry)',
+    originBelt: 'Terai & Mid-Hills Wild Himalayan Orchards (Product of Nepal 🇳🇵)',
+    shelfLife: '12 months when kept sealed away from moisture in its airtight glass jar',
+    whatItIs:
+      'NaturesMud Premium Amla Powder (100 GM Glass Jar) is cold-dehydrated and micro-milled from 100% pure wild Himalayan Amla (Indian Gooseberry / Phyllanthus emblica) fruit pulp—completely free from seeds, twigs, synthetic citric acid, or starch fillers. Revered in Ayurveda as an everyday Rasayana, whole food amla provides up to 20x more bioactive Vitamin C than fresh orange juice alongside ellagitannins and dietary polyphenols.',
+    nepaliKitchenUses: [
+      'Morning Immunity Vitamin C Elixir: Stir 1/2 teaspoon of Amla Powder into a glass of lukewarm water with 1 teaspoon of raw honey and a tiny pinch of Himalayan Black Salt (Bire Noon) on an empty stomach.',
+      'Traditional Hair Growth & Scalp Pack: Mix 2 tablespoons of Amla Powder with plain dahi (yogurt) or warm coconut oil/fenugreek water into a smooth paste; apply to hair roots for 30 minutes before rinsing.',
+      'Non-Heme Iron Absorption Booster: Add a pinch of Amla Powder to green dal, spinach saag, or toddler meals (10M+) so natural Vitamin C helps the body absorb plant-based iron.',
+      'DIY Glowing Skin Face Mask: Blend 1 teaspoon of Amla Powder with honey or rose water for a fresh botanical antioxidant facial pack.',
+    ],
+    whoItSuits:
+      'Built for Kathmandu & Nepal families strengthening seasonal immunity against urban dust and weather shifts, individuals experiencing hair thinning, people optimizing daily skin collagen support, and Ayurveda enthusiasts.',
+    monsoonStorage:
+      'Pure fruit pulp powder absorbs atmospheric humidity rapidly because we use 0% chemical anti-caking powders. Always use a completely dry spoon and tightly lock the glass jar cap immediately.',
+    comparisonTitle: 'NaturesMud Wild Himalayan Amla Powder vs Generic Herbal Market Packs',
+    comparisonRows: [
+      {
+        feature: 'Edible Grade vs Cosmetic Grade',
+        naturesMud: '100% Edible Food-Grade Seedless Fruit Pulp (Kitchen + Hair/Skin safe)',
+        typicalMarket: 'Often milled with woody crushed seeds or labeled "For External Use Only"',
+      },
+      {
+        feature: 'Processing Temperature',
+        naturesMud: 'Gentle Cold Dehydration & Micro-Milling to protect Vitamin C',
+        typicalMarket: 'High-heat kiln drying that oxidizes sensitive ascorbic acid and tannins',
+      },
+      {
+        feature: 'Packaging & Hygiene',
+        naturesMud: 'Tamper-evident sealed airtight Food-Grade Glass Jar',
+        typicalMarket: 'Flimsy paper or thin poly-bags prone to monsoon clumping and mold',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of Amla Powder (अमला पाउडर) in Nepal?',
+        a: 'NaturesMud Premium Amla Powder (100 GM Glass Jar) is priced at Rs. 495 in Nepal (Rs. 495 per 100g). We provide 24-hour home delivery in Kathmandu Valley and COD delivery across all 77 districts.',
+      },
+      {
+        q: 'Can I both drink NaturesMud Amla Powder and use it as a hair mask?',
+        a: 'Yes! Because it is 100% pure edible food-grade seedless Himalayan Amla pulp with zero chemicals or dyes, it is safe for both internal consumption (morning immunity drink) and external hair/skin masks.',
+      },
+      {
+        q: 'How do I take Amla Powder daily without hurting my teeth or stomach?',
+        a: 'Always dilute 1/2 to 1 level teaspoon in a full glass (200–250ml) of lukewarm water (optionally with a drop of honey after it cools) and rinse your mouth with plain water afterwards to protect tooth enamel from natural citric/ascorbic acidity.',
+      },
+      {
+        q: 'Does Amla Powder help reduce hair fall?',
+        a: 'In traditional Ayurveda and nutrition, amla provides natural Vitamin C (vital for collagen synthesis around hair follicles) and polyphenols that nourish scalp circulation both from inside out and as a topical curd/water hair mask.',
+      },
+      {
+        q: 'Why does pure Amla Powder taste sour and slightly astringent?',
+        a: 'Authentic Indian Gooseberry is naturally tangy and astringent due to its high Vitamin C and ellagitannin content. We never mask it with sugar or artificial sweeteners.',
+      },
+    ],
+    complementarySlugs: ['beetroot-powder', 'moringa-leaf-powder', 'pure-himalayan-black-salt-bire-noon'],
+  },
+  'kiwi-chips': {
+    slug: 'kiwi-chips',
+    seoTitle: 'Kiwi Chips Price in Nepal | Dried Kiwi | NaturesMud',
+    metaDescription:
+      'Buy Kiwi Chips (100 GM Standup Ziplock) at Rs. 550 in Nepal. 100% pure dehydrated Ilam & Mustang kiwifruit slices with 0% added sugar. Fast Kathmandu delivery.',
+    nepaliNameDevanagari: 'किवि चिप्स (सुकाएको किवि)',
+    nepaliNameRoman: 'Kiwi Chips (Sukako Kiwi Slices)',
+    originBelt: 'Ilam, Panchthar & Kavre Mid-Hills (1,400m–2,100m)',
+    shelfLife: '9 months when zippered tightly in cool, dry pantry',
+    whatItIs:
+      'NaturesMud Kiwi Chips are slowly air-dehydrated at low temperature from ripe, hillside-grown Nepali kiwifruit slices (packed fresh at Rs. 550 for 100 GM in an easy-reseal standup ziplock pouch). Each tangy-sweet slice concentrates natural Vitamin C, actinidin digestive enzyme, potassium, and soluble fruit fiber with zero added cane sugar, zero sulphur dioxide preservatives, and zero artificial green food dyes.',
+    nepaliKitchenUses: [
+      'Kids & Office Crisp Snack: Ready-to-eat tangy kiwi rings straight from the 100 GM standup ziplock pouch for school tiffin boxes, library study sessions, and Kathmandu traffic commutes.',
+      'Gym & Running Energy Booster: Pair 4–5 slices with raw almonds or Greek yogurt 30 minutes before workouts or Himalayan day hikes for fast natural fruit energy and potassium.',
+      'Morning Yogurt, Oats & Smoothie Bowls: Crumble crisp kiwi rings over dahi (curd), chia pudding, or overnight oats for bright vitamin C flavor and natural crunch.',
+      'Refreshing Infused Detox Water & Tea: Steep 2–3 dehydrated kiwi slices in a water bottle or mild herbal tea for citrus-kiwi flavor with zero sugary syrups.',
+    ],
+    whoItSuits:
+      'Ideal for school kids needing sugar-free tiffin crunch, expectant and nursing mothers craving tangy Vitamin C bites, gym athletes and trekkers packing ultra-light fruit fuel, and anyone replacing fried potato chips or candy. For toddlers under 4 years, always soak and mash into soft purees from 12+ months to avoid dry-slice choking hazards.',
+    monsoonStorage:
+      'Dehydrated kiwifruit is rich in natural fruit sugars that turn chewy if exposed to Kathmandu’s monsoon moisture. Squeeze out excess air, press the standup ziplock completely shut after every serving, and refrigerate if extra-crisp snap is preferred.',
+    comparisonTitle: 'NaturesMud Dehydrated Kiwi Chips vs Bulk Import Candied Kiwi Slices',
+    comparisonRows: [
+      {
+        feature: 'Added Sugar & Syrup Glaze',
+        naturesMud: '0% Added Sugar, 0% Glucose Syrup — Pure Dehydrated Fruit Only',
+        typicalMarket: 'Often candied in 30–50% sugar syrup to mask unripe sour fruit',
+      },
+      {
+        feature: 'Coloring & SO2 Preservatives',
+        naturesMud: 'Natural golden-amber dried slice color with 0% artificial dyes or sulphites',
+        typicalMarket: 'Bright neon-green synthetic food dyes + E220 sulfur dioxide preservatives',
+      },
+      {
+        feature: 'Origin & Freshness',
+        naturesMud: 'Ilam, Kavre & Mustang small-batch harvests packed in airtight resealable pouches',
+        typicalMarket: 'Unknown multi-year warehouse loose bulk bins exposed to air & dust',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of Kiwi Chips (किवि चिप्स) in Nepal?',
+        a: 'NaturesMud Dehydrated Kiwi Chips (100 GM Standup Ziplock Pouch) costs Rs. 550 in Nepal. Enjoy same-day/24-hour delivery across Kathmandu, Lalitpur & Bhaktapur and nationwide Cash on Delivery across all 77 districts.',
+      },
+      {
+        q: 'Do NaturesMud Kiwi Chips contain added sugar or neon green food coloring?',
+        a: 'Never. Many supermarket dried kiwis are soaked in thick sugar syrup and dyed neon green. NaturesMud Kiwi Chips are 100% single-ingredient dehydrated kiwifruit with 0% added sugar, 0% artificial dye, and 0% sulphites.',
+      },
+      {
+        q: 'Why are natural Kiwi Chips naturally golden-olive rather than bright neon green?',
+        a: 'True chlorophyll gently shifts to warm golden-olive when sliced kiwifruit dehydrates naturally without synthetic green dye or E220 sulfite bleaching — a clear visual guarantee of purity.',
+      },
+      {
+        q: 'How does Kiwi Chips support digestion and immunity?',
+        a: 'Kiwifruit naturally contains concentrated Vitamin C, soluble/insoluble fiber, and the unique plant proteolytic enzyme actinidin (when gently dried at low heat), supporting comfortable digestion and daily immune defenses.',
+      },
+      {
+        q: 'Are Kiwi Chips safe for babies and toddlers?',
+        a: 'Whole chewy/crisp slices pose a choking risk for children under 4 years. For children aged 12+ months (as advised by your pediatrician), soak 1–2 slices in warm water until soft and blend smoothly into yogurt, oats, or fruit puree.',
+      },
+    ],
+    complementarySlugs: ['dehydrated-apple', 'dehydrated-mango', 'dried-cranberries'],
+  },
+  'pumpkin-powder': {
+    slug: 'pumpkin-powder',
+    seoTitle: 'Pumpkin Powder Price in Nepal | Baby & Soup | NaturesMud',
+    metaDescription:
+      'Buy Pumpkin Powder (100 GM Glass Jar) at Rs. 450 in Nepal. 100% pure dehydrated Nepali Pharsi for baby lito (6M+), soups, mothers & pancakes.',
+    nepaliNameDevanagari: 'फर्सी पाउडर (शुद्ध फर्सीको धुलो)',
+    nepaliNameRoman: 'Pharsi ko Dhulo (Pumpkin Powder)',
+    originBelt: 'Kavre, Dhading & Chitwan Terai-Midhill Farms',
+    shelfLife: '12 months in airtight glass jar away from heat & moisture',
+    whatItIs:
+      'NaturesMud Pumpkin Powder is fine, sun-cured flour micro-milled from 100% naturally sweet ripe orange Nepali pumpkins (Pharsi), packed in a reusable 100 GM airtight glass jar for Rs. 450. Naturally rich in beta-carotene (pro-vitamin A), plant fiber, and soothing complex carbohydrates, it dissolves smoothly into baby jaulo/lito, comforting golden soups, pancakes, and spiced latte drinks in seconds without cutting or boiling a whole squash.',
+    nepaliKitchenUses: [
+      'Stage 1 Baby Weaning Lito & Jaulo (from 6 months, as advised by your pediatrician): Stir 1/2 to 1 teaspoon into warm cooked rice jaulo, dal water, or millet lito with a drop of homemade ghee for creamy, tummy-gentle golden porridge.',
+      'Mothers & Family Creamy Golden Soup: Whisk 2 tablespoons into simmering vegetable or chicken stock with garlic, black pepper, and a pinch of Himalayan Pink Salt for instant, hotel-style velvety pumpkin soup in 3 minutes.',
+      'Kids Fluffy Pharsi Pancakes, Rotis & Halwa: Mix 1.5 tablespoons directly into whole-wheat roti dough (pharsi paratha) or pancake batter for natural golden color, fiber, and soft texture.',
+      'Gym Post-Workout Oats & Spiced Latte: Stir 1 tablespoon into warm oatmeal with cinnamon and chia seeds, or froth into warm milk with a pinch of nutmeg for a micronutrient-dense recovery drink.',
+    ],
+    whoItSuits:
+      'Crafted for parents beginning baby solid foods (from 6 months, as advised by your pediatrician), pregnant and postpartum Nepali mothers seeking gentle vitamin-A and potassium nutrition, kids who push fresh vegetables aside, busy home cooks wanting instant soup thickener, and gym-goers adding clean low-fat vegetable micronutrients.',
+    monsoonStorage:
+      'With 0% chemical anti-caking powders, fine vegetable flour draws humidity quickly in Kathmandu rain. Always scoop with a bone-dry spoon and seal the gold-capped glass jar tightly after every use.',
+    comparisonTitle: 'NaturesMud Pure Pharsi Powder vs Refined Soup Mixes & Cerelac',
+    comparisonRows: [
+      {
+        feature: 'Ingredient Purity',
+        naturesMud: '100% Whole Dehydrated Nepali Pharsi (Orange Pumpkin Flesh) — 1 Ingredient',
+        typicalMarket: 'Instant soup packets rely on cornstarch, MSG, maltodextrin, and thickeners',
+      },
+      {
+        feature: 'Sugar & Sodium',
+        naturesMud: '0% Added Sugar, 0% Added Salt — Safe for Baby Lito from 6+ Months',
+        typicalMarket: 'Commercial baby cereals & packet soups contain refined sugar and excess sodium',
+      },
+      {
+        feature: 'Shelf Convenience',
+        naturesMud: '12-month pantry glass jar — 100g equals ~1.1kg fresh peeled pumpkin flesh',
+        typicalMarket: 'Cut fresh pumpkin spoils in 3–4 days and requires peeling, deseeding & boiling',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of Pumpkin Powder (फर्सी पाउडर) in Nepal?',
+        a: 'NaturesMud Pure Pumpkin Powder (100 GM Glass Jar) is Rs. 450 across Nepal. Same-day/next-day Kathmandu Valley delivery is available with Cash on Delivery to all 77 districts.',
+      },
+      {
+        q: 'Can I feed NaturesMud Pumpkin Powder to my 6-month-old baby?',
+        a: 'Yes! Single-ingredient pure pumpkin powder is gentle on tiny tummies and naturally free of salt, sugar, and dairy. You may introduce 1/2 teaspoon dissolved cleanly into warm water, breastmilk/formula, or soft rice jaulo from 6 months, as advised by your pediatrician.',
+      },
+      {
+        q: 'How does 100g of NaturesMud Pumpkin Powder compare to fresh pumpkin (Pharsi)?',
+        a: 'Pumpkin is roughly 90% water, so 100g of gently dehydrated NaturesMud Pumpkin Powder concentrates roughly 1 kg to 1.1 kg of peeled fresh orange pumpkin nutrition into a spoon-ready jar.',
+      },
+      {
+        q: 'How should mothers and gym-goers use Pumpkin Powder daily?',
+        a: 'Mothers love whisking it into postpartum warm dal, soups, or fluffy kids parathas, while athletes blend 1 tablespoon into oats, smoothies, or post-workout mashed bowls for beta-carotene, potassium, and easy carbs.',
+      },
+      {
+        q: 'Does NaturesMud Pumpkin Powder thicken soups and sauces naturally?',
+        a: 'Yes, its natural soluble vegetable fibers act as a clean gluten-free thickener—2 tablespoons simmered for 2 minutes turns thin broth into restaurant-rich creamy pumpkin soup.',
+      },
+    ],
+    complementarySlugs: ['carrot-powder', 'sweet-potato-powder', 'dates-powder'],
+  },
+  'abc-powder': {
+    slug: 'abc-powder',
+    seoTitle: 'ABC Powder Price in Nepal | Apple Beetroot Carrot | NaturesMud',
+    metaDescription:
+      'Buy ABC Powder (90 GM Glass Jar) at Rs. 795 in Nepal. 100% pure Apple, Beetroot & Carrot triple superfood for gym stamina, glow & mothers.',
+    nepaliNameDevanagari: 'एबिसी पाउडर (स्याउ | चुकन्दर | गाजर)',
+    nepaliNameRoman: 'ABC Powder (Apple Beetroot Carrot Mix)',
+    originBelt: 'Mustang/Jumla Apples, Terai Beetroots & Valley Carrots',
+    shelfLife: '12 months sealed tightly in a cool, dark cupboard',
+    whatItIs:
+      'NaturesMud ABC Powder unites Nepal’s classic triple-nutrient miracle juice trio — Himalayan Apple, Ruby Beetroot, and Crisp Orange Carrot — gently dehydrated at low temperatures and micro-milled into one instant 90 GM Glass Jar for Rs. 795. Packed with natural dietary nitrates, beta-carotene, fruit pectin fiber, and polyphenols with 0% added sugar, fillers, or dyes, one spoon creates vibrant ABC elixirs without washing a juicer.',
+    nepaliKitchenUses: [
+      '30-Second Morning Glow Elixir: Whisk 1 teaspoon (5g) of ABC Powder into a glass of lukewarm water or fresh warm milk with a squeeze of lemon (optional 1/2 tsp Dates Powder) on an empty stomach for daily vitality.',
+      'Pre-Workout Gym & Running Nitric Oxide Shot: Stir 1–1.5 tablespoons into cold water 45 minutes before training for natural beetroot dietary nitrates, potassium, and crisp apple energy with zero synthetic caffeine crashes.',
+      'Mothers & Pregnant Women Daily Micronutrient Boost: Blend 1 teaspoon into dahi lassi, morning oats, or chana/almonds smoothie for a folate-, antioxidant-, and vitamin-C-friendly whole-food boost.',
+      'Kids Natural Ruby Smoothies & Colorful Paratha/Pancake Mix: Knead 1 tablespoon into wheat atta for cheerful pink-magenta rotis/pooris or whirl into banana milkshakes so picky eaters love vegetables.',
+    ],
+    whoItSuits:
+      'Designed for gym athletes and runners chasing nitric oxide endurance, busy professionals and expectant mothers wanting daily ABC juice convenience without vegetable prep, skincare enthusiasts eating for radiant glow from within, parents upgrading kids tiffins, and babies aged 8+ months (as advised by your pediatrician, after testing single foods).',
+    monsoonStorage:
+      'Natural fruit pectin in Himalayan apple and beetroot draws humidity fast during Nepal’s rainy season. Keep away from stove steam, scoop strictly with a dry stainless spoon, and lock the gold lid tight.',
+    comparisonTitle: 'NaturesMud Pure ABC Powder vs Commercial Juices & Multivitamin Fizz',
+    comparisonRows: [
+      {
+        feature: 'Formula Cleanliness',
+        naturesMud: '100% Whole Himalayan Apple, Beetroot & Carrot Only — Whole Fiber Included',
+        typicalMarket: 'Packaged ABC juices paste concentrate + sugar; cheap powders pad with maltodextrin',
+      },
+      {
+        feature: 'Dietary Nitrates & Beta-Carotene',
+        naturesMud: 'Low-heat dehydration preserves delicate beet betalains, carrot carotenoids & pectin',
+        typicalMarket: 'Ultra-pasteurized bottled juice strips heat-sensitive enzymes and fiber',
+      },
+      {
+        feature: 'Prep Time & Cost per Glass',
+        naturesMud: 'Stirs in 15 seconds (~Rs. 44 per 5g glass across 18 servings; zero juicer cleanup)',
+        typicalMarket: 'Requires peeling 3 separate produce items + washing juicer blades daily',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of ABC Powder (Apple Beetroot Carrot) in Nepal?',
+        a: 'NaturesMud ABC Powder (90 GM Airtight Glass Jar) is Rs. 795 in Nepal, delivering roughly 18 daily servings (~Rs. 44 per 5g glass) with fast delivery in Kathmandu Valley and COD nationwide.',
+      },
+      {
+        q: 'Why drink ABC Powder (Apple, Beetroot, Carrot) every morning?',
+        a: 'The classic Apple-Beetroot-Carrot combination pairs beetroot’s natural dietary nitrates (supporting blood flow and stamina) with carrot’s beta-carotene and apple’s polyphenols and soluble fiber for daily vitality, skin radiance, and gym endurance.',
+      },
+      {
+        q: 'How is NaturesMud ABC Powder better than home juicing?',
+        a: 'Juicing discards beneficial pulp fiber and leaves heavy kitchen cleanup. NaturesMud dehydrates whole apple, beetroot, and carrot gently so all soluble fruit fiber, minerals, and pigment antioxidants stay inside every instant spoonful.',
+      },
+      {
+        q: 'Can pregnant mothers and kids consume ABC Powder?',
+        a: 'Yes! With zero caffeine, zero added sugar, and 100% real produce, it makes a wholesome smoothie or pink roti mix for kids and mothers. For babies, introduce from 8+ months (after introducing single ingredients separately, as advised by your pediatrician).',
+      },
+      {
+        q: 'Does ABC Powder dissolve completely in cold water for gym shakes?',
+        a: 'Because NaturesMud keeps natural fruit & root fiber intact (0% chemical emulsifiers or maltodextrin), stirring or shaking vigorously in a gym bottle suspends the silky micro-milled powder cleanly—simply swirl once more before the last sip.',
+      },
+    ],
+    complementarySlugs: ['beetroot-powder', 'carrot-powder', 'amla-powder'],
+  },
+  'dried-mix-berries': {
+    slug: 'dried-mix-berries',
+    seoTitle: 'Dried Mix Berries Price in Nepal | 100g Jar | NaturesMud',
+    metaDescription:
+      'Buy Pure Dried Mix Berries (100 GM Glass Jar) at Rs. 650 in Nepal. Gently dried 5-berry blend with 0 preservatives. Fast Nepal delivery.',
+    nepaliNameDevanagari: 'सुकाएको मिक्स बेरी (मिश्रित बेरी)',
+    nepaliNameRoman: 'Dried Mix Berries (Sukako Mix Berries)',
+    originBelt: 'Selected Orchard & Mountain Berry Blend ',
+    shelfLife: '12 months in airtight glass jar away from heat & moisture',
+    whatItIs:
+      'NaturesMud Dried Mix Berries brings together five antioxidant-rich whole berries — strawberries, blueberries, raspberries, blackberries, and cranberries — gently low-temperature dried below 45°C and sealed inside a reusable 100 GM airtight Glass Jar for Rs. 650. Every batch is 100% pure fruit with zero artificial colors, zero sulphur dioxide, and zero artificial preservatives.',
+    nepaliKitchenUses: [
+      'Morning Yogurt (Dahi), Chia Pudding & Overnight Oats: Scatter 1–2 tablespoons over thick Nepali dahi, soaked chia seeds, or warm oats for natural berry sweetness, bright color, and crisp-chewy contrast.',
+      'Office Desk & School Tiffin Fruit Snack (4+ Years): Enjoy 1 handful directly from the jar instead of candy or biscuits, or pack with raw almonds and makhana in school tiffin boxes.',
+      'Expectant & Nursing Mothers Antioxidant Trail Mix: Toss with pumpkin seeds, walnuts, and roasted cashews for a clean Vitamin C and anthocyanin snack between meals.',
+      'Post-Workout Berry Smoothies & Healthy Baking: Blend into protein shakes, milkshakes, or fold into whole-wheat pancakes and muffins with Dates Powder.',
+    ],
+    whoItSuits:
+      'Ideal for families seeking a natural whole-fruit snack, students and office professionals needing screen-eye and antioxidant nutrition, expectant and nursing mothers looking for tangy whole-berry snacks, gym athletes topping smoothies and oatmeal, and school kids aged 4+ years. For toddlers aged 12+ months (as advised by your pediatrician), always soak in warm water and puree completely smooth to avoid dry-berry choking hazards.',
+    monsoonStorage:
+      'Natural dried berries draw humidity rapidly during Nepal’s monsoon season because we never coat fruit with synthetic anti-caking powders or paraffin wax. Keep away from stove steam, scoop with a dry spoon, and tighten the black metal lid immediately after every serving.',
+    comparisonTitle: 'NaturesMud Dried Mix Berries vs Market Sugar-Glazed Mixed Berries',
+    comparisonRows: [
+      {
+        feature: 'Added Sugar & Syrup Glaze',
+        naturesMud: 'Pure Gently Dried 5-Berry Blend',
+        typicalMarket: 'Often soaked in 35–50% cane sugar syrup and sunflower oil gloss',
+      },
+      {
+        feature: 'Preservatives & Sulphur',
+        naturesMud: '0% Added Preservatives, 0% Sulphur Dioxide (E220), 0% Artificial Dyes',
+        typicalMarket: 'Uses potassium sorbate, sulphites, or synthetic food coloring to fake brightness',
+      },
+      {
+        feature: 'Packaging & Freshness',
+        naturesMud: '100 GM Reusable Airtight Glass Jar — 5 Whole Berries Visible & Protected',
+        typicalMarket: 'Flimsy plastic pouches or unsealed loose bins exposed to moisture & dust',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of Dried Mix Berries in Nepal?',
+        a: 'NaturesMud Dried Mix Berries (100 GM Airtight Glass Jar) costs Rs. 650 in Nepal (discounted from Rs. 750 MRP). Enjoy 24–48 hour express delivery in Kathmandu Valley and Cash on Delivery across all 77 districts.',
+      },
+      {
+        q: 'Which berries are included in NaturesMud Dried Mix Berries?',
+        a: 'Each 100 GM Glass Jar features a vibrant, gently dried blend of strawberries, blueberries, raspberries, blackberries, and cranberries — with zero artificial preservatives.',
+      },
+      {
+        q: 'Do NaturesMud Dried Mix Berries contain added sugar or preservatives?',
+        a: 'No. NaturesMud Dried Mix Berries are gently dehydrated at low temperature with 0% artificial preservatives and 0% synthetic dyes.',
+      },
+      {
+        q: 'How should I use Dried Mix Berries every day?',
+        a: 'Eat 1–2 tablespoons directly as a wholesome natural fruit snack, sprinkle over morning dahi (curd), chia pudding, oatmeal, or pancakes, or blend into smoothies and trail mixes with nuts and seeds.',
+      },
+      {
+        q: 'Are Dried Mix Berries safe for babies and toddlers?',
+        a: 'Whole dried berries pose a choking hazard for children under 4 years. For toddlers aged 12+ months (as advised by your pediatrician), soak 1 tablespoon in warm water for 15 minutes until completely soft and puree smooth into yogurt or porridge.',
+      },
+    ],
+    complementarySlugs: ['dried-blueberries', 'dried-cranberries', 'chia-seeds'],
+  },
+  'naturesmud-flax-seeds-350gm': {
+    slug: 'naturesmud-flax-seeds-350gm',
+    seoTitle: 'Naturesmud Flax Seeds 350gm Price in Nepal | Omega-3',
+    metaDescription: 'Buy Naturesmud Flax Seeds 350gm (Alash/Alsi) at Rs. 480 in Nepal. Rich plant Omega-3 & fiber for heart & digestion. Fast delivery across Nepal.',
+    nepaliNameDevanagari: 'प्रिमियम आलसको बिया (३५० ग्राम)',
+    nepaliNameRoman: 'Alash / Alas / Alsi (Premium Flax Seeds 350gm Jar)',
+    originBelt: 'Mid-Hill & Terai Agricultural Belt, Nepal (Triple-Cleaned Raw Harvest)',
+    shelfLife: '12 months sealed in an airtight jar away from direct sunlight',
+    whatItIs:
+      'Naturesmud Flax Seeds 350gm (Alash / आलस) is a family-size airtight jar of triple-cleaned, raw whole flax seeds packed fresh in Nepal. Rich in plant-based Omega-3 (ALA), dietary fiber, lignans, and plant protein with 0% additives, 0% preservatives, and 0% oil coating.',
+    nepaliKitchenUses: [
+      'Traditional Nepali Alash Ko Achar: Lightly dry-roast whole seeds for 2 minutes until fragrant, then grind with garlic, chili, lemon juice, and Himalayan Pink Salt.',
+      'Morning Dahi, Oats & Smoothie Boost: Grind fresh and stir 1 tablespoon into oatmeal, dahi (curd), or banana smoothies for optimal Omega-3 absorption.',
+      'Whole-Wheat Roti & Paratha Dough: Mix 1–2 tablespoons of freshly ground flax meal into atta dough for fiber-rich daily rotis.',
+      'Healthy Baking & Laddus: Combine 1 tablespoon ground flax with 3 tablespoons warm water to bind homemade energy laddus or pancakes.',
+    ],
+    whoItSuits:
+      'Ideal for adults supporting heart health, balanced cholesterol, and digestive regularity; vegetarians seeking plant Omega-3 (ALA); fitness enthusiasts; and Nepali families looking for a value 350 GM jar of pure Alash.',
+    monsoonStorage:
+      'Whole flax seeds preserve delicate Omega-3 oils far better than pre-ground meal. Grind only 3–5 days worth at a time and seal the main 350 GM jar tightly in a cool, dark cupboard away from monsoon humidity.',
+    comparisonTitle: 'Naturesmud Flax Seeds 350gm vs Loose Market Alash',
+    comparisonRows: [
+      {
+        feature: 'Purity & Cleaning',
+        naturesMud: 'Triple-cleaned whole seeds — zero dust, stones, husk debris, or oil sheen',
+        typicalMarket: 'Often contains dust, chaff, broken seeds, or uneven moisture',
+      },
+      {
+        feature: 'Packaging & Value',
+        naturesMud: 'Sealed 350 GM food-grade jar — Rs. 480 (Rs. 137.14 / 100g)',
+        typicalMarket: 'Open plastic sacks exposed to humidity and rancidity',
+      },
+      {
+        feature: 'Additives & Freshness',
+        naturesMud: '100% raw single-ingredient flax seeds, batch-dated in Kathmandu',
+        typicalMarket: 'Unknown harvest age or mixed lots',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of Naturesmud Flax Seeds 350gm in Nepal?',
+        a: 'Naturesmud Flax Seeds 350gm (Alash / आलस) costs Rs. 480 in Nepal (only Rs. 137.14 per 100g). We deliver within 24–48 hours in Kathmandu Valley and 2–5 business days across all 77 districts of Nepal.',
+      },
+      {
+        q: 'Should I eat flax seeds whole or ground for best Omega-3 absorption?',
+        a: 'Grinding flax seeds fresh before eating unlocks the inner Omega-3 (ALA) fatty acids and lignans for better digestion and absorption.',
+      },
+      {
+        q: 'What are the main benefits of Naturesmud Flax Seeds?',
+        a: 'Flax seeds provide plant Omega-3 (ALA) and dietary fiber that support heart health, promote healthy digestion, help maintain healthy cholesterol levels, support brain function, and strengthen bones.',
+      },
+      {
+        q: 'Can I make traditional Nepali Alash ko Achar with these seeds?',
+        a: 'Yes. Lightly dry-roast the seeds on a medium pan for 2–3 minutes until fragrant, cool briefly, and grind with roasted garlic, chili, lemon juice, and Himalayan Pink Salt.',
+      },
+    ],
+    complementarySlugs: ['chia-seeds', 'pumpkin-seeds', 'sunflower-seeds'],
+  },
+  'roasted-makhana-powder-200gm': {
+    slug: 'roasted-makhana-powder-200gm',
+    seoTitle: 'Roasted Makhana Powder 200gm Price in Nepal | NaturesMud',
+    metaDescription: 'Buy Roasted Makhana Powder (200 GM Jar) at Rs. 950 MRP in Nepal. 100% pure roasted fox nuts flour, no added sugar & gluten-free. Fast Nepal delivery.',
+    nepaliNameDevanagari: 'भुटेको मखाना पाउडर (२०० ग्राम)',
+    nepaliNameRoman: 'Roasted Makhana Powder / Phool Makhana Flour (200gm Jar)',
+    originBelt: 'Mithila / Terai Wetland Ponds & Small-Batch Roasting',
+    shelfLife: '9–12 months sealed tightly in a cool, dry place',
+    whatItIs:
+      'Naturesmud Roasted Makhana Powder (200 GM Airtight Jar, Rs. 950 MRP) is made from carefully selected Mithila makhana (fox nuts / lotus seeds), gently dry-roasted and finely milled into a smooth, naturally gluten-free flour with no added sugar and no preservatives.',
+    nepaliKitchenUses: [
+      'Morning Porridge & Baby/Family Lito: Whisk 1–2 teaspoons into warm milk or cooked porridge and simmer for 2–3 minutes (from 6 months as advised by your pediatrician).',
+      'Smoothies & Milkshakes: Blend 1 tablespoon into banana, date, or protein smoothies for mild nutty flavor.',
+      'Traditional Makhana Kheer & Halwa: Simmer 2–3 tablespoons in milk with Nuts & Seeds Powder, cardamom, and Dates Powder.',
+      'Pancakes, Cookies & Thickener: Fold into pancake or cookie batter, or whisk into soups and gravies as a gluten-free thickener.',
+    ],
+    whoItSuits:
+      'Ideal for Nepali families seeking ready-to-use makhana flour, fasting (vrat) recipes, homemade baby porridge (from 6 months as advised by your pediatrician), elders, and gluten-free home baking.',
+    monsoonStorage:
+      'Always scoop with a clean, bone-dry spoon and seal the airtight jar lid immediately after every use, storing away from stove steam and monsoon humidity.',
+    comparisonTitle: 'Naturesmud Roasted Makhana Powder vs Market Instant Mixes',
+    comparisonRows: [
+      {
+        feature: 'Ingredients & Purity',
+        naturesMud: '100% Pure Roasted Makhana (Fox Nuts / Lotus Seeds) — Single Ingredient',
+        typicalMarket: 'Often blended with refined flour, milk powder, or maltodextrin',
+      },
+      {
+        feature: 'Sugar & Preservatives',
+        naturesMud: '0% Added Sugar, 0% Preservatives, 0% Artificial Flavors',
+        typicalMarket: 'Frequently sweetened with cane sugar or synthetic flavorings',
+      },
+      {
+        feature: 'Convenience & Value',
+        naturesMud: 'Pre-roasted & finely milled 200 GM jar — Rs. 950 MRP (Rs. 475 / 100g)',
+        typicalMarket: 'Requires sorting, roasting, cooling, and grinding whole puffs at home',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of Roasted Makhana Powder 200gm in Nepal?',
+        a: 'Naturesmud Roasted Makhana Powder (200 GM Jar) is Rs. 950 MRP in Nepal (Rs. 475 per 100g), with fast delivery across Kathmandu Valley and all 77 districts.',
+      },
+      {
+        q: 'Is Roasted Makhana Powder naturally gluten-free?',
+        a: 'Yes. Made purely from roasted lotus seeds (makhana), it is naturally gluten-free and traditionally fasting (vrat) friendly.',
+      },
+      {
+        q: 'How do I use Roasted Makhana Powder?',
+        a: 'Stir into warm milk, porridge, smoothies, kheer, halwa, or pancake batter, or use a spoonful to thicken soups and gravies.',
+      },
+    ],
+    complementarySlugs: ['nuts-and-seeds-powder', 'dates-powder', 'makhana-fox-nuts'],
+  },
+  'nuts-and-seeds-powder': {
+    slug: 'nuts-and-seeds-powder',
+    seoTitle: 'Nuts & Seeds Powder 100gm Price in Nepal | NaturesMud',
+    metaDescription: 'Buy Nuts & Seeds Powder (100 GM Glass Jar) at Rs. 650 in Nepal. 8 nutritious ingredients: Cashews, Almonds, Makhana, Pista & 4 seeds. Fast delivery.',
+    nepaliNameDevanagari: 'नट्स एण्ड सिड्स पाउडर (८ पौष्टिक सामग्री)',
+    nepaliNameRoman: 'Nuts & Seeds Powder (8-Ingredient Dry Fruit & Seed Mix)',
+    originBelt: 'Small-Batch Blended in Kathmandu from Selected Whole Nuts & Seeds',
+    shelfLife: '6–9 months sealed tightly in a cool, dry place away from heat',
+    whatItIs:
+      'Naturesmud Nuts & Seeds Powder (100 GM Glass Jar, Rs. 650) is a plant-based blend of 8 nutritious ingredients: Kajoo (Cashews), Badam (Almonds), Makhana (Fox Nuts), Pista (Pistachios), Pumpkin Seeds, Sunflower Seeds, Chia Seeds, and Flax Seeds — with zero added sugar and zero preservatives.',
+    nepaliKitchenUses: [
+      'Warm Nut Milk: Stir 1–2 teaspoons into warm milk or plant milk (optionally with Dates Powder).',
+      'Porridge, Oats & Kheer Fortifier: Mix 1 tablespoon into warm oatmeal, kheer, or Roasted Makhana Powder porridge.',
+      'Smoothies & Dahi: Blend into banana smoothies, protein shakes, or morning curd (dahi).',
+      'Pancakes & Energy Laddus: Fold into pancake batter or combine with ghee and Dates Powder for homemade laddus.',
+    ],
+    whoItSuits:
+      'Ideal for families, students, professionals, gym-goers, and vegetarians seeking an 8-ingredient plant-based nut and seed blend. Contains tree nuts — check allergen tolerance and consult a pediatrician before offering to young infants.',
+    monsoonStorage:
+      'Keep the glass jar tightly sealed with the black metal lid, use a dry spoon, and store in a cool cupboard or refrigerate after opening during humid months.',
+    comparisonTitle: 'Naturesmud Nuts & Seeds Powder vs Commercial Malt Drinks',
+    comparisonRows: [
+      {
+        feature: 'Core Ingredients',
+        naturesMud: '8 Whole Nuts & Seeds: Kajoo, Badam, Makhana, Pista, Pumpkin, Sunflower, Chia & Flax',
+        typicalMarket: 'Often led by sugar, malt extract, and minimal nut flavoring',
+      },
+      {
+        feature: 'Sugar & Additives',
+        naturesMud: '0% Added Sugar, 0% Artificial Flavors, 0% Preservatives',
+        typicalMarket: 'Frequently high in added sugar, emulsifiers, and stabilizers',
+      },
+      {
+        feature: 'Packaging',
+        naturesMud: '100 GM Reusable Airtight Glass Jar — Rs. 650',
+        typicalMarket: 'Refill pouches exposed to air and moisture after opening',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the price of Nuts & Seeds Powder 100gm in Nepal?',
+        a: 'Naturesmud Nuts & Seeds Powder (100 GM Glass Jar) costs Rs. 650 in Nepal, with 24–48h Kathmandu Valley delivery and COD nationwide.',
+      },
+      {
+        q: 'Which 8 ingredients are in Nuts & Seeds Powder?',
+        a: 'Kajoo (Cashews), Badam (Almonds), Makhana (Fox Nuts), Pista (Pistachios), Pumpkin Seeds, Sunflower Seeds, Chia Seeds, and Flax Seeds.',
+      },
+      {
+        q: 'Are there allergen precautions for this blend?',
+        a: 'Yes. It contains tree nuts (cashews, almonds, pistachios) and seeds. Anyone with nut allergies should avoid it; introduce individual allergens separately for young children with pediatrician guidance.',
+      },
+    ],
+    complementarySlugs: ['roasted-makhana-powder-200gm', 'dates-powder', 'banana-powder'],
+  },
 };
 
 export function getProductDossier(
@@ -2392,6 +2944,354 @@ export const TOP_10_NEPALI_LAYERS: Record<string, ProductNepaliLayer> = {
     ],
     storageNp:
       'शुद्ध नरिवलको तेल २४ डिग्री सेल्सियस भन्दा कम तापक्रम (जाडोयाम) मा प्राकृतिक रूपमै जम्छ र गर्मीमा पग्लिन्छ — यो शुद्धताको चिन्ह हो।',
+  },
+  'dry-figs-anjeer': {
+    headingNp: 'अञ्जीर / सुकेको नेभारा (Dry Figs — २०० ग्राम सिसाको जार | रु. ६९०)',
+    summaryNp:
+      'नेचर्स मड ड्राई फिग्स १००% प्राकृतिक, घाममा सुकाइएको सिंगो अञ्जीर हो। यसमा कुनै पनि चिनी, सल्फर वा केमिकल मिसाइएको छैन। यो प्राकृतिक आइरन, क्याल्सियम र फाइबरको भण्डार हो।',
+    usesNp: [
+      'बिहान खाली पेटमा (भिजाएर): राति २–३ वटा अञ्जीर पानीमा भिजाएर बिहान चपाएर खानुहोस् र पानी पिउनुहोस्, यसले कब्जियत हटाउन मद्दत गर्छ।',
+      'खीर र हलुवामा प्राकृतिक गुलियो: चिनीको साटो स–साना टुक्रा बनाएर खीर, सुजीको हलुवा वा ओट्समा मिसाउनुहोस्।',
+      'गर्भवती महिला र बालबालिकाको लागि: रगतमा हेमोग्लोबिन बढाउन र हड्डी बलियो बनाउन दैनिक १–२ वटा खान सकिन्छ।',
+    ],
+    storageNp:
+      'नेपालको बर्खायाममा अञ्जीरलाई ओसबाट बचाउन सधैँ सिसाको जारको बिर्को राम्रोसँग बन्द गर्नुहोस् वा फ्रिजको सुख्खा भागमा राख्नुहोस्।',
+  },
+  'makhana-fox-nuts': {
+    headingNp: 'मखाना / कमलको बिउ (Himalayan Fox Nuts — ५० ग्राम सिसाको जार | रु. ३९०)',
+    summaryNp:
+      'नेचर्स मड मखाना हिमालयन क्षेत्रको १००% शुद्ध, ठूलो दाना (AAA Grade) भएको कमलको बिउ हो। प्रोटिन, क्याल्सियम र एन्टिअक्सिडेन्टले भरिपूर्ण यो खाजा उपवास (व्रत) र बालबालिकाका लागि अत्यन्त उपयुक्त छ।',
+    usesNp: [
+      'घ्यूमा भुटेको क्रन्ची मखाना: थोरै गाईको घ्यूमा मखाना, हिमालयन पिंक सल्ट र मरिच हालेर भुट्नुहोस्, यो चियासँग खाने उत्कृष्ट स्वस्थकर खाजा हो।',
+      'शिशुको लिटो वा खीर: मखानालाई भुटेर धुलो बनाई दूध र खजुर पाउडरसँग पकाएर ६ महिना माथिका शिशुलाई खुवाउन सकिन्छ (बालरोग विशेषज्ञको सल्लाह अनुसार)।',
+      'व्रत र एकादशीको खाजा: सात्विक उपवासको समयमा शरीरलाई ऊर्जा र तृप्ति दिन मखाना उत्तम मानिन्छ।',
+    ],
+    storageNp:
+      'हावा लाग्दा मखाना नरम हुन सक्ने भएकाले सधैँ एयरटाइट सिसाको जारमा बन्द गरी सुख्खा ठाउँमा राख्नुहोस्।',
+  },
+  'dehydrated-mango': {
+    headingNp: 'सुकेको आँप / डिहाइड्रेटेड म्याङ्गो (Dehydrated Mango — १०० ग्राम पाउच | रु. ५९५)',
+    summaryNp:
+      'नेपाली बगैँचाबाट संकलन गरिएको पाकेको आँपलाई कम तापक्रममा प्राकृतिक रूपमा सुकाएर तयार पारिएको डिहाइड्रेटेड आँप। यसमा ०% चिनी र ०% सल्फर मिसाइएको छ।',
+    usesNp: [
+      'बालबालिकाको टिफिन र अफिस स्न्याक: चकलेट वा मिठाईको सट्टा प्राकृतिक अमिलो–गुलियो आँपको चपाउने टुक्राहरू खान दिनुहोस्।',
+      'ट्रेकिङ र यात्राको ऊर्जा: पदयात्रा वा लामो यात्रा गर्दा हल्का, नकुहिने र तुरुन्त ऊर्जा दिने प्राकृतिक फल।',
+      'ओट्स र दहीमा: बिहानको ओटमिल वा दहीमा साना टुक्रा काटेर मिसाउँदा आँपको ताजा स्वाद आउँछ।',
+    ],
+    storageNp:
+      'पाउचको जिप लक सधैँ राम्ररी बन्द गर्नुहोस् र घाम नपर्ने चिसो ठाउँमा राख्नुहोस्।',
+  },
+  'dehydrated-pineapple': {
+    headingNp: 'सुकेको भुइँकटहर (Dehydrated Pineapple — १०० ग्राम पाउच | रु. ५९०)',
+    summaryNp:
+      'पाकेको भुइँकटहरलाई कम तापक्रममा सुकाएर बनाइएको प्राकृतिक रिङहरू। यसमा ब्रोमेलेन (Bromelain) इन्जाइम प्रशस्त मात्रामा पाइन्छ, जसले पाचन क्रियालाई सहज बनाउँछ।',
+    usesNp: [
+      'खाना पछिको पाचन स्न्याक: भारी खाना खाइसकेपछि १–२ टुक्रा चपाएर खाँदा पेट हलुका हुन्छ।',
+      'स्मूदी र ट्रेल मिक्स: काजु, बदाम र फर्सीको बिउसँग मिसाएर घरमै इनर्जी मिक्स बनाउनुहोस्।',
+      'चियासँग स्वस्थ खाजा: बिस्किटको साटो प्राकृतिक अमिलो-गुलियो भुइँकटहरको आनन्द लिनुहोस्।',
+    ],
+    storageNp:
+      'भिजेको हात वा चम्चा नछुनुहोस्। जिप लक बन्द गरेर १२ महिनासम्म सुरक्षित राख्न सकिन्छ।',
+  },
+  'dehydrated-apple': {
+    headingNp: 'मुस्ताङी सुकेको स्याउ रिङ्स (Dehydrated Apple Rings — १०० ग्राम पाउच | रु. ५१०)',
+    summaryNp:
+      'मुस्ताङ तथा जुम्लाका स्याउबाट तयार पारिएको प्राकृतिक स्याउको रिङ। पेक्टिन फाइबर र भिटामिन सीले भरिपूर्ण, चिनी र प्रिजर्भेटिभ मुक्त।',
+    usesNp: [
+      'शिशु तथा बालबालिकाको लागि: दाँत उम्रिँदै गरेका बच्चाहरूलाई चपाउन दिन सुरक्षित र पौष्टिक।',
+      'दालचिनी स्याउ चिया: तातो पानी वा चियामा स्याउको टुक्रा र दालचिनी हालेर प्राकृतिक अरोमा लिनुहोस्।',
+      'सलाद र डेजर्ट: फलफूलको सलाद वा कस्टर्डमा क्रन्च थप्न प्रयोग गर्नुहोस्।',
+    ],
+    storageNp:
+      'ओसिलो वातावरणबाट टाढा राख्नुहोस्। सधैँ हावा नछिर्ने जार वा पाउचमा बन्द राख्नुहोस्।',
+  },
+  'dehydrated-coconut-chips': {
+    headingNp: 'नरिवल चिप्स (Toasted Dehydrated Coconut Chips — १०० ग्राम पाउच | रु. ४७५)',
+    summaryNp:
+      'ताजा नरिवलबाट निकालिएको कुरकुरे चिप्स। तेलमा नतारिएको (Oil-Free), बिना चिनीको प्राकृतिक हेल्दी फ्याट्स (MCTs) को उत्तम स्रोत।',
+    usesNp: [
+      'केटो र लो-कार्ब डाइट: तौल घटाउन चाहनेहरूका लागि भोक लाग्दा चपाउने उत्कृष्ट खाजा।',
+      'स्मूदी बोल र खीरको टपिङ: बिहानको फलफूल वा खीरमाथि छर्केर क्रन्ची स्वाद पाउनुहोस्।',
+      'दैनिक खाजा: चिया वा कफीसँग बिस्कुटको स्वस्थकर विकल्प।',
+    ],
+    storageNp:
+      'हावा पसेमा चिप्स नरम हुन सक्छ, त्यसैले जिप लक कसिलो गरी बन्द गर्नुहोस्।',
+  },
+  'dehydrated-papaya': {
+    headingNp: 'सुकेको मेवा (Dehydrated Papaya Slices — ८० ग्राम पाउच | रु. ४५०)',
+    summaryNp:
+      'तराईका ताजा पाकेका मेवाबाट तयार पारिएको पापेन (Papain) इन्जाइमयुक्त स्लाइस। पेटको पाचन प्रणाली र कब्जियतका लागि विशेष फाइदाजनक।',
+    usesNp: [
+      'पेट सफा राख्न: दैनिक २–३ टुक्रा खाँदा पाचन रस सक्रिय हुन्छ र पेट फुल्ने समस्या कम हुन्छ।',
+      'यात्रा र ट्रेकिङ खाजा: हल्का र पौष्टिक फलको रूपमा ब्यागमा बोक्न सजिलो।',
+      'दही र फ्रुट चाटमा: ताजा मेवा नभएको बेला दहीमा मिसाएर खान।',
+    ],
+    storageNp:
+      'सुख्खा र चिसो दराजमा राख्नुहोस्।',
+  },
+  'dried-blueberries': {
+    headingNp: 'ड्राइड ब्लुबेरी (Wild Dried Blueberries — १०० ग्राम सिसाको जार | रु. ६५०)',
+    summaryNp:
+      'शक्तिशाली एन्थोसायनिन एन्टिअक्सिडेन्टले भरिपूर्ण सिंगो ब्लुबेरी। आँखाको स्वास्थ्य, दिमागको स्मरणशक्ति र मुटुका लागि लाभदायक सुपरफ्रुट।',
+    usesNp: [
+      'बिहानको ओट्स र कर्नफ्लेक्समा: १ चम्चा ब्लुबेरी बिहानको खाजामा मिसाउनुहोस्।',
+      'विद्यार्थी र अफिस कर्मीका लागि: कम्प्युटर स्क्रिनको थकान कम गर्न र दिमाग ताजा राख्न दैनिक एक मुठ्ठी खानुहोस्।',
+      'बेकिङ र केक: मफिन, केक वा प्यानकेकमा बेक गर्न।',
+    ],
+    storageNp:
+      'सिसाको जारमा बन्द गरी घामबाट टाढा राख्नुहोस्।',
+  },
+  'dried-cranberries': {
+    headingNp: 'ड्राइड क्र्यानबेरी (Whole Dried Cranberries — १०० ग्राम सिसाको जार | रु. ४१५)',
+    summaryNp:
+      'प्राकृतिक अमिलो–गुलियो स्वादयुक्त रातो क्र्यानबेरी। पिसाब नलीको संक्रमण (UTI) रोकथाम र मिर्गौला स्वास्थ्यका लागि विश्वप्रसिद्ध।',
+    usesNp: [
+      'UTI रोकथामका लागि: दैनिक १–२ चम्चा क्र्यानबेरी चपाएर खाँदा मूत्र नली सफा रहन मद्दत पुग्छ।',
+      'ट्रेल मिक्स र सलाद: काजु र फर्सीको बिउसँग मिलाएर पौष्टिक खाजा बनाउनुहोस्।',
+      'दही वा खीरमा: अमिलो-गुलियो स्वाद थप्न प्रयोग गर्नुहोस्।',
+    ],
+    storageNp:
+      'सिसाको जारमा बन्द राखी ओसबाट जोगाउनुहोस्।',
+  },
+  'himalayan-pink-salt': {
+    headingNp: 'हिमालयन पिंक सल्ट / सिन्धे नुन (Himalayan Pink Rock Salt — २०० ग्राम जार | रु. २५०)',
+    summaryNp:
+      '८४ भन्दा बढी प्राकृतिक खनिज तत्वहरू (आयरन, म्याग्नेसियम, पोटासियम) युक्त शुद्ध हिमाली सिन्धे नुन। केमिकल र ब्लिचिङ नगरिएको शतप्रतिशत प्राकृतिक।',
+    usesNp: [
+      'दैनिक तरकारी र दालमा: रिफाइन्ड टेबल नुनको सट्टा सम्पूर्ण पारिवारिक खाना पकाउन प्रयोग गर्नुहोस्।',
+      'सलाद र फलफूलमा: काँक्रो, सुन्तला, फ्रुट चाटमा छर्कँदा स्वाद दोब्बर हुन्छ।',
+      'मर्निङ डिटक्स पानी: एक चिम्टी पिंक सल्ट र कागती तातो पानीमा घोलेर बिहान पिउँदा इलेक्ट्रोलाइट्स सन्तुलित रहन्छ।',
+    ],
+    storageNp:
+      'नुनले वातावरणको ओस तान्ने हुनाले प्रयोग गरेपछि बिर्को राम्ररी बन्द गर्नुहोस्।',
+  },
+  'pure-himalayan-black-salt-bire-noon': {
+    headingNp: 'बिरे नुन / हिमाली कालो नुन (Himalayan Black Salt — २०० ग्राम जार | रु. २२०)',
+    summaryNp:
+      'प्राकृतिक सल्फर र खनिजले भरिपूर्ण परम्परागत आयुर्वेदिक बिरे नुन। ग्यास्ट्रिक, अपच, पेट फुल्ने र अमिलो डकार आउने समस्याको अचुक प्राकृतिक समाधान।',
+    usesNp: [
+      'कागती पानी र सर्बत: गर्मीमा कागती, पुदिना र बिरे नुनको पानीले शरीरलाई शीतलता र ऊर्जा दिन्छ।',
+      'अचार र चटनीमा: परम्परागत नेपाली अचार, गोलभेंडाको चटनी र पानीपुरीको पानीमा विशेष सुगन्ध दिन।',
+      'पेट गडबड हुँदा: ज्वानो र बिरे नुन मनतातो पानीसँग खाँदा पेटको दुखाइमा तुरुन्त राहत मिल्छ।',
+    ],
+    storageNp:
+      'सुख्खा सिसाको जारमा राख्नुहोस्, भिजेको हात नछुनुहोस्।',
+  },
+  'premium-cashewnuts': {
+    headingNp: 'काजु / प्रिमियम काजु (Raw Jumbo Cashews W240 — २०० ग्राम जार | रु. ७५०)',
+    summaryNp:
+      'नेचर्स मड प्रिमियम सिङ्गो काजु (W240 Grade)। सेतो, सफा, मीठो र क्रन्ची काजु मुटु स्वस्थ राख्न, बालबालिकाको तौल बढाउन र मस्तिष्क विकासका लागि उत्तम।',
+    usesNp: [
+      'दैनिक ऊर्जा खाजा: बिहान वा दिउँसो ५–६ दाना काजु चपाएर खानुहोस्।',
+      'खीर, हलुवा र मिठाई: नेपाली चाडपर्वमा खीर र मिठाईलाई स्वादिष्ट बनाउन।',
+      'बच्चाको पेस्ट: काजुलाई पिँधेर लिटो वा दूधमा मिसाउँदा क्यालोरी र पोषण बढ्छ।',
+    ],
+    storageNp:
+      'काजुलाई कीरा र ओसबाट बचाउन नेचर्स मडको एयरटाइट सिसाको जारमै राख्नुहोस्।',
+  },
+  'roasted-cashewnuts': {
+    headingNp: 'रोस्टेड काजु (Dry-Roasted Cashews with Himalayan Pink Salt — १५० ग्राम जार | रु. ७५०)',
+    summaryNp:
+      'कुनै पनि तेलमा नतारिएको (Zero Oil), हल्का हिमाली सिन्धे नुनमा मन्द आगोमा भुटिएको क्रन्ची काजु। स्वस्थकर र स्वादिष्ट खाजा।',
+    usesNp: [
+      'साँझको चिया खाजा: पाहुना आउँदा वा अफिसमा चियासँग क्रन्ची खाजाको रूपमा।',
+      'पार्टी र भेटघाट: पेय पदार्थ वा कफीसँग स्वस्थ स्न्याक।',
+      'उपहार: चाडपर्व, जन्मदिन वा भाइटीकामा उपहार दिन आकर्षक सिसाको जार।',
+    ],
+    storageNp:
+      'हावा छिरेमा क्रन्च घट्ने हुँदा प्रयोगपछि तुरुन्त बिर्को बन्द गर्नुहोस्।',
+  },
+  'roasted-almonds': {
+    headingNp: 'रोस्टेड बदाम (Dry-Roasted Almonds with Himalayan Pink Salt — २०० ग्राम जार | रु. ७५०)',
+    summaryNp:
+      'तेल बिना (Oil-Free) सुक्खा भुटिएको प्रिमियम बदाम। भिटामिन ई र प्रोटिनले युक्त, हल्का नुनिलो स्वाद भएको स्वादिष्ट खाजा।',
+    usesNp: [
+      'जिम र वर्कआउट खाजा: वर्कआउट अघि वा पछि प्रोटिन र ऊर्जाको लागि एक मुठ्ठी खानुहोस्।',
+      'अफिस र पढाइको खाजा: भोक लाग्दा जंक फुडको साटो बदाम चपाउनुहोस्।',
+      'भाइटीका र तिहार उपहार: भाइटीकाको मसला र पारिवारिक कोसेलीका लागि उपयुक्त।',
+    ],
+    storageNp:
+      'एयरटाइट सिसाको जारमा चिसो र सुख्खा ठाउँमा राख्नुहोस्।',
+  },
+  'superfood-trail-mix': {
+    headingNp: 'सुपरफूड ट्रेल मिक्स (Superfood Trail Mix — २०० ग्राम जार | रु. ६९०)',
+    summaryNp:
+      'काजु, बदाम, पिस्ता, फर्सीको बिउ, चिया सिड र बेरीहरूको सन्तुलित समिश्रण। सम्पूर्ण पोषक तत्व एकै ठाउँमा दिने पूर्ण इनर्जी स्न्याक।',
+    usesNp: [
+      'दैनिक पौष्टिक खाजा: बालबालिका, विद्यार्थी र काम गर्ने सबैका लागि दिनभर ऊर्जा दिने खाजा।',
+      'पदयात्रा (Trekking Fuel): हिमाल चढ्दा वा हाइकिङ जाँदा झोलामा बोक्न सजिलो।',
+      'दही र ओट्स बोल: ब्रेकफास्ट बोललाई रङ्गीन र पौष्टिक बनाउन १ चम्चा छर्कनुहोस्।',
+    ],
+    storageNp:
+      'सिसाको जारमा बन्द गरी घामबाट टाढा राख्नुहोस्।',
+  },
+  'macadamia-nuts': {
+    headingNp: 'मकाडामिया नट्स (Whole Macadamia Nuts — २०० ग्राम जार | रु. १,१००)',
+    summaryNp:
+      'विश्वकै सबैभन्दा विलासी र बटरी स्वाद भएको मकाडामिया नट्स। स्वस्थकर मोनोअनस्याचुरेटेड फ्याट्स र पाल्मिटोलिक एसिडले भरिपूर्ण, मुटु र छालाका लागि वरदान।',
+    usesNp: [
+      'प्रिमियम स्न्याक: दैनिक ३–४ दाना मकाडामिया खानुहोस्, यसको क्रिमी स्वाद मुखमै पग्लिन्छ।',
+      'केटो डाइटर्सका लागि: उच्च स्वस्थकर चिल्लो र न्यून कार्बोहाइड्रेट युक्त आदर्श केटो खाना।',
+      'विशेष उपहार: स्वास्थ्य सचेत आफन्त र साथीभाइका लागि उत्कृष्ट उपहार।',
+    ],
+    storageNp:
+      'सिसाको जारमा चिसो ठाउँमा राख्नुहोस्।',
+  },
+  'virgin-coconut-oil-180ml': {
+    headingNp: 'एक्स्ट्रा भर्जिन नरिवलको तेल (Baby Massage & Skincare — १८० मिलि बोतल | रु. ६५०)',
+    summaryNp:
+      'शिशुको मालिस र अनुहार/कपालको हेरचाहका लागि विशेष १८० मिलि सिसाको बोतल। शतप्रतिशत शुद्ध, केमिकल र प्याराफिन मुक्त कोल्ड-प्रेस्ड तेल।',
+    usesNp: [
+      'शिशुको दैनिक मालिस: बालबालिकाको संवेदनशील छालालाई नरम बनाउन र हाडजोर्नी बलियो पार्न।',
+      'अनुहार र ओठको मोइस्चराइजर: जाडोमा ओठ फुट्न नदिन र छालालाई चम्किलो बनाउन राति २ थोपा लगाउनुहोस्।',
+      'कपालको जरामा: कपाल झर्न रोक्न र चायाँ हटाउन जरामा हलुका मालिस गर्नुहोस्।',
+    ],
+    storageNp:
+      'जाडोमा तेल जम्नु शुद्धताको पहिचान हो। जमेको बेला बोतललाई केही बेर मनतातो पानीमा राख्नुहोस्।',
+  },
+  'pure-mountain-himalayan-shilajit-resin': {
+    headingNp: 'शुद्ध हिमालयन शिलाजित रेजिन (Pure Mountain Shilajit Resin — २० ग्राम जार | रु. १,९९५)',
+    summaryNp:
+      'डोल्पा र मुस्ताङको उच्च हिमाली चट्टानबाट संकलन गरी शुद्धीकरण गरिएको १००% सक्कली शिलाजित। ८०+ खनिज र फुल्भिक एसिड (Fulvic Acid) युक्त प्राकृतिक ऊर्जा र बलवर्धक रसायन।',
+    usesNp: [
+      'दैनिक ऊर्जा र जोस: बिहान खाली पेटमा मटरको दाना जति (३००–५०० मिग्रा) मनतातो दूध, पानी वा महमा घोलेर पिउनुहोस्।',
+      'रोग प्रतिरोधात्मक क्षमता र टेस्टोस्टेरोन: थकान, कमजोरी हटाउन र कोषीय ऊर्जा (Cellular ATP) बढाउन।',
+      'हड्डी र जोर्नीको दुखाइमा: बुबाआमा र ज्येष्ठ नागरिकको हाडजोर्नी मजबुत बनाउन।',
+    ],
+    storageNp:
+      'गर्मीमा शिलाजित नरम र जाडोमा कडा हुन्छ। सधैँ सिसाको जारको बिर्को कसिलो गरी बन्द गर्नुहोस्।',
+  },
+  'flax-seeds': {
+    headingNp: 'अलसीको बिउ / आलस (Raw Golden Brown Flax Seeds — २०० ग्राम जार | रु. ५७०)',
+    summaryNp:
+      'नेपाली भान्साको परम्परागत आलस। ओमेगा-३ फ्याटी एसिड (ALA), लिग्नान्स र घुलनशील फाइबरको प्रचुर स्रोत, कोलेस्ट्रोल र हर्मोन सन्तुलनका लागि लाभदायक।',
+    usesNp: [
+      'आलसको छोप र अचार: आलसलाई हल्का भुटेर पिँधी गोलभेंडा, कागती र खुर्सानीसँग परम्परागत नेपाली छोप बनाउनुहोस्।',
+      'स्मूदी र रोटीमा: पिँधेको १ चम्चा आलस बिहानको स्मूदी वा रोटीको पिठोमा मिसाउनुहोस्।',
+      'हर्मोन सन्तुलन (Seed Cycling): महिलाहरूको महिनावारी चक्र र हर्मोन सन्तुलनका लागि दैनिक १ चम्चा।',
+    ],
+    storageNp:
+      'सिङ्गो आलस लामो समय टिक्छ, तर पिँधेपछि सधैँ फ्रिज वा एयरटाइट जारमा राख्नुहोस्।',
+  },
+  'premium-pistachio-roasted-salted': {
+    headingNp: 'प्रिमियम पिस्ता (Roasted & Salted Jumbo Pistachios — २०० ग्राम जार | रु. १,२५०)',
+    summaryNp:
+      'प्राकृतिक रूपमै मुख खुलेका ठूला दाना (Jumbo) पिस्ता। मन्द आगोमा भुटेर सिन्धे नुन छर्किएको, भिटामिन बी६, प्रोटिन र ल्युटिन एन्टिअक्सिडेन्टले भरिपूर्ण।',
+    usesNp: [
+      'मुटु र आँखाको स्वास्थ्य: दैनिक एक मुठ्ठी पिस्ता खाँदा आँखाको ज्योति र मुटु स्वस्थ रहन्छ।',
+      'खीर, कुल्फी र बेकिङ: पिस्ताका टुक्राहरूले परिकारलाई सुन्दर हरियो रङ्ग र रिच स्वाद दिन्छ।',
+      'दैनिक स्वास्थ्यकर स्न्याक: बोक्रा छोडाएर रमाइलो गर्दै खाने क्रन्ची खाजा।',
+    ],
+    storageNp:
+      'क्रन्च कायम राख्न जारको बिर्को सधैँ राम्ररी कस्नुहोस्।',
+  },
+  'dried-prunes': {
+    headingNp: 'सुकेको आलुबखडा / प्रुन्स (Premium Dried Prunes — १०० ग्राम जार | रु. ४९५)',
+    summaryNp:
+      'कुनै पनि कृत्रिम चिनी वा केमिकल बिना तयार पारिएको १००% शुद्ध र गुलियो प्रुन्स (सुकेको आलुबखडा)। प्राकृतिक फाइबर र सोर्बिटोलले भरिपूर्ण, कब्जियत (Constipation) कम गर्न र पाचन प्रणाली स्वस्थ राख्न अत्यन्त उपयोगी।',
+    usesNp: [
+      'बिहान खाली पेटमा: राति ३–४ दाना प्रुन्स मनतातो पानीमा भिजाएर बिहान पानीसहित खानुहोस्।',
+      'शिशु र बालबालिका (८ महिना पूरा भएपछि, चिकित्सकको सल्लाहमा): १–२ दाना तातो पानीमा पकाएर मसिनो प्युरी बनाई लिटोमा मिसाउनुहोस्।',
+      'ओट्स र दही बोलमा: चिनीको सट्टा प्राकृतिक गुलियो स्वादको लागि मसिना टुक्रा पारी मिसाउनुहोस्।',
+    ],
+    storageNp:
+      'कुनै प्रिजर्भेटिभ नमिसाइएको हुनाले बर्खायाममा बिर्को कसिलो बन्द गरी चिसो ठाउँ वा फ्रिजमा राख्नुहोस्।',
+  },
+  'amla-powder': {
+    headingNp: 'शुद्ध अमला पाउडर (Premium Himalayan Amla Powder — १०० ग्राम जार | रु. ४९५)',
+    summaryNp:
+      'नेपाली जङ्गल र पहाडी भेगका अमलाको दानाको बिउ निकाली कम तापक्रममा सुकाएर पिँधिएको १००% शुद्ध अमलाको धुलो। प्राकृतिक भिटामिन सी (Vitamin C) र एन्टिअक्सिडेन्टको उत्कृष्ट स्रोत, रोग प्रतिरोधात्मक क्षमता, कपाल र छालाको स्वास्थ्यका लागि वरदान।',
+    usesNp: [
+      'बिहानको इम्युनिटी पेय: १/२ चिया चम्चा अमला पाउडर मनतातो पानी र १ चम्चा महसँग बिहान खाली पेटमा पिउनुहोस्।',
+      'कपाल झर्न रोक्ने हेयर प्याक: २ चम्चा अमला पाउडर दही वा मनतातो नरिवल तेलमा मिसाई कपालको जरामा ३० मिनेट लगाउनुहोस्।',
+      'आइरन शोषण बढाउन: दाल, साग वा तरकारीमा एक चिम्टी अमला पाउडर छर्दा भिटामिन सी ले शरीरमा आइरन सोस्न मद्दत गर्छ।',
+    ],
+    storageNp:
+      'हावाको ओसले डल्लो पर्न नदिन सधैँ सुख्खा चम्चा मात्र प्रयोग गरी सिसाको जार कसिलो बन्द राख्नुहोस्।',
+  },
+  'kiwi-chips': {
+    headingNp: 'शुद्ध सुकाएको किवि चिप्स (Premium Kiwi Chips — १०० ग्राम पाउच | रु. ५५०)',
+    summaryNp:
+      'इलाम, काभ्रे र मुस्ताङका बगैँचामा फलेको ताजा किविलाई कम तापक्रममा सुकाएर तयार पारिएको १००% शुद्ध किवि चिप्स। चिनी, रङ र सल्फाइट बिनाको क्रन्ची र अमिलो-गुलियो स्वादले भिटामिन सी, पाचन इन्जाइम (Actinidin) र फाइबर प्रदान गर्छ।',
+    usesNp: [
+      'बालबालिकाको टिफिन र अफिस खाजा: फ्राइड आलु चिप्सको सट्टा दैनिक ४–५ चक्की सिधै खानुहोस्।',
+      'जिम प्रि-वर्कआउट र दही ओट्स: दही वा ओट्स बोलमा मिसाएर प्राकृतिक भिटामिन सी र ऊर्जा लिनुहोस्।',
+      '४ वर्षमुनिका साना नानीहरूका लागि सावधानी: सुकेको टुक्रा निल्न गाह्रो हुने भएकाले १२+ महिना (चिकित्सकको सल्लाहमा) तातो पानीमा १५ मिनेट भिजाएर मसिनो प्युरी बनाई मात्र खुवाउनुहोस्।',
+    ],
+    storageNp:
+      'ओस लागेमा चिप्स नरम हुने हुनाले हावा निकाली जिपलक पाउच सधैँ कसिलो बन्द राख्नुहोस्।',
+  },
+  'pumpkin-powder': {
+    headingNp: 'शुद्ध फर्सी पाउडर (Premium Pumpkin Powder — १०० ग्राम जार | रु. ४५०)',
+    summaryNp:
+      'नेपाली पाकेको पहेंलो फर्सीलाई कम तापक्रममा सुकाएर मसिनो पिँधिएको १००% शुद्ध फर्सीको धुलो। प्राकृतिक बिटा-क्यारोटिन (भिटामिन ए) र फाइबरले भरिपूर्ण, शिशुको लिटो (६ महिनादेखि), सुत्केरी आमाको तातो सुप र बच्चाको प्यानकेकको लागि उत्तम।',
+    usesNp: [
+      'शिशुको लिटो र जाउलो (६ महिनादेखि, चिकित्सकको सल्लाहमा): तातो चामल वा कोदोको लिटोमा १/२ देखि १ चिया चम्चा फर्सी पाउडर र थोरै घिउ मिसाएर खुवाउनुहोस्।',
+      'आमा र परिवारको क्रिमी सुप: उम्लिरहेको तरकारी वा दालको झोलमा २ चम्चा फर्सी पाउडर, मरिच र गुलाबी नुन हालेर ३ मिनेटमा रेस्टुरेन्ट जस्तो बाक्लो सुप बनाउनुहोस्।',
+      'रोटी र प्यानकेक: गहुँ वा ओट्सको पिठोमा १.५ चम्चा मिसाउँदा नरम र पौष्टिक सुनौलो रोटी-प्यानकेक बन्छ।',
+    ],
+    storageNp:
+      'शुद्ध तरकारीको धुलो भएकोले डल्लो पर्न नदिन सुख्खा चम्चाले निकाली सिसाको जार कसिलो बन्द राख्नुहोस्।',
+  },
+  'abc-powder': {
+    headingNp: 'शुद्ध एबिसी पाउडर — स्याउ, चुकन्दर र गाजर (ABC Powder — १०० ग्राम जार | रु. ७९५)',
+    summaryNp:
+      'हिमाली स्याउ (Apple), चुकन्दर (Beetroot) र गाजर (Carrot) लाई कम तापक्रममा सुकाएर एकै जारमा तयार पारिएको १००% शुद्ध सुपरफुड मिश्रण। जुसर धुने झन्झट बिना नै १० सेकेन्डमा जिम स्ट्यामिना, छालाको चमक, र आमाहरूको दैनिक पोषण पेय तयार हुन्छ।',
+    usesNp: [
+      'बिहानको ग्लो र स्ट्यामिना ड्रिङ्क: १ चिया चम्चा एबिसी पाउडर मनतातो पानी र थोरै कागतीको रससँग खाली पेटमा पिउनुहोस्।',
+      'जिम प्रि-वर्कआउट: कसरतभन्दा ४५ मिनेट अगाडि १ चम्चा चिसो पानीमा मिसाएर प्राकृतिक नाइट्रिक अक्साइड र ऊर्जा पाउनुहोस्।',
+      'आमा र बच्चाको पिंक मिल्क वा रोटी: दूध वा ओट्समा १/२ चम्चा मिसाएर प्राकृतिक गुलियो रातो रङ्गको पौष्टिक पेय र रोटी बनाउनुहोस् (८+ महिनाको शिशुलाई चिकित्सकको सल्लाहमा)।',
+    ],
+    storageNp:
+      'चुकन्दर र स्याउमा प्राकृतिक पेक्टिन हुने भएकाले ओसबाट जोगाउन सधैँ सुख्खा चम्चा प्रयोग गरी बिर्को कस्नुहोस्।',
+  },
+  'dried-mix-berries': {
+    headingNp: 'शुद्ध सुकाएको मिक्स बेरी (Dried Mix Berries — १०० ग्राम सिसाको जार | रु. ६५०)',
+    summaryNp:
+      'स्ट्रबेरी, ब्लुबेरी, रास्पबेरी, ब्ल्याकबेरी र क्र्यानबेरीको १००% शुद्ध, चिनी र प्रिजर्भेटिभ नमिसाइएको मिश्रण। एन्टिअक्सिडेन्ट, भिटामिन सी र प्राकृतिक फाइबरले भरिपूर्ण यो सुपरफ्रुट दही, ओट्स, स्मूदी र स्वस्थ खाजाका लागि उत्कृष्ट छ।',
+    usesNp: [
+      'दही, चिया सिड्स र ओट्स बोलमा: बिहानको दही, ओभरनाइट ओट्स वा चिया पुडिङमा १–२ चम्चा छर्केर प्राकृतिक मिठास र एन्टिअक्सिडेन्ट पाउनुहोस्।',
+      'अफिस, अध्ययन र स्कूल टिफिन (४+ वर्ष): चिनीयुक्त मिठाईको साटो एक मुठ्ठी सिधै खानुहोस् (४ वर्षमुनिका बच्चालाई तातो पानीमा भिजाएर मसिनो प्युरी बनाई मात्र दिनुहोस्)।',
+      'आमा र जिम ट्रेल मिक्स: बदाम, काजु र फर्सीको बियासँग मिसाएर भिटामिन सी र ऊर्जा दिने ट्रेल मिक्स बनाउनुहोस्।',
+    ],
+    storageNp:
+      'कुनै प्रिजर्भेटिभ वा केमिकल नमिसाइएको हुनाले बर्खायाममा ओस पस्न नदिन प्रयोगपछि जारको बिर्को कसिलो बन्द गर्नुहोस्।',
+  },
+  'naturesmud-flax-seeds-350gm': {
+    headingNp: 'प्रिमियम आलसको बिया (Naturesmud Flax Seeds — ३५० ग्राम जार | रु. ४८०)',
+    summaryNp:
+      'नेचर्स मड (NaturesMud) प्रिमियम आलसको बिया (Flax Seeds / Alash — ३५० ग्राम जार) १००% शुद्ध, ट्रिपल-क्लिन गरिएको काँचो आलस हो। प्लान्ट ओमेगा-३ (ALA), फाइबर र लिग्नानले भरिपूर्ण यो सुपरफुड मुटुको स्वास्थ्य, पाचन, कोलेस्ट्रोल सन्तुलन, मस्तिष्कको कार्यक्षमता र हड्डी मजबुत राख्न उत्कृष्ट छ।',
+    usesNp: [
+      'नेपाली आलसको अचार: हल्का तावामा २ मिनेट भुटेर लसुन, खुर्सानी, कागती र गुलाबी नुनसँग पिँधेर स्वादिष्ट अचार बनाउनुहोस्।',
+      'बिहानको दही, ओट्स र स्मूदी: ओमेगा-३ राम्ररी सोसिन ताजा पिँधेको १ चम्चा आलसको धुलो दही, ओट्स वा स्मूदीमा मिसाउनुहोस्।',
+      'रोटी र लड्डु: गहुँको पिठोमा १–२ चम्चा पिँधेको आलस मिसाएर पौष्टिक रोटी वा घरायसी ऊर्जा लड्डु बनाउनुहोस्।',
+    ],
+    storageNp:
+      'ओमेगा-३ तेल ताजा राख्न आवश्यक परेको मात्र ३–५ दिनका लागि पिँध्नुहोस् र मुख्य ३५० ग्राम जारलाई सधैँ कसिलो बन्द गरी घाम नलाग्ने सुख्खा ठाउँमा राख्नुहोस्।',
+  },
+  'roasted-makhana-powder-200gm': {
+    headingNp: 'भुटेको मखाना पाउडर (Roasted Makhana Powder — २०० ग्राम जार | रु. ९५० MRP)',
+    summaryNp:
+      'मिथिलाको छानिएको शुद्ध मखानलाई हल्का भुटेर मसिनो पिँधिएको १००% शुद्ध, ग्लुटेन-फ्री मखाना पाउडर। चिनी र प्रिजर्भेटिभ बिनाको यो पाउडर लिटो, स्मूदी, खीर, हलवा र प्यानकेकका लागि अत्यन्त उपयोगी छ।',
+    usesNp: [
+      'लिटो र पोरेज: तातो दूध वा पोरेजमा १–२ चिया चम्चा मिसाई २–३ मिनेट पकाउनुहोस् (६ महिना+ शिशुलाई चिकित्सकको सल्लाहमा)।',
+      'स्मूदी र मिल्कसेक: केरा वा खजुरको स्मूदीमा १ चम्चा मिसाएर पौष्टिक पेय बनाउनुहोस्।',
+      'खीर र प्यानकेक: मखाना खीर, हलवा, प्यानकेक वा सुप बाक्लो बनाउन प्रयोग गर्नुहोस्।',
+    ],
+    storageNp:
+      'मसिनो पाउडर भएकोले ओसबाट जोगाउन सधैँ सुख्खा चम्चा प्रयोग गरी बिर्को कसिलो बन्द राख्नुहोस्।',
+  },
+  'nuts-and-seeds-powder': {
+    headingNp: 'नट्स एण्ड सिड्स पाउडर (Nuts & Seeds Powder — १०० ग्राम सिसाको जार | रु. ६५०)',
+    summaryNp:
+      'काजु, बदाम, मखाना, पिस्ता, फर्सीको बिया, सूर्यमुखीको बिया, चिया सिड्स र आलस गरी ८ पौष्टिक सामग्रीबाट तयार पारिएको १००% शुद्ध, चिनी र प्रिजर्भेटिभ रहित पाउडर। दैनिक ऊर्जा, मस्तिष्क स्वास्थ्य, हड्डी मजबुत र रोग प्रतिरोधात्मक क्षमताका लागि उपयोगी।',
+    usesNp: [
+      'तातो दूध र स्मूदी: मनतातो दूध, स्मूदी वा दहीमा १–२ चिया चम्चा मिसाई पिउनुहोस्।',
+      'पोरेज, ओट्स र खीर: ओट्स, मखाना लिटो वा खीरमा १ चम्चा छर्केर पोषण बढाउनुहोस्।',
+      'प्यानकेक र ऊर्जा लड्डु: प्यानकेकको ब्याटरमा वा घिउ र खजुर पाउडरसँग मिसाई लड्डु बनाउनुहोस्।',
+    ],
+    storageNp:
+      'नट्स र सिड्सको प्राकृतिक तेल ताजा राख्न सुख्खा चम्चा प्रयोग गरी सिसाको जार कसिलो बन्द राख्नुहोस् र गर्मी/बर्खामा फ्रिजमा राख्नुहोस्।',
   },
 };
 

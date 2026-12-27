@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class OrderController extends Controller
@@ -41,6 +42,14 @@ class OrderController extends Controller
             'coupon_code' => ['nullable', 'string'],
             'gift_note' => ['nullable', 'string', 'max:500'],
             'notes' => ['nullable', 'string'],
+            'traffic_channel' => ['nullable', 'string', 'max:100'],
+            'first_touch_channel' => ['nullable', 'string', 'max:100'],
+            'utm_source' => ['nullable', 'string', 'max:100'],
+            'utm_medium' => ['nullable', 'string', 'max:100'],
+            'utm_campaign' => ['nullable', 'string', 'max:120'],
+            'referrer_host' => ['nullable', 'string', 'max:120'],
+            'landing_page' => ['nullable', 'string', 'max:255'],
+            'self_reported_source' => ['nullable', 'string', 'max:100'],
         ]);
 
         $cityLower = strtolower(trim($validated['shipping_city']));
@@ -160,7 +169,7 @@ class OrderController extends Controller
                 $userId = $user->id;
             }
 
-            $order = Order::create([
+            $orderData = [
                 'user_id' => $userId,
                 'order_number' => 'NM-' . strtoupper(Str::random(10)),
                 'status' => $orderStatus,
@@ -184,7 +193,24 @@ class OrderController extends Controller
                 'paid_at' => $isPaidOnline ? now() : null,
                 'gift_note' => $validated['gift_note'] ?? null,
                 'notes' => $validated['notes'] ?? null,
-            ]);
+            ];
+
+            foreach ([
+                'traffic_channel',
+                'first_touch_channel',
+                'utm_source',
+                'utm_medium',
+                'utm_campaign',
+                'referrer_host',
+                'landing_page',
+                'self_reported_source',
+            ] as $attrCol) {
+                if (!empty($validated[$attrCol]) && Schema::hasColumn('orders', $attrCol)) {
+                    $orderData[$attrCol] = $validated[$attrCol];
+                }
+            }
+
+            $order = Order::create($orderData);
 
             foreach ($validated['items'] as $item) {
                 $pid = $item['product_id'];

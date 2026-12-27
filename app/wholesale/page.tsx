@@ -2,18 +2,20 @@ import Link from 'next/link';
 import { Package, Truck, BadgePercent, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export const metadata = {
-  title: 'Wholesale Superfoods, Dehydrated Fruits & Nuts Supplier in Nepal',
+  title: {
+    absolute: 'Wholesale Superfoods & Dry Fruits Nepal | NatureMud',
+  },
   description:
-    'Partner with NaturesMud for bulk & wholesale pure dehydrated fruits, superfood powders, nuts, seeds & virgin coconut oil for cafes, hotels, bakeries, gyms, and retail stores across Nepal.',
+    'Partner with NatureMud for bulk & wholesale pure dehydrated fruits, superfood powders, nuts, seeds & coconut oil for cafes, hotels & stores in Nepal.',
   alternates: {
-    canonical: 'https://naturesmud.shop/wholesale',
+    canonical: 'https://naturesmud.com/wholesale',
   },
   openGraph: {
     title: 'Wholesale Superfoods, Dehydrated Fruits & Nuts Supplier in Nepal | NaturesMud',
     description:
       'Bulk & B2B supply of 0-additive dehydrated fruits, superfood powders, nuts & seeds for cafes, hotels, bakeries & stores across Nepal.',
-    url: 'https://naturesmud.shop/wholesale',
-    siteName: 'NaturesMud Nepal',
+    url: 'https://naturesmud.com/wholesale',
+    siteName: 'NatureMud',
     type: 'website',
   },
 };

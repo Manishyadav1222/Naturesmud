@@ -272,12 +272,14 @@ export function mergeLiveProductsWithCatalog(rawList: any[] | null | undefined):
     return products;
   }
   return products.map((local) => {
-    const live = rawList.find(
-      (r: any) =>
-        (r.slug && r.slug === local.slug) ||
-        (r.id && String(r.id) === String(local.id)) ||
-        (r.id && String(r.id) === String(local.dbId))
-    );
+    const live =
+      rawList.find((r: any) => r.slug && r.slug === local.slug) ||
+      rawList.find(
+        (r: any) =>
+          !r.slug &&
+          ((r.id && String(r.id) === String(local.id)) ||
+            (r.id && String(r.id) === String(local.dbId)))
+      );
     if (!live) return local;
     return normalizeProduct(live, local);
   });

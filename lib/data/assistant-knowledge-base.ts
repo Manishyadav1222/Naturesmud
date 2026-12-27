@@ -47,7 +47,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Banana Powder?",
     "questionNp": "Banana Powder को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Banana Powder is priced at Rs. 650 (MRP Rs. 750) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Banana Powder is priced at Rs. 650 (MRP Rs. 750) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Banana Powder को मूल्य रु 650 (MRP रु 750) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "banana-powder",
     "suggestedAction": {
@@ -85,7 +85,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Banana Powder? Are there any preservatives or additives?",
     "questionNp": "Banana Powder मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Banana Powder contains: 100% Pure & Natural Himalayan Bananas. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Banana Powder contains: 100% Pure & Natural Himalayan Bananas. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Banana Powder मा प्रयोग भएका सामग्री: 100% Pure & Natural Himalayan Bananas। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "banana-powder",
     "suggestedAction": {
@@ -769,7 +769,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Banana Powder available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Banana Powder दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "banana-powder",
     "suggestedAction": {
@@ -877,7 +877,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Moringa Leaf Powder?",
     "questionNp": "Moringa Leaf Powder को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Moringa Leaf Powder is priced at Rs. 690 (MRP Rs. 750) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Moringa Leaf Powder is priced at Rs. 690 (MRP Rs. 750) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Moringa Leaf Powder को मूल्य रु 690 (MRP रु 750) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "moringa-leaf-powder",
     "suggestedAction": {
@@ -909,7 +909,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Moringa Leaf Powder? Are there any preservatives or additives?",
     "questionNp": "Moringa Leaf Powder मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Moringa Leaf Powder contains: 100% Pure Shade-Dried Moringa Oleifera Leaves. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Moringa Leaf Powder contains: 100% Pure Shade-Dried Moringa Oleifera Leaves. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Moringa Leaf Powder मा प्रयोग भएका सामग्री: 100% Pure Shade-Dried Moringa Oleifera Leaves। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "moringa-leaf-powder",
     "suggestedAction": {
@@ -1485,7 +1485,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Moringa Leaf Powder available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Moringa Leaf Powder दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "moringa-leaf-powder",
     "suggestedAction": {
@@ -1585,7 +1585,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Freeze Dried Avocado Powder?",
     "questionNp": "Freeze Dried Avocado Powder को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Freeze Dried Avocado Powder is priced at Rs. 790 (MRP Rs. 790) for a net weight of 80 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Freeze Dried Avocado Powder is priced at Rs. 790 (MRP Rs. 790) for a net weight of 80 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Freeze Dried Avocado Powder को मूल्य रु 790 (MRP रु 790) हो, जसको शुद्ध तौल 80 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "freeze-dried-avocado-powder",
     "suggestedAction": {
@@ -1621,7 +1621,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Freeze Dried Avocado Powder? Are there any preservatives or additives?",
     "questionNp": "Freeze Dried Avocado Powder मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Freeze Dried Avocado Powder contains: 100% Pure Freeze-Dried Fresh Himalayan Avocados. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Freeze Dried Avocado Powder contains: 100% Pure Freeze-Dried Fresh Himalayan Avocados. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Freeze Dried Avocado Powder मा प्रयोग भएका सामग्री: 100% Pure Freeze-Dried Fresh Himalayan Avocados। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "freeze-dried-avocado-powder",
     "suggestedAction": {
@@ -2269,7 +2269,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Freeze Dried Avocado Powder available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Freeze Dried Avocado Powder दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "freeze-dried-avocado-powder",
     "suggestedAction": {
@@ -2373,7 +2373,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Freeze Dried Strawberry Powder?",
     "questionNp": "Freeze Dried Strawberry Powder को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Freeze Dried Strawberry Powder is priced at Rs. 1395 (MRP Rs. 1395) for a net weight of 80 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Freeze Dried Strawberry Powder is priced at Rs. 1395 (MRP Rs. 1395) for a net weight of 80 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Freeze Dried Strawberry Powder को मूल्य रु 1395 (MRP रु 1395) हो, जसको शुद्ध तौल 80 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "strawberry-powder",
     "suggestedAction": {
@@ -2405,7 +2405,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Freeze Dried Strawberry Powder? Are there any preservatives or additives?",
     "questionNp": "Freeze Dried Strawberry Powder मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Freeze Dried Strawberry Powder contains: 100% Pure Whole Natural Strawberries. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Freeze Dried Strawberry Powder contains: 100% Pure Whole Natural Strawberries. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Freeze Dried Strawberry Powder मा प्रयोग भएका सामग्री: 100% Pure Whole Natural Strawberries। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "strawberry-powder",
     "suggestedAction": {
@@ -2981,7 +2981,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Freeze Dried Strawberry Powder available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Freeze Dried Strawberry Powder दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "strawberry-powder",
     "suggestedAction": {
@@ -3082,7 +3082,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dry Figs (Anjeer)?",
     "questionNp": "Dry Figs (Anjeer) को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dry Figs (Anjeer) is priced at Rs. 690 (MRP Rs. 690) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dry Figs (Anjeer) is priced at Rs. 690 (MRP Rs. 690) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dry Figs (Anjeer) को मूल्य रु 690 (MRP रु 690) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dry-figs-anjeer",
     "suggestedAction": {
@@ -3119,7 +3119,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dry Figs (Anjeer)? Are there any preservatives or additives?",
     "questionNp": "Dry Figs (Anjeer) मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dry Figs (Anjeer) contains: 100% Selected Sun-Dried Natural Figs (Anjeer). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Dry Figs (Anjeer) contains: 100% Selected Sun-Dried Natural Figs (Anjeer). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Dry Figs (Anjeer) मा प्रयोग भएका सामग्री: 100% Selected Sun-Dried Natural Figs (Anjeer)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dry-figs-anjeer",
     "suggestedAction": {
@@ -3785,7 +3785,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dry Figs (Anjeer) available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dry Figs (Anjeer) दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dry-figs-anjeer",
     "suggestedAction": {
@@ -3895,7 +3895,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Makhana (Fox Nuts)?",
     "questionNp": "Makhana (Fox Nuts) को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Makhana (Fox Nuts) is priced at Rs. 390 (MRP Rs. 500) for a net weight of 50 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Makhana (Fox Nuts) is priced at Rs. 390 (MRP Rs. 500) for a net weight of 50 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Makhana (Fox Nuts) को मूल्य रु 390 (MRP रु 500) हो, जसको शुद्ध तौल 50 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "makhana-fox-nuts",
     "suggestedAction": {
@@ -3931,7 +3931,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Makhana (Fox Nuts)? Are there any preservatives or additives?",
     "questionNp": "Makhana (Fox Nuts) मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Makhana (Fox Nuts) contains: 100% Pure Fox Nuts (Makhana). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Makhana (Fox Nuts) contains: 100% Pure Fox Nuts (Makhana). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Makhana (Fox Nuts) मा प्रयोग भएका सामग्री: 100% Pure Fox Nuts (Makhana)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "makhana-fox-nuts",
     "suggestedAction": {
@@ -4579,7 +4579,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Makhana (Fox Nuts) available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Makhana (Fox Nuts) दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "makhana-fox-nuts",
     "suggestedAction": {
@@ -4687,7 +4687,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dehydrated Mango?",
     "questionNp": "Dehydrated Mango को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dehydrated Mango is priced at Rs. 595 (MRP Rs. 595) for a net weight of 100 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dehydrated Mango is priced at Rs. 595 (MRP Rs. 595) for a net weight of 100 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dehydrated Mango को मूल्य रु 595 (MRP रु 595) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Standup Ziplock Pouch मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dehydrated-mango",
     "suggestedAction": {
@@ -4723,7 +4723,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dehydrated Mango? Are there any preservatives or additives?",
     "questionNp": "Dehydrated Mango मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dehydrated Mango contains: 100% Pure Himalayan Mango (0 Additives, 0 Preservatives). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Dehydrated Mango contains: 100% Pure Himalayan Mango (0 Additives, 0 Preservatives). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Dehydrated Mango मा प्रयोग भएका सामग्री: 100% Pure Himalayan Mango (0 Additives, 0 Preservatives)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dehydrated-mango",
     "suggestedAction": {
@@ -5371,7 +5371,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dehydrated Mango available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dehydrated Mango दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dehydrated-mango",
     "suggestedAction": {
@@ -5479,7 +5479,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dehydrated Pineapple?",
     "questionNp": "Dehydrated Pineapple को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dehydrated Pineapple is priced at Rs. 590 (MRP Rs. 590) for a net weight of 100 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dehydrated Pineapple is priced at Rs. 590 (MRP Rs. 590) for a net weight of 100 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dehydrated Pineapple को मूल्य रु 590 (MRP रु 590) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Standup Ziplock Pouch मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dehydrated-pineapple",
     "suggestedAction": {
@@ -5515,7 +5515,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dehydrated Pineapple? Are there any preservatives or additives?",
     "questionNp": "Dehydrated Pineapple मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dehydrated Pineapple contains: 100% Pure Dehydrated Pineapple Slices. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Dehydrated Pineapple contains: 100% Pure Dehydrated Pineapple Slices. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Dehydrated Pineapple मा प्रयोग भएका सामग्री: 100% Pure Dehydrated Pineapple Slices। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dehydrated-pineapple",
     "suggestedAction": {
@@ -6163,7 +6163,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dehydrated Pineapple available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dehydrated Pineapple दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dehydrated-pineapple",
     "suggestedAction": {
@@ -6267,7 +6267,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dehydrated Apple?",
     "questionNp": "Dehydrated Apple को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dehydrated Apple is priced at Rs. 510 (MRP Rs. 510) for a net weight of 100 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dehydrated Apple is priced at Rs. 510 (MRP Rs. 510) for a net weight of 100 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dehydrated Apple को मूल्य रु 510 (MRP रु 510) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Standup Ziplock Pouch मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dehydrated-apple",
     "suggestedAction": {
@@ -6299,8 +6299,8 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dehydrated Apple? Are there any preservatives or additives?",
     "questionNp": "Dehydrated Apple मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dehydrated Apple contains: 100% Pure Mountain Apple Slices (0% Added Sugar, 0% Preservatives). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
-    "answerNp": "Dehydrated Apple मा प्रयोग भएका सामग्री: 100% Pure Mountain Apple Slices (0% Added Sugar, 0% Preservatives)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
+    "answerEn": "Dehydrated Apple contains: 100% Pure Mountain Apple Slices (0% preservatives). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerNp": "Dehydrated Apple मा प्रयोग भएका सामग्री: 100% Pure Mountain Apple Slices (0% preservatives)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dehydrated-apple",
     "suggestedAction": {
       "type": "link",
@@ -6875,7 +6875,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dehydrated Apple available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dehydrated Apple दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dehydrated-apple",
     "suggestedAction": {
@@ -6971,7 +6971,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dehydrated Coconut Chips?",
     "questionNp": "Dehydrated Coconut Chips को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dehydrated Coconut Chips is priced at Rs. 475 (MRP Rs. 500) for a net weight of 100 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dehydrated Coconut Chips is priced at Rs. 475 (MRP Rs. 500) for a net weight of 100 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dehydrated Coconut Chips को मूल्य रु 475 (MRP रु 500) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Standup Ziplock Pouch मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dehydrated-coconut-chips",
     "suggestedAction": {
@@ -7003,7 +7003,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dehydrated Coconut Chips? Are there any preservatives or additives?",
     "questionNp": "Dehydrated Coconut Chips मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dehydrated Coconut Chips contains: 100% Pure Dehydrated Coconut Meat Flakes. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Dehydrated Coconut Chips contains: 100% Pure Dehydrated Coconut Meat Flakes. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Dehydrated Coconut Chips मा प्रयोग भएका सामग्री: 100% Pure Dehydrated Coconut Meat Flakes। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dehydrated-coconut-chips",
     "suggestedAction": {
@@ -7579,7 +7579,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dehydrated Coconut Chips available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dehydrated Coconut Chips दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dehydrated-coconut-chips",
     "suggestedAction": {
@@ -7679,7 +7679,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dehydrated Papaya?",
     "questionNp": "Dehydrated Papaya को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dehydrated Papaya is priced at Rs. 450 (MRP Rs. 450) for a net weight of 80 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dehydrated Papaya is priced at Rs. 450 (MRP Rs. 450) for a net weight of 80 GM. It is packed in an airtight food-grade Standup Ziplock Pouch sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dehydrated Papaya को मूल्य रु 450 (MRP रु 450) हो, जसको शुद्ध तौल 80 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Standup Ziplock Pouch मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dehydrated-papaya",
     "suggestedAction": {
@@ -7715,7 +7715,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dehydrated Papaya? Are there any preservatives or additives?",
     "questionNp": "Dehydrated Papaya मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dehydrated Papaya contains: 100% Natural Dehydrated Papaya Slices. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Dehydrated Papaya contains: 100% Natural Dehydrated Papaya Slices. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Dehydrated Papaya मा प्रयोग भएका सामग्री: 100% Natural Dehydrated Papaya Slices। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dehydrated-papaya",
     "suggestedAction": {
@@ -8363,7 +8363,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dehydrated Papaya available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dehydrated Papaya दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dehydrated-papaya",
     "suggestedAction": {
@@ -8467,7 +8467,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dried Blueberries?",
     "questionNp": "Dried Blueberries को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dried Blueberries is priced at Rs. 650 (MRP Rs. 650) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dried Blueberries is priced at Rs. 650 (MRP Rs. 650) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dried Blueberries को मूल्य रु 650 (MRP रु 650) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dried-blueberries",
     "suggestedAction": {
@@ -8499,8 +8499,8 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dried Blueberries? Are there any preservatives or additives?",
     "questionNp": "Dried Blueberries मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dried Blueberries contains: 100% Wild Himalayan Dried Blueberries (Pure Whole Fruit). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
-    "answerNp": "Dried Blueberries मा प्रयोग भएका सामग्री: 100% Wild Himalayan Dried Blueberries (Pure Whole Fruit)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
+    "answerEn": "Dried Blueberries contains: 100% Wild Himalayan Dried Blueberries (Pure Whole Fruit). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerNp": "Dried Blueberries मा प्रयोग भएका सामग्री: 100% Wild Himalayan Dried Blueberries (Pure Whole Fruit)। यसमा ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dried-blueberries",
     "suggestedAction": {
       "type": "link",
@@ -8689,10 +8689,10 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
       "dried-blueberries kasto chha",
       "dried-blueberries ko price"
     ],
-    "questionEn": "Does Dried Blueberries contain any added sugar? Is it sugar-free?",
+    "questionEn": "What should I know about Dried Blueberries ingredients and taste?",
     "questionNp": "के Dried Blueberries मा चिनी मिसाइएको छ?",
-    "answerEn": "Dried Blueberries has 0% added sugar and 0% refined syrups. Any sweetness comes strictly from naturally occurring whole-fruit fructose/glucose bound within plant cellular fiber.",
-    "answerNp": "Dried Blueberries मा ०% थप चिनी (0% Added Sugar) छ। यसको मिठास फलफूलमा प्राकृतिक रूपमा पाइने सुक्रोज/ग्लुकोजबाट मात्र प्राप्त हुन्छ।",
+    "answerEn": "Please check the Dried Blueberries pack label or message us on WhatsApp (+977-9713888002) for complete batch ingredient details.",
+    "answerNp": "Dried Blueberries को सामग्री र ब्याच विवरणका लागि प्याकको लेबल हेर्नुहोस् वा व्हाट्सएप (+977-9713888002) मा सोध्नुहोस्।",
     "productSlug": "dried-blueberries",
     "suggestedAction": {
       "type": "link",
@@ -9075,7 +9075,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dried Blueberries available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dried Blueberries दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dried-blueberries",
     "suggestedAction": {
@@ -9171,7 +9171,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dried Cranberries?",
     "questionNp": "Dried Cranberries को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dried Cranberries is priced at Rs. 415 (MRP Rs. 415) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dried Cranberries is priced at Rs. 415 (MRP Rs. 415) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dried Cranberries को मूल्य रु 415 (MRP रु 415) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dried-cranberries",
     "suggestedAction": {
@@ -9203,8 +9203,8 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dried Cranberries? Are there any preservatives or additives?",
     "questionNp": "Dried Cranberries मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dried Cranberries contains: 100% Premium Whole Dried Ruby Cranberries (Pure Fruit Goodness). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
-    "answerNp": "Dried Cranberries मा प्रयोग भएका सामग्री: 100% Premium Whole Dried Ruby Cranberries (Pure Fruit Goodness)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
+    "answerEn": "Dried Cranberries contains: 100% Premium Whole Dried Ruby Cranberries (Pure Fruit Goodness). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerNp": "Dried Cranberries मा प्रयोग भएका सामग्री: 100% Premium Whole Dried Ruby Cranberries (Pure Fruit Goodness)। यसमा ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dried-cranberries",
     "suggestedAction": {
       "type": "link",
@@ -9393,10 +9393,10 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
       "dried-cranberries kasto chha",
       "dried-cranberries ko price"
     ],
-    "questionEn": "Does Dried Cranberries contain any added sugar? Is it sugar-free?",
+    "questionEn": "What should I know about Dried Cranberries ingredients and taste?",
     "questionNp": "के Dried Cranberries मा चिनी मिसाइएको छ?",
-    "answerEn": "Dried Cranberries has 0% added sugar and 0% refined syrups. Any sweetness comes strictly from naturally occurring whole-fruit fructose/glucose bound within plant cellular fiber.",
-    "answerNp": "Dried Cranberries मा ०% थप चिनी (0% Added Sugar) छ। यसको मिठास फलफूलमा प्राकृतिक रूपमा पाइने सुक्रोज/ग्लुकोजबाट मात्र प्राप्त हुन्छ।",
+    "answerEn": "Please check the Dried Cranberries pack label or message us on WhatsApp (+977-9713888002) for complete batch ingredient details.",
+    "answerNp": "Dried Cranberries को सामग्री र ब्याच विवरणका लागि प्याकको लेबल हेर्नुहोस् वा व्हाट्सएप (+977-9713888002) मा सोध्नुहोस्।",
     "productSlug": "dried-cranberries",
     "suggestedAction": {
       "type": "link",
@@ -9779,7 +9779,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dried Cranberries available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dried Cranberries दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dried-cranberries",
     "suggestedAction": {
@@ -9881,7 +9881,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Dates Powder?",
     "questionNp": "Dates Powder को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Dates Powder is priced at Rs. 400 (MRP Rs. 400) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Dates Powder is priced at Rs. 400 (MRP Rs. 400) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Dates Powder को मूल्य रु 400 (MRP रु 400) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "dates-powder",
     "suggestedAction": {
@@ -9919,7 +9919,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Dates Powder? Are there any preservatives or additives?",
     "questionNp": "Dates Powder मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Dates Powder contains: 100% Pure Dehydrated Whole Dates (0% Refined Sugar, 0% Preservatives). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Dates Powder contains: 100% Pure Dehydrated Whole Dates (0% Refined Sugar, 0% Preservatives). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Dates Powder मा प्रयोग भएका सामग्री: 100% Pure Dehydrated Whole Dates (0% Refined Sugar, 0% Preservatives)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "dates-powder",
     "suggestedAction": {
@@ -10603,7 +10603,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Dates Powder available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Dates Powder दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "dates-powder",
     "suggestedAction": {
@@ -10715,7 +10715,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Beetroot Powder?",
     "questionNp": "Beetroot Powder को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Beetroot Powder is priced at Rs. 430 (MRP Rs. 430) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Beetroot Powder is priced at Rs. 430 (MRP Rs. 430) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Beetroot Powder को मूल्य रु 430 (MRP रु 430) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "beetroot-powder",
     "suggestedAction": {
@@ -10751,7 +10751,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Beetroot Powder? Are there any preservatives or additives?",
     "questionNp": "Beetroot Powder मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Beetroot Powder contains: 100% Pure Dehydrated Red Beetroots (Beta vulgaris). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Beetroot Powder contains: 100% Pure Dehydrated Red Beetroots (Beta vulgaris). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Beetroot Powder मा प्रयोग भएका सामग्री: 100% Pure Dehydrated Red Beetroots (Beta vulgaris)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "beetroot-powder",
     "suggestedAction": {
@@ -11399,7 +11399,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Beetroot Powder available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Beetroot Powder दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "beetroot-powder",
     "suggestedAction": {
@@ -11509,7 +11509,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Himalayan Pink Salt?",
     "questionNp": "Himalayan Pink Salt को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Himalayan Pink Salt is priced at Rs. 250 (MRP Rs. 250) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Himalayan Pink Salt is priced at Rs. 250 (MRP Rs. 250) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Himalayan Pink Salt को मूल्य रु 250 (MRP रु 250) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "himalayan-pink-salt",
     "suggestedAction": {
@@ -11547,7 +11547,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Himalayan Pink Salt? Are there any preservatives or additives?",
     "questionNp": "Himalayan Pink Salt मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Himalayan Pink Salt contains: 100% Pure Himalayan Pink Rock Salt Crystals. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Himalayan Pink Salt contains: 100% Pure Himalayan Pink Rock Salt Crystals. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Himalayan Pink Salt मा प्रयोग भएका सामग्री: 100% Pure Himalayan Pink Rock Salt Crystals। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "himalayan-pink-salt",
     "suggestedAction": {
@@ -12231,7 +12231,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Himalayan Pink Salt available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Himalayan Pink Salt दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "himalayan-pink-salt",
     "suggestedAction": {
@@ -12339,7 +12339,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Himalayan Black Salt (Bire Noon)?",
     "questionNp": "Himalayan Black Salt (Bire Noon) को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Himalayan Black Salt (Bire Noon) is priced at Rs. 220 (MRP Rs. 220) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Himalayan Black Salt (Bire Noon) is priced at Rs. 220 (MRP Rs. 220) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Himalayan Black Salt (Bire Noon) को मूल्य रु 220 (MRP रु 220) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "pure-himalayan-black-salt-bire-noon",
     "suggestedAction": {
@@ -12371,7 +12371,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Himalayan Black Salt (Bire Noon)? Are there any preservatives or additives?",
     "questionNp": "Himalayan Black Salt (Bire Noon) मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Himalayan Black Salt (Bire Noon) contains: 100% Pure Himalayan Black Salt (Kala Namak / Bire Noon) with active sulfur compounds and iron minerals. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Himalayan Black Salt (Bire Noon) contains: 100% Pure Himalayan Black Salt (Kala Namak / Bire Noon) with active sulfur compounds and iron minerals. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Himalayan Black Salt (Bire Noon) मा प्रयोग भएका सामग्री: 100% Pure Himalayan Black Salt (Kala Namak / Bire Noon) with active sulfur compounds and iron minerals। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "pure-himalayan-black-salt-bire-noon",
     "suggestedAction": {
@@ -12947,7 +12947,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Himalayan Black Salt (Bire Noon) available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Himalayan Black Salt (Bire Noon) दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "pure-himalayan-black-salt-bire-noon",
     "suggestedAction": {
@@ -13048,7 +13048,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Chia Seeds?",
     "questionNp": "Chia Seeds को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Chia Seeds is priced at Rs. 495 (MRP Rs. 495) for a net weight of 300 GM. It is packed in an airtight food-grade Plastic Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Chia Seeds is priced at Rs. 495 (MRP Rs. 495) for a net weight of 300 GM. It is packed in an airtight food-grade Plastic Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Chia Seeds को मूल्य रु 495 (MRP रु 495) हो, जसको शुद्ध तौल 300 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Plastic Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "chia-seeds",
     "suggestedAction": {
@@ -13085,7 +13085,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Chia Seeds? Are there any preservatives or additives?",
     "questionNp": "Chia Seeds मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Chia Seeds contains: 100% Pure Organic Black Chia Seeds (Salvia hispanica). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Chia Seeds contains: 100% Pure Organic Black Chia Seeds (Salvia hispanica). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Chia Seeds मा प्रयोग भएका सामग्री: 100% Pure Organic Black Chia Seeds (Salvia hispanica)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "chia-seeds",
     "suggestedAction": {
@@ -13751,7 +13751,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Chia Seeds available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Chia Seeds दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "chia-seeds",
     "suggestedAction": {
@@ -13861,7 +13861,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Pumpkin Seeds?",
     "questionNp": "Pumpkin Seeds को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Pumpkin Seeds is priced at Rs. 650 (MRP Rs. 650) for a net weight of 300 GM. It is packed in an airtight food-grade Plastic Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Pumpkin Seeds is priced at Rs. 650 (MRP Rs. 650) for a net weight of 300 GM. It is packed in an airtight food-grade Plastic Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Pumpkin Seeds को मूल्य रु 650 (MRP रु 650) हो, जसको शुद्ध तौल 300 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Plastic Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "pumpkin-seeds",
     "suggestedAction": {
@@ -13897,7 +13897,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Pumpkin Seeds? Are there any preservatives or additives?",
     "questionNp": "Pumpkin Seeds मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Pumpkin Seeds contains: 100% Pure Raw Green Pumpkin Seed Kernels (Pepitas). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Pumpkin Seeds contains: 100% Pure Raw Green Pumpkin Seed Kernels (Pepitas). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Pumpkin Seeds मा प्रयोग भएका सामग्री: 100% Pure Raw Green Pumpkin Seed Kernels (Pepitas)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "pumpkin-seeds",
     "suggestedAction": {
@@ -14545,7 +14545,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Pumpkin Seeds available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Pumpkin Seeds दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "pumpkin-seeds",
     "suggestedAction": {
@@ -14653,7 +14653,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Raw Cashew Nuts?",
     "questionNp": "Raw Cashew Nuts को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Raw Cashew Nuts is priced at Rs. 750 (MRP Rs. 750) for a net weight of 150 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Raw Cashew Nuts is priced at Rs. 750 (MRP Rs. 750) for a net weight of 150 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Raw Cashew Nuts को मूल्य रु 750 (MRP रु 750) हो, जसको शुद्ध तौल 150 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "premium-cashewnuts",
     "suggestedAction": {
@@ -14689,7 +14689,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Raw Cashew Nuts? Are there any preservatives or additives?",
     "questionNp": "Raw Cashew Nuts मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Raw Cashew Nuts contains: 100% Whole Jumbo Cashew Nuts (Grade W240). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Raw Cashew Nuts contains: 100% Whole Jumbo Cashew Nuts (Grade W240). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Raw Cashew Nuts मा प्रयोग भएका सामग्री: 100% Whole Jumbo Cashew Nuts (Grade W240)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "premium-cashewnuts",
     "suggestedAction": {
@@ -15337,7 +15337,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Raw Cashew Nuts available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Raw Cashew Nuts दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "premium-cashewnuts",
     "suggestedAction": {
@@ -15441,7 +15441,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Roasted Cashew Nuts?",
     "questionNp": "Roasted Cashew Nuts को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Roasted Cashew Nuts is priced at Rs. 750 (MRP Rs. 750) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Roasted Cashew Nuts is priced at Rs. 750 (MRP Rs. 750) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Roasted Cashew Nuts को मूल्य रु 750 (MRP रु 750) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "roasted-cashewnuts",
     "suggestedAction": {
@@ -15473,7 +15473,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Roasted Cashew Nuts? Are there any preservatives or additives?",
     "questionNp": "Roasted Cashew Nuts मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Roasted Cashew Nuts contains: 100% Slow-Roasted Whole Cashew Nuts (Oil-Free). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Roasted Cashew Nuts contains: 100% Slow-Roasted Whole Cashew Nuts (Oil-Free). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Roasted Cashew Nuts मा प्रयोग भएका सामग्री: 100% Slow-Roasted Whole Cashew Nuts (Oil-Free)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "roasted-cashewnuts",
     "suggestedAction": {
@@ -16049,7 +16049,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Roasted Cashew Nuts available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Roasted Cashew Nuts दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "roasted-cashewnuts",
     "suggestedAction": {
@@ -16151,7 +16151,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Roasted Almonds?",
     "questionNp": "Roasted Almonds को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Roasted Almonds is priced at Rs. 750 (MRP Rs. 750) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Roasted Almonds is priced at Rs. 750 (MRP Rs. 750) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Roasted Almonds को मूल्य रु 750 (MRP रु 750) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "roasted-almonds",
     "suggestedAction": {
@@ -16189,7 +16189,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Roasted Almonds? Are there any preservatives or additives?",
     "questionNp": "Roasted Almonds मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Roasted Almonds contains: 100% Pure Slow-Roasted Himalayan Almonds (Oil-Free). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Roasted Almonds contains: 100% Pure Slow-Roasted Himalayan Almonds (Oil-Free). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Roasted Almonds मा प्रयोग भएका सामग्री: 100% Pure Slow-Roasted Himalayan Almonds (Oil-Free)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "roasted-almonds",
     "suggestedAction": {
@@ -16873,7 +16873,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Roasted Almonds available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Roasted Almonds दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "roasted-almonds",
     "suggestedAction": {
@@ -16985,7 +16985,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Raw Almonds?",
     "questionNp": "Raw Almonds को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Raw Almonds is priced at Rs. 750 (MRP Rs. 750) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Raw Almonds is priced at Rs. 750 (MRP Rs. 750) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Raw Almonds को मूल्य रु 750 (MRP रु 750) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "raw-himalayan-almonds",
     "suggestedAction": {
@@ -17021,7 +17021,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Raw Almonds? Are there any preservatives or additives?",
     "questionNp": "Raw Almonds मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Raw Almonds contains: 100% Pure Raw Himalayan Whole Almonds. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Raw Almonds contains: 100% Pure Raw Himalayan Whole Almonds. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Raw Almonds मा प्रयोग भएका सामग्री: 100% Pure Raw Himalayan Whole Almonds। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "raw-himalayan-almonds",
     "suggestedAction": {
@@ -17669,7 +17669,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Raw Almonds available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Raw Almonds दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "raw-himalayan-almonds",
     "suggestedAction": {
@@ -17773,7 +17773,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Superfood Trail Mix (Nuts & Seeds)?",
     "questionNp": "Superfood Trail Mix (Nuts & Seeds) को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Superfood Trail Mix (Nuts & Seeds) is priced at Rs. 690 (MRP Rs. 690) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Superfood Trail Mix (Nuts & Seeds) is priced at Rs. 690 (MRP Rs. 690) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Superfood Trail Mix (Nuts & Seeds) को मूल्य रु 690 (MRP रु 690) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "superfood-trail-mix",
     "suggestedAction": {
@@ -17805,8 +17805,8 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Superfood Trail Mix (Nuts & Seeds)? Are there any preservatives or additives?",
     "questionNp": "Superfood Trail Mix (Nuts & Seeds) मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Superfood Trail Mix (Nuts & Seeds) contains: Himalayan Almonds, Jumbo Cashews, Raw Pumpkin Seeds, Chia Seeds, Dried Blueberries, Whole Dried Cranberries. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
-    "answerNp": "Superfood Trail Mix (Nuts & Seeds) मा प्रयोग भएका सामग्री: Himalayan Almonds, Jumbo Cashews, Raw Pumpkin Seeds, Chia Seeds, Dried Blueberries, Whole Dried Cranberries। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
+    "answerEn": "Superfood Trail Mix (Nuts & Seeds) contains: Himalayan Almonds, Jumbo Cashews, Raw Pumpkin Seeds, Chia Seeds, Dried Blueberries, Whole Dried Cranberries. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerNp": "Superfood Trail Mix (Nuts & Seeds) मा प्रयोग भएका सामग्री: Himalayan Almonds, Jumbo Cashews, Raw Pumpkin Seeds, Chia Seeds, Dried Blueberries, Whole Dried Cranberries। यसमा ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "superfood-trail-mix",
     "suggestedAction": {
       "type": "link",
@@ -18381,7 +18381,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Superfood Trail Mix (Nuts & Seeds) available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Superfood Trail Mix (Nuts & Seeds) दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "superfood-trail-mix",
     "suggestedAction": {
@@ -18477,7 +18477,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Macadamia Nuts?",
     "questionNp": "Macadamia Nuts को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Macadamia Nuts is priced at Rs. 1100 (MRP Rs. 1100) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Macadamia Nuts is priced at Rs. 1100 (MRP Rs. 1100) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Macadamia Nuts को मूल्य रु 1100 (MRP रु 1100) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "macadamia-nuts",
     "suggestedAction": {
@@ -18509,7 +18509,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Macadamia Nuts? Are there any preservatives or additives?",
     "questionNp": "Macadamia Nuts मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Macadamia Nuts contains: 100% Pure Raw Gourmet Macadamia Nut Kernels. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Macadamia Nuts contains: 100% Pure Raw Gourmet Macadamia Nut Kernels. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Macadamia Nuts मा प्रयोग भएका सामग्री: 100% Pure Raw Gourmet Macadamia Nut Kernels। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "macadamia-nuts",
     "suggestedAction": {
@@ -19085,7 +19085,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Macadamia Nuts available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Macadamia Nuts दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "macadamia-nuts",
     "suggestedAction": {
@@ -19185,7 +19185,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Extra Virgin Coconut Oil (500ml)?",
     "questionNp": "Extra Virgin Coconut Oil (500ml) को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Extra Virgin Coconut Oil (500ml) is priced at Rs. 1750 (MRP Rs. 1750) for a net weight of 500 ML. It is packed in an airtight food-grade Glass Bottle sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Extra Virgin Coconut Oil (500ml) is priced at Rs. 1750 (MRP Rs. 1750) for a net weight of 500 ML. It is packed in an airtight food-grade Glass Bottle sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Extra Virgin Coconut Oil (500ml) को मूल्य रु 1750 (MRP रु 1750) हो, जसको शुद्ध तौल 500 ML रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Bottle मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "virgin-coconut-oil-500ml",
     "suggestedAction": {
@@ -19221,7 +19221,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Extra Virgin Coconut Oil (500ml)? Are there any preservatives or additives?",
     "questionNp": "Extra Virgin Coconut Oil (500ml) मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Extra Virgin Coconut Oil (500ml) contains: 100% Pure Cold-Pressed Extra Virgin Coconut Oil (Zero Heat, Unrefined). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Extra Virgin Coconut Oil (500ml) contains: 100% Pure Cold-Pressed Extra Virgin Coconut Oil (Zero Heat, Unrefined). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Extra Virgin Coconut Oil (500ml) मा प्रयोग भएका सामग्री: 100% Pure Cold-Pressed Extra Virgin Coconut Oil (Zero Heat, Unrefined)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "virgin-coconut-oil-500ml",
     "suggestedAction": {
@@ -19869,7 +19869,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Extra Virgin Coconut Oil (500ml) available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Extra Virgin Coconut Oil (500ml) दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "virgin-coconut-oil-500ml",
     "suggestedAction": {
@@ -19973,7 +19973,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Extra Virgin Coconut Oil (180ml)?",
     "questionNp": "Extra Virgin Coconut Oil (180ml) को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Extra Virgin Coconut Oil (180ml) is priced at Rs. 650 (MRP Rs. 650) for a net weight of 180 ML. It is packed in an airtight food-grade Glass Bottle sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Extra Virgin Coconut Oil (180ml) is priced at Rs. 650 (MRP Rs. 650) for a net weight of 180 ML. It is packed in an airtight food-grade Glass Bottle sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Extra Virgin Coconut Oil (180ml) को मूल्य रु 650 (MRP रु 650) हो, जसको शुद्ध तौल 180 ML रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Bottle मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "virgin-coconut-oil-180ml",
     "suggestedAction": {
@@ -20005,7 +20005,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Extra Virgin Coconut Oil (180ml)? Are there any preservatives or additives?",
     "questionNp": "Extra Virgin Coconut Oil (180ml) मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Extra Virgin Coconut Oil (180ml) contains: 100% Pure Cold-Pressed Extra Virgin Coconut Oil (Unrefined). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Extra Virgin Coconut Oil (180ml) contains: 100% Pure Cold-Pressed Extra Virgin Coconut Oil (Unrefined). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Extra Virgin Coconut Oil (180ml) मा प्रयोग भएका सामग्री: 100% Pure Cold-Pressed Extra Virgin Coconut Oil (Unrefined)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "virgin-coconut-oil-180ml",
     "suggestedAction": {
@@ -20581,7 +20581,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Extra Virgin Coconut Oil (180ml) available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Extra Virgin Coconut Oil (180ml) दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "virgin-coconut-oil-180ml",
     "suggestedAction": {
@@ -20681,7 +20681,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Carrot Powder?",
     "questionNp": "Carrot Powder को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Carrot Powder is priced at Rs. 490 (MRP Rs. 550) for a net weight of 80 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Carrot Powder is priced at Rs. 490 (MRP Rs. 550) for a net weight of 80 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Carrot Powder को मूल्य रु 490 (MRP रु 550) हो, जसको शुद्ध तौल 80 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "carrot-powder",
     "suggestedAction": {
@@ -20717,7 +20717,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Carrot Powder? Are there any preservatives or additives?",
     "questionNp": "Carrot Powder मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Carrot Powder contains: 100% Dehydrated Organic Carrots (Daucus carota). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Carrot Powder contains: 100% Dehydrated Organic Carrots (Daucus carota). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Carrot Powder मा प्रयोग भएका सामग्री: 100% Dehydrated Organic Carrots (Daucus carota)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "carrot-powder",
     "suggestedAction": {
@@ -21365,7 +21365,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Carrot Powder available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Carrot Powder दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "carrot-powder",
     "suggestedAction": {
@@ -21473,7 +21473,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Sweet Potato Powder?",
     "questionNp": "Sweet Potato Powder को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Sweet Potato Powder is priced at Rs. 510 (MRP Rs. 600) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Sweet Potato Powder is priced at Rs. 510 (MRP Rs. 600) for a net weight of 100 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Sweet Potato Powder को मूल्य रु 510 (MRP रु 600) हो, जसको शुद्ध तौल 100 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "sweet-potato-powder",
     "suggestedAction": {
@@ -21509,7 +21509,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Sweet Potato Powder? Are there any preservatives or additives?",
     "questionNp": "Sweet Potato Powder मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Sweet Potato Powder contains: 100% Pure Dehydrated Nepali Sweet Potato (Ipomoea batatas). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Sweet Potato Powder contains: 100% Pure Dehydrated Nepali Sweet Potato (Ipomoea batatas). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Sweet Potato Powder मा प्रयोग भएका सामग्री: 100% Pure Dehydrated Nepali Sweet Potato (Ipomoea batatas)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "sweet-potato-powder",
     "suggestedAction": {
@@ -22157,7 +22157,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Sweet Potato Powder available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Sweet Potato Powder दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "sweet-potato-powder",
     "suggestedAction": {
@@ -22261,7 +22261,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Pure Himalayan Shilajit Resin?",
     "questionNp": "Pure Himalayan Shilajit Resin को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Pure Himalayan Shilajit Resin is priced at Rs. 1995 (MRP Rs. 1995) for a net weight of 20 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Pure Himalayan Shilajit Resin is priced at Rs. 1995 (MRP Rs. 1995) for a net weight of 20 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Pure Himalayan Shilajit Resin को मूल्य रु 1995 (MRP रु 1995) हो, जसको शुद्ध तौल 20 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "pure-mountain-himalayan-shilajit-resin",
     "suggestedAction": {
@@ -22293,7 +22293,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Pure Himalayan Shilajit Resin? Are there any preservatives or additives?",
     "questionNp": "Pure Himalayan Shilajit Resin मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Pure Himalayan Shilajit Resin contains: 100% Pure Purified Himalayan Shilajit Resin. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Pure Himalayan Shilajit Resin contains: 100% Pure Purified Himalayan Shilajit Resin. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Pure Himalayan Shilajit Resin मा प्रयोग भएका सामग्री: 100% Pure Purified Himalayan Shilajit Resin। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "pure-mountain-himalayan-shilajit-resin",
     "suggestedAction": {
@@ -22869,7 +22869,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Pure Himalayan Shilajit Resin available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Pure Himalayan Shilajit Resin दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "pure-mountain-himalayan-shilajit-resin",
     "suggestedAction": {
@@ -22970,7 +22970,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Flax Seeds (Alash)?",
     "questionNp": "Flax Seeds (Alash) को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Flax Seeds (Alash) is priced at Rs. 570 (MRP Rs. 600) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Flax Seeds (Alash) is priced at Rs. 570 (MRP Rs. 600) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Flax Seeds (Alash) को मूल्य रु 570 (MRP रु 600) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "flax-seeds",
     "suggestedAction": {
@@ -23007,7 +23007,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Flax Seeds (Alash)? Are there any preservatives or additives?",
     "questionNp": "Flax Seeds (Alash) मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Flax Seeds (Alash) contains: 100% Pure Whole Brown Flax Seeds (Linum usitatissimum). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Flax Seeds (Alash) contains: 100% Pure Whole Brown Flax Seeds (Linum usitatissimum). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Flax Seeds (Alash) मा प्रयोग भएका सामग्री: 100% Pure Whole Brown Flax Seeds (Linum usitatissimum)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "flax-seeds",
     "suggestedAction": {
@@ -23673,7 +23673,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Flax Seeds (Alash) available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Flax Seeds (Alash) दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "flax-seeds",
     "suggestedAction": {
@@ -23779,7 +23779,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What is the price, weight, and packaging of Premium Pistachio Roasted & Salted?",
     "questionNp": "Premium Pistachio Roasted & Salted को मूल्य, तौल र प्याकेजिङ कस्तो छ?",
-    "answerEn": "Premium Pistachio Roasted & Salted is priced at Rs. 895 (MRP Rs. 895) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Baneshwor Kathmandu hub.",
+    "answerEn": "Premium Pistachio Roasted & Salted is priced at Rs. 895 (MRP Rs. 895) for a net weight of 200 GM. It is packed in an airtight food-grade Glass Jar sealed for freshness at our Sitapaila, Nagarjun-4, Kathmandu hub.",
     "answerNp": "Premium Pistachio Roasted & Salted को मूल्य रु 895 (MRP रु 895) हो, जसको शुद्ध तौल 200 GM रहेको छ। यो खाद्य-सुरक्षित एयरटाइट Glass Jar मा सुरक्षित प्याकिङ गरिएको छ।",
     "productSlug": "premium-pistachio-roasted-salted",
     "suggestedAction": {
@@ -23811,7 +23811,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "What ingredients are in Premium Pistachio Roasted & Salted? Are there any preservatives or additives?",
     "questionNp": "Premium Pistachio Roasted & Salted मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?",
-    "answerEn": "Premium Pistachio Roasted & Salted contains: 100% Premium Pistachio Nuts (Roasted), Himalayan Pink Salt (trace). It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
+    "answerEn": "Premium Pistachio Roasted & Salted contains: 100% Premium Pistachio Nuts (Roasted), Himalayan Pink Salt (trace). It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.",
     "answerNp": "Premium Pistachio Roasted & Salted मा प्रयोग भएका सामग्री: 100% Premium Pistachio Nuts (Roasted), Himalayan Pink Salt (trace)। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।",
     "productSlug": "premium-pistachio-roasted-salted",
     "suggestedAction": {
@@ -24387,7 +24387,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Is Premium Pistachio Roasted & Salted available on Daraz Nepal, and is it authentic?",
     "questionNp": "के Premium Pistachio Roasted & Salted दराज (Daraz) मा पनि पाइन्छ?",
-    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, full Dashain bundle perks, and direct customer care.",
+    "answerEn": "Yes, NaturesMud Nepal is an official verified brand on Daraz. Ordering directly on naturesmud.shop gives you guaranteed fresh batches, Free Delivery (> Rs. 3,000) & Free Himalayan Pink Salt (> Rs. 5,000+) perks, and direct customer care.",
     "answerNp": "हो, नेचर्स मड दराजमा पनि उपलब्ध छ। तर naturesmud.shop बाट सिधै अर्डर गर्दा ताजा ब्याच र दशैं अफरका सम्पूर्ण सुविधाहरू प्राप्त हुन्छ।",
     "productSlug": "premium-pistachio-roasted-salted",
     "suggestedAction": {
@@ -25363,7 +25363,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Can I change my delivery address after placing an order?",
     "questionNp": "अर्डर गरिसकेपछि डेलिभरी ठेगाना फेर्न मिल्छ?",
-    "answerEn": "Yes, if your parcel has not yet been handed to the courier. Please WhatsApp our Baneshwor dispatch desk (+977-9713888002) with your order number immediately.",
+    "answerEn": "Yes, if your parcel has not yet been handed to the courier. Please WhatsApp our Sitapaila dispatch desk (+977-9713888002) with your order number immediately.",
     "answerNp": "सामान कुरियरलाई नबुझाउन्जेल ठेगाना फेर्न सकिन्छ। तुरुन्त WhatsApp (+९७७-९७१३८८८००२) मा सम्पर्क गर्नुहोस्।",
     "suggestedAction": {
       "type": "link",
@@ -25514,7 +25514,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     "keywords": [
       "what",
       "current",
-      "dashain",
+      "offer",
       "discount",
       "coupon",
       "code?"
@@ -25522,48 +25522,50 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     "nepaliKeywords": [
       "नेचर्स मड",
       "डेलिभरी",
-      "नेपाल"
+      "नेपाल",
+      "अफर"
     ],
     "romanNepaliKeywords": [
-      "offer dashain code"
+      "current offer perks free delivery salt"
     ],
-    "questionEn": "What is the current Dashain discount coupon code?",
-    "questionNp": "दशैंको छुट कुपन कोड के हो?",
-    "answerEn": "Use coupon code DASHAIN at checkout for 10% OFF on all products! Valid till Dashain End (Kojagrat Purnima).",
-    "answerNp": "चेकआउटमा कुपन कोड DASHAIN प्रयोग गरेर १०% छुट पाउनुहोस्! यो अफर कोजाग्रत पूर्णिमासम्म मान्य छ।",
+    "questionEn": "What are the current storewide offers or discount perks?",
+    "questionNp": "हाल चलिरहेको अफर के छ?",
+    "answerEn": "Currently NaturesMud has 2 active storewide offers: 1) FREE Delivery across Nepal on orders over Rs. 3,000, and 2) FREE 200 GM Himalayan Pink Salt (worth Rs. 250) + Free Delivery on orders over Rs. 5,000+! (Festival/Chhath offers are ended.)",
+    "answerNp": "हाल नेचर्स मडमा २ वटा अफर लागू छन्: १) रु ३,००० माथि सम्पूर्ण नेपालमा निःशुल्क डेलिभरी, र २) रु ५,००० माथि निःशुल्क डेलिभरी + २०० ग्राम हिमालयन पिंक साल्ट सित्तैमा! (चाडपर्व र छठ अफर समाप्त भइसकेका छन्।)",
     "suggestedAction": {
       "type": "link",
-      "label": "View Store Policy",
-      "url": "/shipping-policy"
+      "label": "View Active Offers",
+      "url": "/offers"
     }
   },
   {
     "id": "offer-dashain-perks",
     "category": "shipping",
     "keywords": [
-      "what",
-      "perks",
-      "dashain",
-      "maha",
-      "festival",
-      "offer?"
+      "free",
+      "delivery",
+      "pink",
+      "salt",
+      "offer",
+      "perks?"
     ],
     "nepaliKeywords": [
       "नेचर्स मड",
       "डेलिभरी",
-      "नेपाल"
+      "नेपाल",
+      "पिंक साल्ट"
     ],
     "romanNepaliKeywords": [
-      "offer dashain perks"
+      "free delivery free pink salt offer"
     ],
-    "questionEn": "What are all the perks of the Dashain Maha Festival Offer?",
-    "questionNp": "दशैं अफरमा के के सुविधा छन्?",
-    "answerEn": "The Dashain offer includes: 1) 10% OFF with code DASHAIN, 2) FREE Delivery on orders > Rs. 3,000, and 3) FREE 200g Himalayan Pink Salt on orders > Rs. 5,000!",
-    "answerNp": "दशैं अफरका मुख्य सुविधाहरू: १) DASHAIN कोडमा १०% छुट, २) रु ३,००० माथि निःशुल्क डेलिभरी, र ३) रु ५,००० माथि सित्तैमा २०० ग्राम पिंक साल्ट!",
+    "questionEn": "What are all the perks of the Free Delivery and Salt Offer?",
+    "questionNp": "निःशुल्क डेलिभरी र पिंक साल्ट अफरका सुविधा के के हुन्?",
+    "answerEn": "Active storewide rewards include: 1) FREE Delivery across Nepal on orders > Rs. 3,000, and 2) FREE 200g Himalayan Pink Salt (worth Rs. 250) + FREE Delivery on orders > Rs. 5,000+!",
+    "answerNp": "मुख्य अफरहरू: १) रु ३,००० माथि निःशुल्क डेलिभरी, र २) रु ५,००० माथि निःशुल्क डेलिभरीसँगै २०० ग्राम हिमालयन पिंक साल्ट सित्तैमा!",
     "suggestedAction": {
       "type": "link",
-      "label": "View Store Policy",
-      "url": "/shipping-policy"
+      "label": "View Active Offers",
+      "url": "/offers"
     }
   },
   {
@@ -25697,8 +25699,8 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Can I visit the NaturesMud store or warehouse in Kathmandu?",
     "questionNp": "के काठमाडौँमा नेचर्स मडको कार्यालय वा स्टोर छ?",
-    "answerEn": "Yes! Our central operational hub is located in Baneshwor, Kathmandu 44600, Nepal. You can contact us at +977-9713888002 for direct pick-up.",
-    "answerNp": "हो! हाम्रो मुख्य कार्यालय नयाँ बानेश्वर, काठमाडौँमा रहेको छ। सिधै सामान लिन +९७७-९७१३८८८००२ मा सम्पर्क गर्न सक्नुहुन्छ।",
+    "answerEn": "Yes! Our central operational hub is located in Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal. You can contact us at +977-9713888002 for direct pick-up.",
+    "answerNp": "हो! हाम्रो मुख्य कार्यालय सीतापाइला, नागार्जुन-४, काठमाडौँमा रहेको छ। सिधै सामान लिन +९७७-९७१३८८८००२ मा सम्पर्क गर्न सक्नुहुन्छ।",
     "suggestedAction": {
       "type": "link",
       "label": "View Store Policy",
@@ -25772,7 +25774,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
       "naturesmud",
       "prepare",
       "custom",
-      "dashain",
+      "corporate",
       "gift",
       "hampers",
       "companies?"
@@ -25784,10 +25786,10 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     "romanNepaliKeywords": [
       "corporate hampers"
     ],
-    "questionEn": "Can NaturesMud prepare custom Dashain gift hampers for companies?",
-    "questionNp": "के कम्पनीहरूको लागि दशैं गिफ्ट ह्याम्पर बनाउन मिल्छ?",
+    "questionEn": "Can NaturesMud prepare custom corporate gift hampers for companies?",
+    "questionNp": "के कम्पनीहरूको लागि कर्पोरेट गिफ्ट ह्याम्पर बनाउन मिल्छ?",
     "answerEn": "Yes! We create custom wooden gift boxes and superfood hampers with personalized branding for corporate gifting.",
-    "answerNp": "हो! कर्पोरेट उपहारका लागि हामी विशेष दशैं गिफ्ट बाकस र सुपरफुड ह्याम्पर तयार गर्दछौं।",
+    "answerNp": "हो! कर्पोरेट उपहारका लागि हामी विशेष गिफ्ट बाकस र सुपरफुड ह्याम्पर तयार गर्दछौं।",
     "suggestedAction": {
       "type": "whatsapp",
       "label": "Chat on WhatsApp (+977-9713888002)",
@@ -25814,7 +25816,7 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     ],
     "questionEn": "Can I return empty glass jars for recycling or refills?",
     "questionNp": "के खाली सिसाको बट्टा फिर्ता गर्न मिल्छ?",
-    "answerEn": "Yes! Customers in Kathmandu Valley can return clean empty glass jars to our Baneshwor hub to receive reward loyalty credits.",
+    "answerEn": "Yes! Customers in Kathmandu Valley can return clean empty glass jars to our Sitapaila hub to receive reward loyalty credits.",
     "answerNp": "काठमाडौँ उपत्यकाभित्र सफा सिसाको बट्टा फिर्ता गरेर लोयल्टी पोइन्ट प्राप्त गर्न सकिन्छ।",
     "suggestedAction": {
       "type": "whatsapp",
@@ -25883,26 +25885,27 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     "id": "ops-topic-festival-order-cutoff",
     "category": "brand",
     "keywords": [
-      "what",
+      "delivery",
       "cutoff",
-      "date",
+      "time",
       "receive",
       "orders",
-      "before",
-      "dashain",
-      "tika?"
+      "kathmandu",
+      "outside",
+      "valley?"
     ],
     "nepaliKeywords": [
       "नेचर्स मड",
-      "सेवा"
+      "सेवा",
+      "डेलिभरी"
     ],
     "romanNepaliKeywords": [
-      "festival order cutoff"
+      "delivery timeline order cutoff"
     ],
-    "questionEn": "What is the cutoff date to receive orders before Dashain Tika?",
-    "questionNp": "दशैं टीका अगाडि सामान पाउन कहिलेसम्म अर्डर गर्नुपर्छ?",
-    "answerEn": "For outside-valley districts, order at least 5 business days before Dashain Tika. Inside Kathmandu Valley, order at least 48 hours prior.",
-    "answerNp": "दशैं टीका अगाडि सामान पाउन उपत्यका बाहिर ५ दिन अघि र उपत्यकाभित्र ४८ घण्टा अघि अर्डर गर्नुपर्छ।",
+    "questionEn": "How quickly are orders delivered inside Kathmandu Valley and across Nepal?",
+    "questionNp": "अर्डर गरेको कति समयमा डेलिभरी हुन्छ?",
+    "answerEn": "Inside Kathmandu Valley, orders are delivered within 24 hours (same-day/next-day dispatch). Outside-valley districts across Nepal receive courier delivery within 2 to 4 business days.",
+    "answerNp": "काठमाडौं उपत्यकाभित्र २४ घण्टाभित्र र उपत्यका बाहिर २ देखि ४ कार्य दिनभित्र डेलिभरी हुन्छ।",
     "suggestedAction": {
       "type": "whatsapp",
       "label": "Chat on WhatsApp (+977-9713888002)",
@@ -31331,10 +31334,10 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
     "romanNepaliKeywords": [
       "sutkeri ma pure-mountain-himalayan-shilajit-resin khana hunchha"
     ],
-    "questionEn": "Can new mothers or postpartum women (sutkeri) consume Pure Himalayan Shilajit Resin?",
-    "questionNp": "के सुत्केरी वा नयाँ आमाहरूले Pure Himalayan Shilajit Resin खान मिल्छ?",
-    "answerEn": "Pure Himalayan Shilajit Resin provides clean whole-food nourishment without preservatives. Traditional postpartum diets benefit from whole foods, but pregnant or nursing mothers should always verify with their obstetrician.",
-    "answerNp": "Pure Himalayan Shilajit Resin प्रिजर्भेटिभ बिनाको शुद्ध खाना हो। गर्भावस्था वा सुत्केरी अवस्थामा आफ्नो चिकित्सकसँग परामर्श गरी सेवन गर्न सकिन्छ।",
+    "questionEn": "Can pregnant women or breastfeeding/nursing mothers consume Pure Himalayan Shilajit Resin?",
+    "questionNp": "के गर्भवती वा स्तनपान गराइरहेका (सुत्केरी) आमाहरूले Pure Himalayan Shilajit Resin खान मिल्छ?",
+    "answerEn": "No. Pure Himalayan Shilajit Resin is strictly formulated for non-pregnant, non-lactating adults only and must not be consumed during pregnancy or breastfeeding/nursing. For postpartum recovery, opt for single-ingredient whole foods like Dry Figs, Almonds, Dates Powder, and Sweet Potato Powder instead.",
+    "answerNp": "मिल्दैन। Pure Himalayan Shilajit Resin वयस्कहरूका लागि मात्र हो र गर्भावस्था वा स्तनपान (सुत्केरी) अवस्थामा सेवन गर्नु हुँदैन। सुत्केरी पोषणका लागि बदाम, अन्जिर, खजुर पाउडर वा सखरखण्ड पाउडर जस्ता शुद्ध प्राकृतिक खाद्यपदार्थ रोज्नुहोस्।",
     "productSlug": "pure-mountain-himalayan-shilajit-resin"
   },
   {
@@ -32101,6 +32104,70 @@ export const ASSISTANT_KNOWLEDGE_BASE: AssistantQA[] = [
       "type": "whatsapp",
       "label": "Consult Support (+977-9713888002)",
       "url": "https://wa.me/9779713888002"
+    }
+  },
+  {
+    "id": "product-kiwi-chips-price-benefits",
+    "category": "product",
+    "keywords": ["kiwi", "kiwi chips", "dried kiwi", "dehydrated kiwi", "price", "nepal", "kathmandu", "vitamin c", "tiffin", "kids"],
+    "nepaliKeywords": ["किवि", "किवि चिप्स", "सुकाएको किवि", "मुल्य", "काठमाडौं"],
+    "romanNepaliKeywords": ["kiwi chips price nepal", "sukako kiwi kathmandu"],
+    "questionEn": "What is the price and benefit of Kiwi Chips in Nepal?",
+    "questionNp": "नेपालमा किवि चिप्स (Kiwi Chips) को मूल्य र फाइदा के हो?",
+    "answerEn": "NaturesMud Kiwi Chips (100 GM Standup Ziplock Pouch) costs Rs. 550 in Nepal. Made from 100% pure air-dehydrated Nepali kiwifruit slices with 0% added sugar, 0% neon green dye, and 0% sulphites, it supports Vitamin C immunity and actinidin digestion for kids tiffins, mothers, and gym snacks. (Note: soak and puree for toddlers under 4 years.)",
+    "answerNp": "नेचर्समड किवि चिप्स (१०० ग्राम जिपलक पाउच) को मूल्य नेपालमा रु. ५५० पर्दछ। चिनी र रङ नमिसाई शुद्ध सुकाएको नेपाली किवि भिटामिन सी, पाचन र स्वस्थ खाजाका लागि उत्तम छ।",
+    "suggestedAction": {
+      "type": "link",
+      "label": "Shop Kiwi Chips (Rs. 550)",
+      "url": "/products/kiwi-chips"
+    }
+  },
+  {
+    "id": "product-pumpkin-powder-price-baby-mother",
+    "category": "product",
+    "keywords": ["pumpkin", "pumpkin powder", "pharsi powder", "pharsi ko dhulo", "price", "baby", "lito", "mother", "soup"],
+    "nepaliKeywords": ["फर्सी", "फर्सी पाउडर", "फर्सीको धुलो", "बच्चा", "लिटो", "आमा"],
+    "romanNepaliKeywords": ["pumpkin powder price nepal", "pharsi ko dhulo kathmandu"],
+    "questionEn": "What is the price of Pumpkin Powder in Nepal and is it safe for 6-month babies & mothers?",
+    "questionNp": "नेपालमा फर्सी पाउडर (Pumpkin Powder) को मूल्य कति हो र के यो बच्चा र आमाको लागि सुरक्षित छ?",
+    "answerEn": "NaturesMud Pumpkin Powder (100 GM Airtight Glass Jar) is Rs. 450 in Nepal. Made from 100% dehydrated ripe orange Nepali pumpkin (Pharsi) with 0% added salt or sugar, it is ideal for baby lito/jaulo from 6 months (as advised by your pediatrician), postpartum mothers soups, kids pancakes, and warm oatmeal.",
+    "answerNp": "नेचर्समड फर्सी पाउडर (१०० ग्राम सिसाको जार) को मूल्य रु. ४५० हो। ६ महिनादेखिका शिशुको लिटो (चिकित्सकको सल्लाहमा), सुत्केरी आमाको तातो सुप र बच्चाको रोटी-प्यानकेकको लागि यो अत्यन्त उपयोगी छ।",
+    "suggestedAction": {
+      "type": "link",
+      "label": "Shop Pumpkin Powder (Rs. 450)",
+      "url": "/products/pumpkin-powder"
+    }
+  },
+  {
+    "id": "product-abc-powder-price-gym-glow",
+    "category": "product",
+    "keywords": ["abc", "abc powder", "apple beetroot carrot", "price", "gym", "glow", "skin", "mother", "nepal"],
+    "nepaliKeywords": ["एबिसी", "एबिसी पाउडर", "स्याउ चुकन्दर गाजर", "जिम", "छाला", "आमा"],
+    "romanNepaliKeywords": ["abc powder price nepal", "apple beetroot carrot powder kathmandu"],
+    "questionEn": "What is ABC Powder price in Nepal and who should drink Apple Beetroot Carrot powder?",
+    "questionNp": "नेपालमा एबिसी पाउडर (ABC Powder) को मूल्य कति हो र यसका मुख्य फाइदाहरू के हुन्?",
+    "answerEn": "NaturesMud ABC Powder (90 GM Airtight Glass Jar) costs Rs. 795 in Nepal. Blending Himalayan Apple, Beetroot, and Carrot with 0% added sugar or maltodextrin, 1 teaspoon dissolves in seconds for morning skin-glow drinks, pre-workout gym stamina (natural beetroot nitrates), mothers daily iron-friendly smoothies, and colorful kids pancakes.",
+    "answerNp": "नेचर्समड एबिसी पाउडर (१०० ग्राम जार) को मूल्य रु. ७९५ पर्दछ। स्याउ, चुकन्दर र गाजरको शुद्ध मिश्रण जिम स्ट्यामिना, छालाको चमक, आमाहरूको दैनिक ऊर्जा र बच्चाको स्वस्थ पेयका लागि उत्कृष्ट छ।",
+    "suggestedAction": {
+      "type": "link",
+      "label": "Shop ABC Powder (Rs. 795)",
+      "url": "/products/abc-powder"
+    }
+  },
+  {
+    "id": "product-dried-mix-berries-price-benefits",
+    "category": "product",
+    "keywords": ["mix berries", "mixed berries", "dried mix berries", "berries", "price", "nepal", "kathmandu", "antioxidants", "oats", "yogurt"],
+    "nepaliKeywords": ["मिक्स बेरी", "सुकाएको मिक्स बेरी", "मिश्रित बेरी", "मुल्य", "काठमाडौं"],
+    "romanNepaliKeywords": ["dried mix berries price nepal", "mix berries kathmandu"],
+    "questionEn": "What is the price and benefit of Dried Mix Berries in Nepal?",
+    "questionNp": "नेपालमा सुकाएको मिक्स बेरी (Dried Mix Berries) को मूल्य र फाइदा के हो?",
+    "answerEn": "NaturesMud Dried Mix Berries (100 GM Airtight Glass Jar) costs Rs. 650 in Nepal. It combines gently low-temperature dried strawberries, blueberries, raspberries, blackberries, and cranberries with 0% preservatives—ideal for morning dahi, overnight oats, chia pudding, gym smoothies, mothers' trail mix, and kids' tiffins (4+ yrs; soak and puree smooth for toddlers under 4).",
+    "answerNp": "नेचर्समड सुकाएको मिक्स बेरी (१०० ग्राम सिसाको जार) को मूल्य नेपालमा रु. ६५० पर्दछ। चिनी र प्रिजर्भेटिभ नमिसाई स्ट्रबेरी, ब्लुबेरी, रास्पबेरी, ब्ल्याकबेरी र क्र्यानबेरी सुकाएर बनाइएको यो मिश्रण दही, ओट्स, स्मूदी र स्वस्थ खाजाका लागि उत्कृष्ट छ।",
+    "suggestedAction": {
+      "type": "link",
+      "label": "Shop Dried Mix Berries (Rs. 650)",
+      "url": "/products/dried-mix-berries"
     }
   }
 ];

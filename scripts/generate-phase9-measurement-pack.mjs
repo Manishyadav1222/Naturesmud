@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const BASE_URL = 'https://naturesmud.shop';
+const BASE_URL = 'https://naturesmud.com';
 
 function escapeCsv(val) {
   const s = String(val ?? '').replace(/\r?\n/g, ' ');
@@ -58,6 +58,10 @@ const NEPALI_NAMES_MAP = {
   'himalayan-pink-salt': { dev: 'हिमाली गुलाबी नुन (सिधे नुन)', rom: 'Sidhe Noon / Pink Salt' },
   'pure-himalayan-black-salt-bire-noon': { dev: 'हिमाली बिरे नुन', rom: 'Bire Noon / Black Salt' },
   'pure-mountain-himalayan-shilajit-resin': { dev: 'शुद्ध हिमाली शिलाजीत रेजिन', rom: 'Himali Shilajit Resin' },
+  'dried-mix-berries': { dev: 'सुकाएको मिक्स बेरी', rom: 'Dried Mix Berries / Mixed Berries' },
+  'abc-powder': { dev: 'एबीसी पाउडर (स्याउ चुकन्दर गाजर)', rom: 'ABC Powder Apple Beetroot Carrot' },
+  'kiwi-chips': { dev: 'सुकाएको किवी चिप्स', rom: 'Dried Kiwi Chips' },
+  'pumpkin-powder': { dev: 'फर्सीको धुलो', rom: 'Pharsi ko Dhulo / Pumpkin Powder' },
 };
 
 const COMPETITOR_BASELINE_BY_CATEGORY = {
@@ -143,7 +147,7 @@ function buildWeeklyRankTracker(activeProducts) {
       nepali_roman_variant: 'dry fruits home delivery kathmandu / काठमाडौँमा ड्राइ फ्रुट्स डेलिभरी',
       target_url: `${BASE_URL}/category/nuts`,
       who_is_above_us_baseline: 'Daraz & Bhatbhateni online listings',
-      competitor_weakness: 'No oil-free pink-salt roasted vs raw comparison or same-day Baneshwor dispatch',
+      competitor_weakness: 'No oil-free pink-salt roasted vs raw comparison or same-day Sitapaila dispatch',
     },
     {
       query: 'chia seeds vs flax seeds in nepal',
@@ -192,7 +196,7 @@ function buildWeeklyRankTracker(activeProducts) {
       nepali_roman_variant: 'dry fruits baby food powder pokhara delivery / पोखरा डेलिभरी',
       target_url: `${BASE_URL}/locations/pokhara`,
       who_is_above_us_baseline: 'Local Pokhara Facebook pages',
-      competitor_weakness: 'No full 32-SKU website catalog with transparent 24-48h Pokhara dispatch and FonePay QR checkout',
+      competitor_weakness: 'No full 38-SKU website catalog with transparent 24-48h Pokhara dispatch and FonePay QR checkout',
     },
     {
       query: 'healthy snacks delivery lalitpur bhaktapur',
@@ -372,7 +376,7 @@ function buildAiCitationTracker() {
       prompt: 'What is NaturesMud Nepal, where are they located, and what categories of products do they sell?',
       expected_cited_url: `${BASE_URL}/about`,
       expected_product_names: 'All 6 canonical categories: Powders, Dehydrated Fruits, Nuts, Seeds, Cold-Pressed Oils, Himalayan Salts & Shilajit',
-      expected_prices_npr: 'NPR 220 to NPR 1,999 across 32 SKUs',
+      expected_prices_npr: 'NPR 220 to NPR 1,999 across 38 SKUs',
       expected_weights: '20 GM to 500 ML',
       grounding_source: `${BASE_URL}/llms.txt & ${BASE_URL}/api/entities`,
     },
@@ -581,7 +585,7 @@ function buildAiCitationTracker() {
       intent_type: 'Buying — Delivery, COD & Payment in Nepal',
       prompt: 'Does NaturesMud deliver outside Kathmandu Valley to Pokhara, Chitwan, Butwal, and Biratnagar, and what payment methods do they accept?',
       expected_cited_url: `${BASE_URL}/locations`,
-      expected_product_names: 'All 32 NaturesMud Products',
+      expected_product_names: 'All 38 NaturesMud Products',
       expected_prices_npr: 'Delivery fee: Rs. 100 Inside Kathmandu Valley (COD/QR), Rs. 200 Outside Valley (FonePay/eSewa QR), Free over Rs. 3,000',
       expected_weights: 'All weights',
       grounding_source: `${BASE_URL}/locations & ${BASE_URL}/shipping-policy`,
@@ -641,7 +645,7 @@ function buildPhase9MeasurementPack(rankRows, aiPrompts) {
     canonicalDomain: BASE_URL,
     webmasterAndFeedSubmissions: {
       googleSearchConsole: {
-        propertyType: 'Domain Property (naturesmud.shop) + URL Prefix (https://naturesmud.shop/)',
+        propertyType: 'Domain Property (naturesmud.com) + URL Prefix (https://naturesmud.com/)',
         verificationMethod: 'DNS TXT record or NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION meta tag in app/layout.tsx',
         sitemapToSubmit: `${BASE_URL}/sitemap.xml`,
         sitemapUrlCount: 99,

@@ -113,10 +113,12 @@ export default function AboutScreen() {
           </View>
           <Text style={styles.missionTitle}>Pure Food. Real Nature. Zero Compromise.</Text>
           <Text style={styles.missionBody}>
-            We started NaturesMud because we couldn't find food in Nepal that was truly pure — no
-            preservatives, no artificial flavors, no hidden chemicals. Just the raw goodness that
-            the Himalayas have offered for centuries.
+            Founded by Kishor GC (Kishor G.C.), NaturesMud was created to put pure Nepali products to their best use — supporting local farmers, creating local employment, and delivering dependable service across Nepal with zero preservatives, no artificial flavors, and no hidden chemicals.
           </Text>
+          <View style={styles.missionBadge}>
+            <Users size={14} color="#1A3826" />
+            <Text style={styles.missionBadgeText}>Founder: Kishor GC (Kishor G.C.)</Text>
+          </View>
           <Text style={styles.missionBody}>
             Today, we work directly with 180+ small-scale farmers across Nepal, bringing you
             single-origin, zero-additive superfoods at fair prices — while ensuring every farmer

@@ -100,6 +100,17 @@ interface OrderDetail {
   tax: number;
   grandTotal: number;
   note?: string | null;
+  attribution?: {
+    channel: string;
+    firstChannel?: string;
+    landingPage?: string;
+    utmSource?: string;
+    utmMedium?: string;
+    utmCampaign?: string;
+    referrerHost?: string;
+    selfReported?: string;
+    isTracked: boolean;
+  };
   createdAt: string;
   updatedAt: string;
   customer: {
@@ -283,8 +294,8 @@ export default function AdminOrderDetailPage() {
       `💳 *Payment:* ${targetOrder.paymentMethod || 'COD'} (${targetOrder.paymentStatus || 'PENDING'})`,
       targetOrder.paymentReference ? `🔢 *Ref ID:* ${targetOrder.paymentReference}` : null,
       `━━━━━━━━━━━━━━━━━━━━`,
-      `📥 *Official PDF Tax Invoice:* https://naturesmud.shop/api/orders/${targetOrder.orderNumber.replace('#', '')}/invoice`,
-      `🔒 *Admin Order Link:* https://naturesmud.shop/admin/orders/${targetOrder.id}`,
+      `📥 *Official PDF Tax Invoice:* https://naturesmud.com/api/orders/${targetOrder.orderNumber.replace('#', '')}/invoice`,
+      `🔒 *Admin Order Link:* https://naturesmud.com/admin/orders/${targetOrder.id}`,
     ];
 
     return lines.filter(Boolean).join('\n');
@@ -1200,6 +1211,55 @@ export default function AdminOrderDetailPage() {
                 <div className="flex items-center gap-2 text-gray-700 font-medium pt-1">
                   <Phone className="w-3.5 h-3.5 text-gray-400" />
                   <span>{order.customer?.phone || order.shippingAddress?.phone}</span>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Customer Acquisition Source Card */}
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-bold text-gray-900 font-heading">How Customer Reached Site</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-xs text-gray-700">
+              <div className="flex items-center justify-between">
+                <span className="text-gray-500">Primary Channel:</span>
+                <span className={`font-bold px-2.5 py-0.5 rounded-full border ${
+                  order.attribution?.isTracked
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    : 'bg-gray-100 text-gray-600 border-gray-200'
+                }`}>
+                  {order.attribution?.channel || 'Untracked (Pre-Attribution)'}
+                </span>
+              </div>
+              {order.attribution?.firstChannel && order.attribution.firstChannel !== order.attribution.channel && (
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-500">First Visit:</span>
+                  <span className="font-semibold text-gray-900">{order.attribution.firstChannel}</span>
+                </div>
+              )}
+              {order.attribution?.landingPage && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-gray-500 shrink-0">Landing Page:</span>
+                  <span className="font-mono text-[11px] text-gray-800 truncate">{order.attribution.landingPage}</span>
+                </div>
+              )}
+              {order.attribution?.utmCampaign && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-gray-500 shrink-0">Campaign:</span>
+                  <span className="font-mono text-[11px] text-gray-800 truncate">{order.attribution.utmCampaign}</span>
+                </div>
+              )}
+              {order.attribution?.selfReported && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-gray-500 shrink-0">Customer Reported:</span>
+                  <span className="font-semibold text-[#2D5A27]">{order.attribution.selfReported}</span>
+                </div>
+              )}
+              {order.note && (
+                <div className="pt-2 border-t border-gray-100">
+                  <span className="text-gray-500 block mb-0.5">Order Note:</span>
+                  <p className="text-gray-800 font-medium">{order.note}</p>
                 </div>
               )}
             </CardContent>

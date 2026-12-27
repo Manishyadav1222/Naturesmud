@@ -27,7 +27,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   searchQuery: '',
   isAccountMenuOpen: false,
   isMobileMenuOpen: false,
-  isDashainModalOpen: true,
+  isDashainModalOpen: false,
   recentlyViewed: [],
   quickViewProductId: null,
 

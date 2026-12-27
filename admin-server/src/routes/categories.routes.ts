@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../middlewares/auth';
 import { requireMinRole } from '../middlewares/rbac';
 import { laravelDb } from '../services/laravelDb';
+import { triggerStorefrontRevalidate } from '../services/revalidate.service';
 
 const router = Router();
 
@@ -59,6 +60,7 @@ router.get('/tree', requireMinRole('VIEWER'), async (req, res, next) => {
 router.post('/', requireMinRole('ADMIN'), async (req, res, next) => {
   try {
     const category = await laravelDb.createCategory(req.body);
+    void triggerStorefrontRevalidate({ resource: 'categories', slug: category?.slug });
     res.status(201).json({ data: mapCategory(category) });
   } catch (err: any) {
     if (err.message?.includes('ER_DUP_ENTRY') || err.code === 'ER_DUP_ENTRY') {
@@ -75,6 +77,7 @@ router.put('/:id', requireMinRole('ADMIN'), async (req, res, next) => {
     if (!result) {
       return res.status(404).json({ message: 'Category not found' });
     }
+    void triggerStorefrontRevalidate({ resource: 'categories', slug: result.slug });
     res.json({ data: mapCategory(result) });
   } catch (err: any) {
     if (err.message?.includes('ER_DUP_ENTRY') || err.code === 'ER_DUP_ENTRY') {
@@ -91,6 +94,7 @@ router.delete('/:id', requireMinRole('ADMIN'), async (req, res, next) => {
     if (!result) {
       return res.status(404).json({ message: 'Category not found' });
     }
+    void triggerStorefrontRevalidate({ resource: 'categories' });
     res.json({ data: { success: true } });
   } catch (err: any) {
     if (err.message?.includes('Cannot delete category')) {

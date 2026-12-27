@@ -30,10 +30,28 @@ const port = process.env.PORT || 3000;
 const app = next({ dev, dir: __dirname });
 const handle = app.getRequestHandler();
 
+const FEED_REWRITES = {
+  '/merchant-feed.xml': 'xml',
+  '/meta-catalog-feed.xml': 'meta_xml',
+  '/meta-catalog-feed.csv': 'meta_csv',
+  '/daraz-top-10-listings.csv': 'daraz_csv',
+  '/daraz-top-10-listings.json': 'daraz_json',
+};
+
 app.prepare().then(() => {
   const server = createServer(async (req, res) => {
     try {
       const parsedUrl = parse(req.url, true);
+      const feedFormat = FEED_REWRITES[parsedUrl.pathname];
+      if (feedFormat) {
+        const nextQuery = { ...parsedUrl.query, format: feedFormat };
+        const qs = new URLSearchParams(nextQuery).toString();
+        req.url = `/api/merchant-feed?${qs}`;
+        parsedUrl.pathname = '/api/merchant-feed';
+        parsedUrl.path = `/api/merchant-feed?${qs}`;
+        parsedUrl.search = `?${qs}`;
+        parsedUrl.query = nextQuery;
+      }
       await handle(req, res, parsedUrl);
     } catch (err) {
       console.error('Error occurred handling', req.url, err);

@@ -33,6 +33,10 @@ const envSchema = z.object({
 
   CORS_ORIGIN: z.string().default('http://localhost:3000'),
 
+  REVALIDATE_SECRET: z.string().optional(),
+  STOREFRONT_REVALIDATE_URL: z.string().optional(),
+  LARAVEL_CACHE_CLEAR_URL: z.string().optional(),
+
   SEED_SUPER_ADMIN_EMAIL: z.string().email().default('superadmin@naturesmud.com'),
   SEED_SUPER_ADMIN_PASSWORD: z.string().min(8).default('SuperAdmin@2024'),
   SEED_SUPER_ADMIN_NAME: z.string().default('Super Admin'),

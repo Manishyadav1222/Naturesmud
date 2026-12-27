@@ -64,6 +64,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/search',
+        destination: '/products',
+        permanent: true,
+      },
+      {
         source: '/shipping',
         destination: '/shipping-policy',
         permanent: true,
@@ -273,10 +278,6 @@ const nextConfig = {
   async rewrites() {
     const backendUrl = process.env.INTERNAL_API_URL || 'https://api.naturesmud.shop/api';
     return [
-      {
-        source: '/category/:slug',
-        destination: '/products?category=:slug',
-      },
       {
         source: '/merchant-feed.xml',
         destination: '/api/merchant-feed?format=xml',

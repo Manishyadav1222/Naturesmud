@@ -504,7 +504,7 @@ export default function MobileHomePage() {
             { icon: ShieldCheck, text: '100% Nepali Origin', color: 'text-primary' },
             { icon: Truck, text: 'Free Delivery > Rs. 3,000', color: 'text-primary' },
             { icon: Sparkles, text: '0 Additives or Preservatives', color: 'text-amber-600' },
-            { icon: Star, text: '32 Whole-Food SKUs', color: 'text-amber-500' },
+            { icon: Star, text: '38 Whole-Food SKUs', color: 'text-amber-500' },
           ].map((item, i) => {
             const Icon = item.icon;
             return (

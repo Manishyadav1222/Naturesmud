@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticate } from '../middlewares/auth';
 import { requireMinRole } from '../middlewares/rbac';
-import { laravelDb, pool } from '../services/laravelDb';
+import { laravelDb, pool, extractOrderAttribution } from '../services/laravelDb';
 
 const router = Router();
 
@@ -38,29 +38,33 @@ router.get('/', requireMinRole('VIEWER'), async (req, res, next) => {
 
     // Map to frontend expected format
     res.json({
-      data: result.data.map((order: any) => ({
-        id: String(order.id),
-        orderNumber: order.order_number || `#${String(order.id).padStart(6, '0')}`,
-        status: (order.status || 'PENDING').toUpperCase(),
-        paymentStatus: (order.payment_status || 'UNPAID').toUpperCase(),
-        paymentMethod: order.payment_method,
-        receiptImage: order.receipt_image || null,
-        paymentReference: order.payment_reference || null,
-        isValley: typeof order.is_valley !== 'undefined' ? Boolean(order.is_valley) : true,
-        subtotal: Number(order.subtotal),
-        shippingFee: Number(order.shipping_fee || 0),
-        discount: Number(order.discount || 0),
-        total: Number(order.total),
-        grandTotal: Number(order.total),
-        createdAt: order.created_at,
-        updatedAt: order.created_at,
-        customer: {
-          id: order.user_id ? String(order.user_id) : null,
-          name: order.shipping_name || 'Guest',
-          email: order.shipping_email || '',
-        },
-        items: Array.isArray(order.items) ? order.items : [],
-      })),
+      data: result.data.map((order: any) => {
+        const attr = extractOrderAttribution(order);
+        return {
+          id: String(order.id),
+          orderNumber: order.order_number || `#${String(order.id).padStart(6, '0')}`,
+          status: (order.status || 'PENDING').toUpperCase(),
+          paymentStatus: (order.payment_status || 'UNPAID').toUpperCase(),
+          paymentMethod: order.payment_method,
+          receiptImage: order.receipt_image || null,
+          paymentReference: order.payment_reference || null,
+          isValley: typeof order.is_valley !== 'undefined' ? Boolean(order.is_valley) : true,
+          subtotal: Number(order.subtotal),
+          shippingFee: Number(order.shipping_fee || 0),
+          discount: Number(order.discount || 0),
+          total: Number(order.total),
+          grandTotal: Number(order.total),
+          attribution: attr,
+          createdAt: order.created_at,
+          updatedAt: order.created_at,
+          customer: {
+            id: order.user_id ? String(order.user_id) : null,
+            name: order.shipping_name || 'Guest',
+            email: order.shipping_email || '',
+          },
+          items: Array.isArray(order.items) ? order.items : [],
+        };
+      }),
       pagination: {
         page: result.pagination.page,
         limit: result.pagination.limit,
@@ -101,6 +105,7 @@ router.get('/:id', requireMinRole('VIEWER'), async (req, res, next) => {
       return res.status(404).json({ message: 'Order not found' });
     }
 
+    const attr = extractOrderAttribution(order);
     res.json({
       data: {
         id: String(order.id),
@@ -116,7 +121,8 @@ router.get('/:id', requireMinRole('VIEWER'), async (req, res, next) => {
         discount: Number(order.discount || 0),
         tax: Number(order.tax || 0),
         grandTotal: Number(order.total),
-        note: order.notes || null,
+        note: attr.cleanNotes,
+        attribution: attr,
         createdAt: order.created_at,
         updatedAt: order.updated_at || order.created_at,
         customer: {

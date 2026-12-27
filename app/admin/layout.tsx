@@ -7,6 +7,8 @@ import { Sidebar } from '@/components/admin/Sidebar';
 import { Topbar } from '@/components/admin/Topbar';
 import { Skeleton } from '@/components/admin/Skeleton';
 import { Toaster } from 'sonner';
+import AdminMaintenance from '@/components/maintenance/AdminMaintenance';
+import { isMaintenanceMode } from '@/lib/maintenance-config';
 import './globals.css';
 
 function AdminProtectedLayout({ children }: { children: React.ReactNode }) {
@@ -69,6 +71,10 @@ function AdminProtectedLayout({ children }: { children: React.ReactNode }) {
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  if (isMaintenanceMode()) {
+    return <AdminMaintenance />;
+  }
+
   return (
     <AdminAuthProvider>
       <AdminProtectedLayout>{children}</AdminProtectedLayout>

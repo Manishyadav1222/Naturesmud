@@ -1,18 +1,18 @@
 export const DASHAIN_OFFER_CONFIG = {
-  title: 'Dashain, Tihar & Chhath Festive Blessings',
-  subtitle: 'Dashain, Tihar (Bhai Masala) & Chhath Puja 2083 Maha Festival Offer — Pure Himalayan Superfoods & Gift Packs',
-  badge: '🇳🇵 DASHAIN, TIHAR & CHHATH MAHA OFFER · VALID TILL CHHATH PUJA',
-  couponCode: 'TIHAR10',
-  discountPercent: 10,
+  title: 'Free Delivery & Himalayan Pink Salt Offer',
+  subtitle: 'Free Delivery Across Nepal Over Rs. 3,000 + Free 200 GM Himalayan Pink Salt on Orders Over Rs. 5,000+',
+  badge: '🚚 FREE DELIVERY > Rs. 3,000 · 🧂 FREE PINK SALT > Rs. 5,000+',
+  couponCode: '',
+  discountPercent: 0,
   freeDeliveryThreshold: 3000,
   freePinkSaltThreshold: 5000,
-  posterImage: '/images/posters/dashain-offer-poster.jpg',
-  startDate: '2026-10-01T00:00:00+05:45',
-  // Celebrates Dashain, Tihar (Bhai Tika) & Chhath Puja; valid through end of Chhath Parva
-  endDate: '2026-11-25T23:59:59+05:45',
-  endDateLabel: 'Valid Till Chhath Puja (November 25, 2026)',
+  posterImage: '/products/pink-salt.jpg',
+  startDate: '2026-01-01T00:00:00+05:45',
+  // Ongoing storewide shipping & complimentary pink salt rewards
+  endDate: '2027-12-31T23:59:59+05:45',
+  endDateLabel: 'Active Storewide Offer',
   freeGiftProduct: {
-    id: 'free-dashain-pink-salt',
+    id: 'free-pink-salt-gift',
     slug: 'himalayan-pink-salt',
     name: 'FREE GIFT: Himalayan Pink Salt (200 GM)',
     weight: '200 GM',
@@ -30,7 +30,7 @@ export const DASHAIN_OFFER_CONFIG = {
     },
     {
       id: 'perk-free-pink-salt',
-      badge: 'EXCLUSIVE GIFT > 5000',
+      badge: 'FREE SALT OFFER > 5000',
       title: 'Free Delivery + Free Pink Salt Over Rs. 5,000',
       description: 'Get Free Delivery PLUS a complimentary 200g jar of pure Himalayan Pink Salt (worth Rs. 250) on orders of Rs. 5,000+!',
       highlight: 'FREE PINK SALT ON 5000+',
@@ -39,8 +39,7 @@ export const DASHAIN_OFFER_CONFIG = {
 };
 
 export function isDashainOfferActive(now: Date = new Date()): boolean {
-  const endMs = new Date(DASHAIN_OFFER_CONFIG.endDate).getTime();
-  return Number.isNaN(endMs) ? true : now.getTime() <= endMs;
+  return false;
 }
 
 export function getDashainDiscountedPrice(price: number): number {

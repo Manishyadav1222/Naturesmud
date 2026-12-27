@@ -31,6 +31,7 @@ import {
   XCircle,
   BadgePercent,
   Boxes,
+  ExternalLink,
 } from 'lucide-react';
 
 interface Product {
@@ -265,18 +266,18 @@ export default function AdminProductsPage() {
                 className="pl-10"
                 placeholder="Search by name, SKU, or description..."
                 value={filters.search}
-                onChange={(e) => setFilters(prev => ({ ...prev, search: e.target.value }))}
+                onChange={(e) => { setFilters(prev => ({ ...prev, search: e.target.value })); setPagination(prev => ({ ...prev, page: 1 })); }}
               />
             </div>
             <Select
               value={filters.status}
-              onChange={(e) => setFilters(prev => ({ ...prev, status: e.target.value, page: 1 }))}
+              onChange={(e) => { setFilters(prev => ({ ...prev, status: e.target.value })); setPagination(prev => ({ ...prev, page: 1 })); }}
               options={STATUS_OPTIONS}
               placeholder="All Statuses"
             />
             <Select
               value={filters.stockStatus}
-              onChange={(e) => setFilters(prev => ({ ...prev, stockStatus: e.target.value, page: 1 }))}
+              onChange={(e) => { setFilters(prev => ({ ...prev, stockStatus: e.target.value })); setPagination(prev => ({ ...prev, page: 1 })); }}
               options={[
                 { value: 'IN_STOCK', label: 'In Stock' },
                 { value: 'LOW_STOCK', label: 'Low Stock' },
@@ -310,7 +311,7 @@ export default function AdminProductsPage() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setFilters({ search: '', status: '', category: '', stockStatus: '', sortBy: 'createdAt', sortOrder: 'desc' })}
+              onClick={() => { setFilters({ search: '', status: '', category: '', stockStatus: '', sortBy: 'createdAt', sortOrder: 'desc' }); setPagination(prev => ({ ...prev, page: 1 })); }}
             >
               <RefreshCw className="h-4 w-4" />
               Reset Filters
@@ -448,8 +449,15 @@ export default function AdminProductsPage() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center justify-end gap-1">
+                          {product.status === 'ACTIVE' && product.slug && (
+                            <a href={`/products/${product.slug}`} target="_blank" rel="noopener noreferrer">
+                              <Button variant="ghost" size="sm" title="View Live on Storefront">
+                                <ExternalLink className="h-4 w-4 text-lime-600" />
+                              </Button>
+                            </a>
+                          )}
                           <Link href={`/admin/products/${product.id}`}>
-                            <Button variant="ghost" size="sm" title="View">
+                            <Button variant="ghost" size="sm" title="View Admin Details">
                               <Eye className="h-4 w-4" />
                             </Button>
                           </Link>

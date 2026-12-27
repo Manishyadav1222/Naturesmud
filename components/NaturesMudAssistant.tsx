@@ -72,8 +72,8 @@ export default function NaturesMudAssistant() {
           id: 'welcome-1',
           sender: 'assistant',
           text: isEn
-            ? "Namaste! 🙏 I am NaturesMud Assistant (AI). I'm here to assist you with our 32 pure Himalayan superfood powders, dehydrated fruits, delivery rates across Nepal, and baby weaning guidance."
-            : 'नमस्ते! 🙏 म नेचर्स मड सहायक (AI) हुँ। म हजुरलाई हाम्रा ३२ प्रकारका शुद्ध सुपरफुड पाउडर, नेपालभर डेलिभरी शुल्क, र बच्चाको लिटो सम्बन्धी जानकारी दिन उपस्थित छु।',
+            ? "Namaste! 🙏 I am NaturesMud Assistant (AI). I'm here to assist you with our 38 pure Himalayan superfood powders, dehydrated fruits, delivery rates across Nepal, and baby weaning guidance."
+            : 'नमस्ते! 🙏 म नेचर्स मड सहायक (AI) हुँ। म हजुरलाई हाम्रा ३८ प्रकारका शुद्ध सुपरफुड पाउडर, नेपालभर डेलिभरी शुल्क, र बच्चाको लिटो सम्बन्धी जानकारी दिन उपस्थित छु।',
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
@@ -148,11 +148,11 @@ export default function NaturesMudAssistant() {
           };
         } else {
           replyText = currentIsEn
-            ? "Your shopping cart is currently empty! Feel free to ask about any of our 32 pure Himalayan superfood powders, dried fruits, or seeds to add them to your order."
-            : 'तपाईंको कार्ट अहिले खाली छ! हाम्रा ३२ वटा शुद्ध हिमाली सुपरफुड पाउडर वा सुकेका फलफूलहरू बारे सोध्नुहोस्, म उपयुक्त छनौट गर्न मद्दत गर्नेछु।';
+            ? "Your shopping cart is currently empty! Feel free to ask about any of our 38 pure Himalayan superfood powders, dried fruits, or seeds to add them to your order."
+            : 'तपाईंको कार्ट अहिले खाली छ! हाम्रा ३८ वटा शुद्ध हिमाली सुपरफुड पाउडर वा सुकेका फलफूलहरू बारे सोध्नुहोस्, म उपयुक्त छनौट गर्न मद्दत गर्नेछु।';
           action = {
             type: 'link',
-            label: currentIsEn ? 'Browse 32 Products Catalog' : '३२ वटा उत्पादनहरू हेर्नुहोस्',
+            label: currentIsEn ? 'Browse 38 Products Catalog' : '३८ वटा उत्पादनहरू हेर्नुहोस्',
             url: '/catalog',
           };
         }
@@ -189,8 +189,8 @@ export default function NaturesMudAssistant() {
       } else {
         // Fallback with human concierge
         replyText = currentIsEn
-          ? "Thank you for asking. For specific custom orders, festival hampers, or medical health questions, our Baneshwor human team is happy to help you directly on WhatsApp (+977-9713888002)."
-          : 'धन्यवाद। तपाईंको विशिष्ट प्रश्न वा अर्डरको लागि हाम्रो बानेश्वर टिमसँग सिधै WhatsApp (+९७७-९७१३८८८००२) मा कुराकानी गर्न सक्नुहुन्छ।';
+          ? "Thank you for asking. For specific custom orders, festival hampers, or medical health questions, our Sitapaila human team is happy to help you directly on WhatsApp (+977-9713888002)."
+          : 'धन्यवाद। तपाईंको विशिष्ट प्रश्न वा अर्डरको लागि हाम्रो सीतापाइला टिमसँग सिधै WhatsApp (+९७७-९७१३८८८००२) मा कुराकानी गर्न सक्नुहुन्छ।';
         action = {
           type: 'whatsapp',
           label: 'Chat with Human Support (+977-9713888002)',
@@ -267,7 +267,7 @@ export default function NaturesMudAssistant() {
                   </span>
                 </div>
                 <span className="text-[10px] text-emerald-200/80 block">
-                  32 SKU Catalog · 77 Districts COD · WhatsApp Fallback
+                  38 SKU Catalog · 77 Districts COD · WhatsApp Fallback
                 </span>
               </div>
             </div>

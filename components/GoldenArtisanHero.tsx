@@ -102,7 +102,7 @@ export default function GoldenArtisanHero() {
                 href="/offers"
                 className="px-6 py-3.5 rounded-full bg-white/40 hover:bg-white/60 text-[#3D2000] font-heading font-bold text-sm sm:text-base border border-white/60 backdrop-blur-md transition-all duration-300 active:scale-95 flex items-center gap-2"
               >
-                <span>Festival Offers 🔥</span>
+                <span>Delivery &amp; Salt Offers ✨</span>
               </Link>
             </motion.div>
 

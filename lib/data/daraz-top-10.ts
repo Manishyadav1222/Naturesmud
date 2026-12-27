@@ -1,13 +1,16 @@
 import { products } from '@/lib/data/products';
 import { PRODUCT_SEO_DOSSIERS } from '@/lib/data/product-seo-dossier';
+import { DARAZ_STORE_CONFIG } from '@/lib/data/daraz-catalog';
 
 export interface DarazSkuListing {
   rank: number;
   slug: string;
   sellerSku: string;
   officialLabelName: string;
+  cleanProductName: string;
   darazTitle: string;
   darazCategoryPath: string;
+  websitePriceNpr: number;
   priceNpr: number;
   compareAtPriceNpr: number;
   netWeight: string;
@@ -24,12 +27,13 @@ export interface DarazSkuListing {
   canonicalProductUrl: string;
 }
 
-const BASE_URL = 'https://naturesmud.shop';
+const BASE_URL = 'https://naturesmud.com';
 
 const TOP_10_CONFIG: Array<{
   rank: number;
   slug: string;
   sellerSku: string;
+  cleanName: string;
   darazTitle: string;
   darazCategoryPath: string;
   shippingPackageWeightKg: number;
@@ -41,8 +45,9 @@ const TOP_10_CONFIG: Array<{
     rank: 1,
     slug: 'beetroot-powder',
     sellerSku: 'NM-BEETROOT-POWDER-100G',
+    cleanName: 'Beetroot Powder',
     darazTitle:
-      'NaturesMud Beetroot Powder (100 GM) - Chukandar ko Dhulo (चुकन्दरको धुलो) - 100% Pure Single-Ingredient Dehydrated Beetroot in Glass Jar',
+      'Beetroot Powder (100 GM) - Chukandar ko Dhulo (चुकन्दरको धुलो) - 100% Pure Dehydrated Red Beetroot in Glass Jar',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Superfoods & Nutritional Powders',
     shippingPackageWeightKg: 0.28,
     packageDimensionsCm: '8 x 8 x 11 cm',
@@ -52,7 +57,6 @@ const TOP_10_CONFIG: Array<{
       'chukandar ko dhulo',
       'चुकन्दरको धुलो',
       'pure beetroot powder kathmandu',
-      'naturesmud beetroot powder',
       'pre workout smoothie powder nepal',
       'natural food coloring nepal',
     ],
@@ -61,8 +65,9 @@ const TOP_10_CONFIG: Array<{
     rank: 2,
     slug: 'dates-powder',
     sellerSku: 'NM-DATES-POWDER-100G',
+    cleanName: 'Dates Powder',
     darazTitle:
-      'NaturesMud Dates Powder (100 GM) - Khajoor ko Dhulo (खजुरको धुलो) - Natural Dry Date Sweetener for Porridge, Lito & Milk (0% Refined Sugar)',
+      'Dates Powder (100 GM) - Khajoor ko Dhulo (खजुरको धुलो) - Natural Dry Date Sweetener for Porridge, Lito & Milk (0% Refined Sugar)',
     darazCategoryPath: 'Mother & Baby > Feeding > Baby & Toddler Food > Cereal & Porridge',
     shippingPackageWeightKg: 0.28,
     packageDimensionsCm: '8 x 8 x 11 cm',
@@ -74,18 +79,18 @@ const TOP_10_CONFIG: Array<{
       'baby food sweetener nepal',
       'natural sugar substitute nepal',
       'dry dates powder kathmandu',
-      'naturesmud dates powder',
     ],
   },
   {
     rank: 3,
     slug: 'moringa-leaf-powder',
-    sellerSku: 'NM-MORINGA-POWDER-100G',
+    sellerSku: 'NM-MORINGA-POWDER-200G',
+    cleanName: 'Moringa Leaf Powder',
     darazTitle:
-      'NaturesMud Moringa Leaf Powder (100 GM) - Shitalchini / Sajyun ko Dhulo (शीतलचिनी पाउडर) - 100% Shade-Dried Green Superfood Leaf Powder',
+      'Moringa Leaf Powder (200 GM) - Shitalchini / Sajyun ko Dhulo (शीतलचिनी पाउडर) - 100% Shade-Dried Green Superfood Leaf Powder',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Superfoods & Nutritional Powders',
-    shippingPackageWeightKg: 0.26,
-    packageDimensionsCm: '8 x 8 x 11 cm',
+    shippingPackageWeightKg: 0.48,
+    packageDimensionsCm: '9 x 9 x 13 cm',
     shelfLife: '12 Months',
     searchKeywords: [
       'moringa powder nepal',
@@ -94,15 +99,15 @@ const TOP_10_CONFIG: Array<{
       'शीतलचिनी पाउडर',
       'drumstick leaf powder nepal',
       'green superfood nepal',
-      'naturesmud moringa',
     ],
   },
   {
     rank: 4,
     slug: 'carrot-powder',
-    sellerSku: 'NM-CARROT-POWDER-100G',
+    sellerSku: 'NM-CARROT-POWDER-80G',
+    cleanName: 'Carrot Powder',
     darazTitle:
-      'NaturesMud Carrot Powder (100 GM) - Gajar ko Dhulo (गाजरको धुलो) - 100% Pure Dehydrated Carrot Powder for Porridge, Soups & Smoothies',
+      'Carrot Powder (80 GM) - Gajar ko Dhulo (गाजरको धुलो) - 100% Pure Dehydrated Carrot Powder for Porridge, Soups & Smoothies',
     darazCategoryPath: 'Mother & Baby > Feeding > Baby & Toddler Food > Cereal & Porridge',
     shippingPackageWeightKg: 0.28,
     packageDimensionsCm: '8 x 8 x 11 cm',
@@ -113,15 +118,15 @@ const TOP_10_CONFIG: Array<{
       'गाजरको धुलो',
       'baby porridge vegetable powder nepal',
       'dehydrated carrot powder kathmandu',
-      'naturesmud carrot powder',
     ],
   },
   {
     rank: 5,
     slug: 'sweet-potato-powder',
     sellerSku: 'NM-SWEET-POTATO-POWDER-100G',
+    cleanName: 'Sweet Potato Powder',
     darazTitle:
-      'NaturesMud Sweet Potato Powder (100 GM) - Sakarkhanda ko Dhulo (सखरखण्डको धुलो) - 100% Pure Sweet Potato Flour for Porridge, Lito & Pancakes',
+      'Sweet Potato Powder (100 GM) - Sakarkhanda ko Dhulo (सखरखण्डको धुलो) - 100% Pure Sweet Potato Flour for Porridge, Lito & Pancakes',
     darazCategoryPath: 'Mother & Baby > Feeding > Baby & Toddler Food > Cereal & Porridge',
     shippingPackageWeightKg: 0.28,
     packageDimensionsCm: '8 x 8 x 11 cm',
@@ -132,18 +137,18 @@ const TOP_10_CONFIG: Array<{
       'सखरखण्डको धुलो',
       'baby weaning porridge nepal',
       'sweet potato flour kathmandu',
-      'naturesmud sweet potato powder',
     ],
   },
   {
     rank: 6,
     slug: 'virgin-coconut-oil-500ml',
     sellerSku: 'NM-VIRGIN-COCONUT-OIL-500ML',
+    cleanName: 'Extra Virgin Coconut Oil',
     darazTitle:
-      'NaturesMud Extra Virgin Coconut Oil (500 ML) - Cold-Pressed Nariwal ko Tel (भर्जिन नरिवलको तेल) in Wide-Mouth Glass Jar for Cooking, Hair & Baby Massage',
+      'Extra Virgin Coconut Oil (500 ML) - Cold-Pressed Nariwal ko Tel (भर्जिन नरिवलको तेल) in Wide-Mouth Glass Jar for Cooking, Hair & Baby Massage',
     darazCategoryPath: 'Groceries > Baking & Cooking > Cooking Oil > Coconut Oil',
-    shippingPackageWeightKg: 0.85,
-    packageDimensionsCm: '10 x 10 x 16 cm',
+    shippingPackageWeightKg: 0.88,
+    packageDimensionsCm: '10 x 10 x 24 cm',
     shelfLife: '18 Months',
     searchKeywords: [
       'virgin coconut oil nepal',
@@ -152,18 +157,18 @@ const TOP_10_CONFIG: Array<{
       'भर्जिन नरिवलको तेल',
       'cold pressed coconut oil glass jar nepal',
       'baby massage coconut oil nepal',
-      'naturesmud coconut oil',
     ],
   },
   {
     rank: 7,
     slug: 'pure-mountain-himalayan-shilajit-resin',
     sellerSku: 'NM-SHILAJIT-RESIN-20G',
+    cleanName: 'Himalayan Shilajit Resin',
     darazTitle:
-      'NaturesMud Pure Mountain Himalayan Shilajit Resin (20 GM) - 100% Pure High-Altitude Nepali Shilajit Resin (हिमाली शिलाजीत) in Glass Jar',
+      'Himalayan Shilajit Resin (20 GM) - 100% Pure High-Altitude Shilajit Resin (हिमाली शिलाजीत) in Glass Jar',
     darazCategoryPath: 'Health & Beauty > Food Supplements > Well Being > Herbal Supplements',
-    shippingPackageWeightKg: 0.16,
-    packageDimensionsCm: '6 x 6 x 8 cm',
+    shippingPackageWeightKg: 0.14,
+    packageDimensionsCm: '6 x 6 x 7 cm',
     shelfLife: '24 Months',
     searchKeywords: [
       'shilajit price in nepal',
@@ -171,18 +176,18 @@ const TOP_10_CONFIG: Array<{
       'original shilajit kathmandu',
       'हिमाली शिलाजीत',
       'pure nepali shilajit resin',
-      'naturesmud shilajit',
     ],
   },
   {
     rank: 8,
     slug: 'chia-seeds',
-    sellerSku: 'NM-CHIA-SEEDS-200G',
+    sellerSku: 'NM-CHIA-SEEDS-300G',
+    cleanName: 'Chia Seeds',
     darazTitle:
-      'NaturesMud Chia Seeds (200 GM) - Raw Himalayan Chia Dana (चिया सिड्स) - High-Fiber Omega-3 Superfood Seeds for Puddings, Water & Smoothies',
+      'Chia Seeds (300 GM) - Raw Black Chia Dana (चिया सिड्स) - High-Fiber Omega-3 Superfood Seeds for Puddings, Water & Smoothies',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Nuts & Seeds',
-    shippingPackageWeightKg: 0.23,
-    packageDimensionsCm: '14 x 6 x 20 cm',
+    shippingPackageWeightKg: 0.36,
+    packageDimensionsCm: '9 x 9 x 13 cm',
     shelfLife: '12 Months',
     searchKeywords: [
       'chia seeds price in nepal',
@@ -190,18 +195,18 @@ const TOP_10_CONFIG: Array<{
       'चिया सिड्स',
       'raw chia seeds kathmandu',
       'superfood seeds nepal',
-      'naturesmud chia seeds',
     ],
   },
   {
     rank: 9,
     slug: 'pumpkin-seeds',
-    sellerSku: 'NM-PUMPKIN-SEEDS-200G',
+    sellerSku: 'NM-PUMPKIN-SEEDS-300G',
+    cleanName: 'Pumpkin Seeds',
     darazTitle:
-      'NaturesMud Pumpkin Seeds (200 GM) - Raw Green Pepitas / Pharsi ko Biya (फर्सीको बिया) - Plant Protein, Zinc & Magnesium Snack Seeds',
+      'Pumpkin Seeds (300 GM) - Raw Green Pepitas / Pharsi ko Biya (फर्सीको बिया) - Plant Protein, Zinc & Magnesium Snack Seeds',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Nuts & Seeds',
-    shippingPackageWeightKg: 0.23,
-    packageDimensionsCm: '14 x 6 x 20 cm',
+    shippingPackageWeightKg: 0.36,
+    packageDimensionsCm: '9 x 9 x 13 cm',
     shelfLife: '12 Months',
     searchKeywords: [
       'pumpkin seeds price in nepal',
@@ -209,17 +214,17 @@ const TOP_10_CONFIG: Array<{
       'फर्सीको बिया',
       'raw green pumpkin seeds kathmandu',
       'pepitas nepal',
-      'naturesmud pumpkin seeds',
     ],
   },
   {
     rank: 10,
     slug: 'dehydrated-mango',
-    sellerSku: 'NM-DEHYDRATED-MANGO-80G',
+    sellerSku: 'NM-DEHYDRATED-MANGO-100G',
+    cleanName: 'Dried Mango Slices',
     darazTitle:
-      'NaturesMud Dehydrated Mango (80 GM) - Sukako Aap (सुकाएको आँप) - 100% Real Ripened Mango Slices with 0% Added Sugar & No Preservatives',
+      'Dried Mango Slices (100 GM) - Sukako Aap (सुकाएको आँप) - 100% Real Ripened Mango Slices with 0% Added Sugar & No Preservatives',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Dried Fruits & Raisins',
-    shippingPackageWeightKg: 0.12,
+    shippingPackageWeightKg: 0.14,
     packageDimensionsCm: '14 x 5 x 20 cm',
     shelfLife: '9 Months',
     searchKeywords: [
@@ -229,7 +234,6 @@ const TOP_10_CONFIG: Array<{
       'सुकाएको आँप',
       'no sugar dried fruit nepal',
       'healthy kids snack nepal',
-      'naturesmud dehydrated mango',
     ],
   },
 ];
@@ -248,11 +252,20 @@ export function getDarazTop10Listings(): DarazSkuListing[] {
     );
 
     const isBabyWeaningRelevant = ['dates-powder', 'carrot-powder', 'sweet-potato-powder'].includes(cfg.slug);
+    const websitePriceNpr = Number(p.price);
+    const priceNpr = Math.round(websitePriceNpr * DARAZ_STORE_CONFIG.markupMultiplier);
+    const websiteCompare = Number(p.compareAtPrice || p.mrp || websitePriceNpr);
+    const compareAtPriceNpr = Math.max(
+      websiteCompare > websitePriceNpr
+        ? Math.round(websiteCompare * DARAZ_STORE_CONFIG.markupMultiplier)
+        : Math.round(priceNpr * 1.15),
+      priceNpr
+    );
 
     const shortHighlights = [
-      `Official Label Name: ${officialLabelName} (${p.weight}) — 100% Pure Single-Ingredient by NaturesMud Nepal`,
-      `Ingredients: ${(p.ingredients || [officialLabelName]).join(', ')} (0% Added Sugar, 0% Artificial Colors, 0% Preservatives)`,
-      `Net Weight & Packaging: ${p.weight} packed in ${p.packing || 'Airtight Food-Grade Container'} at our Baneshwor, Kathmandu hub`,
+      `100% Pure ${cfg.cleanName} (${p.weight}) — Single-Ingredient Whole Food`,
+      `Ingredients: ${(p.ingredients || [cfg.cleanName]).join(', ')} (0% Added Sugar, 0% Artificial Colors, 0% Preservatives)`,
+      `Net Weight & Packaging: ${p.weight} packed in ${p.packing || 'Airtight Food-Grade Container'} at our Sitapaila, Nagarjun-4, Kathmandu hub`,
       ...(p.benefits || []).slice(0, 2),
       isBabyWeaningRelevant
         ? 'Suitable for family smoothies, porridge, lito, and baby weaning recipes (from 6 months, as advised by your pediatrician)'
@@ -263,17 +276,22 @@ export function getDarazTop10Listings(): DarazSkuListing[] {
       .map((n) => `<li><strong>${n.label}:</strong> ${n.value}</li>`)
       .join('\n');
 
+    const cleanDescBody = (p.description || '')
+      .replace(/Nature's Mud\s+/gi, '')
+      .replace(/NaturesMud\s+/gi, '')
+      .replace(/Premium\s+/gi, '');
+
     const htmlDescription = `<div style="font-family: Arial, sans-serif; color: #2B2B2B; line-height: 1.6;">
-  <h2>${officialLabelName} (${p.weight}) — NaturesMud Nepal</h2>
-  <p><strong>Nepali Name:</strong> ${dossier?.nepaliNameDevanagari || officialLabelName} (${dossier?.nepaliNameRoman || officialLabelName})</p>
-  <p>${p.description}</p>
+  <h2>${cfg.cleanName} (${p.weight})</h2>
+  <p><strong>Nepali Name:</strong> ${dossier?.nepaliNameDevanagari || cfg.cleanName} (${dossier?.nepaliNameRoman || cfg.cleanName})</p>
+  <p>${cleanDescBody}</p>
   <h3>Key Highlights</h3>
   <ul>
     ${shortHighlights.map((h) => `<li>${h}</li>`).join('\n    ')}
   </ul>
   <h3>Ingredients &amp; Packaging</h3>
   <ul>
-    <li><strong>Ingredients:</strong> ${(p.ingredients || [officialLabelName]).join(', ')}</li>
+    <li><strong>Ingredients:</strong> ${(p.ingredients || [cfg.cleanName]).join(', ')}</li>
     <li><strong>Net Weight:</strong> ${p.weight}</li>
     <li><strong>Packaging Type:</strong> ${p.packing || 'Airtight Food-Grade Container'}</li>
     <li><strong>Shelf Life:</strong> ${cfg.shelfLife}</li>
@@ -292,7 +310,7 @@ export function getDarazTop10Listings(): DarazSkuListing[] {
       : ''
   }
   <hr />
-  <p><strong>Authentic NaturesMud Nepal Brand Store:</strong> Packed and dispatched from Baneshwor, Kathmandu 44600, Nepal. Explore our complete 32-product range of dehydrated fruits, single-ingredient powders, nuts, seeds, cold-pressed oils, and Himalayan salts at <strong>naturesmud.shop</strong>.</p>
+  <p><strong>Freshness &amp; Packing Assurance:</strong> Hygienically inspected, sealed, and packed at Sitapaila, Nagarjun-4, Kathmandu 44600. 100% Pure Single-Ingredient Whole Foods with 0% Added Sugar &amp; 0% Preservatives.</p>
 </div>`;
 
     return {
@@ -300,10 +318,12 @@ export function getDarazTop10Listings(): DarazSkuListing[] {
       slug: cfg.slug,
       sellerSku: cfg.sellerSku,
       officialLabelName,
+      cleanProductName: cfg.cleanName,
       darazTitle: cfg.darazTitle,
       darazCategoryPath: cfg.darazCategoryPath,
-      priceNpr: p.price,
-      compareAtPriceNpr: p.compareAtPrice || p.mrp || p.price,
+      websitePriceNpr,
+      priceNpr,
+      compareAtPriceNpr,
       netWeight: p.weight,
       packingType: p.packing || 'Airtight Food-Grade Container',
       shippingPackageWeightKg: cfg.shippingPackageWeightKg,

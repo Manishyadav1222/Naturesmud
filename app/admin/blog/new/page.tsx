@@ -22,7 +22,7 @@ export default function AdminBlogNewPage() {
     excerpt: '',
     content: '',
     featuredImage: '',
-    category: 'skincare',
+    category: 'Nutrition',
     tags: '',
     status: 'DRAFT',
     seoTitle: '',

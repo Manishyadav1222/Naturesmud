@@ -17,7 +17,9 @@ import { siteConfig } from '@/lib/site';
 import { getProductBySlug } from '@/lib/data/products';
 
 export const metadata: Metadata = {
-  title: 'Clean Gym & Fitness Nutrition Nepal | Natural Whole Food Fuel | NaturesMud',
+  title: {
+    absolute: 'Clean Gym & Fitness Whole Foods Nepal | NatureMud',
+  },
   description:
     'Power your workouts with 100% natural fuel in Nepal: Pure Himalayan Shilajit, Beetroot Nitrate Powder, Raw Almonds, Chia Seeds & Superfood Trail Mix.',
   alternates: {

@@ -172,7 +172,7 @@ export default function DeliveryCalculator() {
 
       <div className="text-[10px] text-stone-500 flex items-center justify-between border-t border-stone-100 pt-2">
         <span>Payment: Cash on Delivery, eSewa, FonePay QR</span>
-        <span className="font-semibold text-[#1A3826]">Direct Baneshwor Dispatch</span>
+        <span className="font-semibold text-[#1A3826]">Direct Sitapaila Dispatch</span>
       </div>
     </div>
   );

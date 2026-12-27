@@ -1,19 +1,15 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import {
   masterBlogCatalog,
-  getBlogPostBySlug,
   BLOG_REDIRECT_MAP,
 } from '@/lib/data/blogs-database';
+import { fetchLiveBlogBySlug, fetchLiveBlogs } from '@/lib/live-catalog';
+import { getHybridProfileByBlogSlug, PUMPKIN_VIDEO_ANALYSIS } from '@/lib/data/hybrid-recipe-data';
 import BlogPostClient from '@/components/BlogPostClient';
+import { siteConfig } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
-
-export async function generateStaticParams() {
-  return masterBlogCatalog.map((post) => ({
-    slug: post.slug,
-  }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug: rawSlug } = await params;
@@ -23,10 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     permanentRedirect(BLOG_REDIRECT_MAP[slug]);
   }
 
-  const post = getBlogPostBySlug(slug);
+  const post = await fetchLiveBlogBySlug(slug);
   if (!post) return {};
 
-  const baseUrl = 'https://naturesmud.shop';
+  const baseUrl = 'https://naturesmud.com';
   const canonicalUrl = `${baseUrl}/blog/${post.slug}`;
   const imgUrl = post.image?.startsWith('http')
     ? post.image
@@ -81,19 +77,22 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     permanentRedirect(BLOG_REDIRECT_MAP[slug]);
   }
 
-  const post = getBlogPostBySlug(slug);
+  const [post, liveBlogs] = await Promise.all([
+    fetchLiveBlogBySlug(slug),
+    fetchLiveBlogs(),
+  ]);
   if (!post) notFound();
 
-  const related = masterBlogCatalog
+  const related = liveBlogs
     .filter((p) => p.id !== post.id && p.category === post.category)
-    .concat(masterBlogCatalog.filter((p) => p.id !== post.id && p.category !== post.category))
+    .concat(liveBlogs.filter((p) => p.id !== post.id && p.category !== post.category))
     .slice(0, 3)
     .map(({ content, faqs, keyTakeaways, wallpapers, ...summary }) => ({
       ...summary,
       content: [],
     }));
 
-  const baseUrl = 'https://naturesmud.shop';
+  const baseUrl = 'https://naturesmud.com';
   const canonicalUrl = `${baseUrl}/blog/${post.slug}`;
   const imgUrl = post.image?.startsWith('http')
     ? post.image
@@ -129,13 +128,22 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         author: {
           '@type': 'Organization',
           '@id': `${baseUrl}/#organization`,
-          name: 'NaturesMud',
+          name: 'NatureMud',
           url: baseUrl,
+          founder: {
+            '@type': 'Person',
+            '@id': `${baseUrl}/#founder`,
+            name: siteConfig.founder.name,
+            alternateName: siteConfig.founder.alternateNames,
+            jobTitle: siteConfig.founder.role,
+            url: siteConfig.founder.profileUrl,
+          },
         },
         publisher: {
           '@type': 'Organization',
           '@id': `${baseUrl}/#organization`,
-          name: 'NaturesMud',
+          name: 'NatureMud',
+          founder: { '@id': `${baseUrl}/#founder` },
           logo: {
             '@type': 'ImageObject',
             url: `${baseUrl}/icon-512x512.png`,
@@ -171,9 +179,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     ],
   };
 
+  const hybridProfile = getHybridProfileByBlogSlug(post.slug, (post as any).featuredProductSlug);
+  const videoAnalysis = hybridProfile?.productSlug === 'pumpkin-powder' ? PUMPKIN_VIDEO_ANALYSIS : null;
+
   return (
     <>
-      <BlogPostClient post={post} relatedPosts={related} />
+      <BlogPostClient
+        post={post}
+        relatedPosts={related}
+        hybridProfile={hybridProfile}
+        videoAnalysis={videoAnalysis}
+      />
 
       <script
         type="application/ld+json"

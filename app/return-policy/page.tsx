@@ -1,11 +1,13 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Return, Exchange & Refund Policy | NaturesMud',
+  title: {
+    absolute: 'Return, Exchange & Refund Policy | NatureMud',
+  },
   description:
     'NaturesMud Nepal 7-day return, exchange & refund policy. Simple replacements for damaged or incorrect items with fast customer support across Nepal.',
   alternates: {
-    canonical: 'https://naturesmud.shop/return-policy',
+    canonical: 'https://naturesmud.com/return-policy',
   },
 };
 

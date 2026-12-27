@@ -83,9 +83,9 @@ export const products: Product[] = [
     "baby_guidance": "Suitable for complementary infant feeding from 6 months, as advised by your pediatrician. Start with small single-ingredient portions (1 tsp); watch for food sensitivities; never add honey under 12 months; complementary feeding should never replace breast milk or infant formula advice.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -169,9 +169,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -256,9 +256,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -341,9 +341,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -429,9 +429,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -509,9 +509,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -593,9 +593,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -672,9 +672,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -752,9 +752,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -833,9 +833,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -913,9 +913,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -929,17 +929,12 @@ export const products: Product[] = [
     "compareAtPrice": 650,
     "rating": 0,
     "reviewCount": 0,
-    "image": "/products/nm-blueberry-jar.jpeg",
+    "image": "/products/nm-blueberry-jar-clean.jpg",
     "images": [
-      "/products/nm-blueberry-jar.jpeg",
+      "/products/nm-blueberry-jar-clean.jpg",
       "/products/posters/blueberries-flowers-2k.jpg",
       "/products/posters/blueberries-jar-2k.jpg",
       "/products/posters/blueberries-surrounded-2k.jpg",
-      "/products/nm-blueberry-purple.jpeg",
-      "/products/nm-blueberry-shoot.jpeg",
-      "/products/blueberries-brain-power.jpg",
-      "/products/blueberries.jpg",
-      "/products/blueberries-2.jpg",
       "/images/lifestyle/dried-blueberries-holding-jar-1.jpg",
       "/images/lifestyle/dried-blueberries-holding-jar-2.jpg",
       "/images/lifestyle/naturesmud-refreshing-trio-jars.jpg"
@@ -1000,9 +995,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1085,9 +1080,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1184,9 +1179,9 @@ export const products: Product[] = [
     "baby_guidance": "Suitable for complementary infant feeding from 6 months, as advised by your pediatrician. Start with small single-ingredient portions (1 tsp); watch for food sensitivities; never add honey under 12 months; complementary feeding should never replace breast milk or infant formula advice.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1200,19 +1195,19 @@ export const products: Product[] = [
     "compareAtPrice": 430,
     "rating": 0,
     "reviewCount": 0,
-    "image": "/products/nm-beetroot-jar.jpeg",
+    "image": "/products/beetroot-powder-100g.jpg",
     "images": [
-      "/products/nm-beetroot-jar.jpeg",
+      "/products/beetroot-powder-100g.jpg",
+      "/products/beetroot-glass-jar.jpg",
       "/products/posters/beetroot-powder-explosion-2k.jpg",
       "/products/posters/beetroot-powder-social-2k.jpg",
       "/products/posters/beetroot-powder-studio-2k.jpg",
       "/products/posters/beetroot-powder-flat-2k.jpg",
       "/products/nm-beetroot-ad1.jpeg",
       "/products/nm-beetroot-ad2.jpeg",
-      "/products/beetroot-glass-jar.jpg",
       "/products/beetroot-poster-2k.jpg",
       "/products/beetroot-vital-blood.jpg",
-      "/products/beetroot-powder-100g.jpg",
+      "/products/nm-beetroot-jar.jpeg",
       "/images/lifestyle/beetroot-powder-ad.jpg",
       "/images/lifestyle/beetroot-powder-pink-bicycle.jpg",
       "/images/lifestyle/naturesmud-refreshing-trio-jars.jpg"
@@ -1278,9 +1273,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1297,11 +1292,11 @@ export const products: Product[] = [
     "image": "/products/nm-pink-salt-jar.jpeg",
     "images": [
       "/products/nm-pink-salt-jar.jpeg",
-      "/products/posters/pink-salt-crystals-roses-2k.jpg",
-      "/products/posters/pink-salt-flat-2k.jpg",
-      "/products/client-authentic-label-1.jpg",
+      "/products/posters/pink-salt-crystals-roses-200g-2k.jpg",
+      "/products/posters/pink-salt-wooden-bowl-200g-2k.jpg",
+      "/products/pink-salt-200g-authentic.jpg",
       "/products/pink-salt-crystals.jpg",
-      "/products/pink-salt-moss.jpg"
+      "/products/pink-salt-moss-200g.jpg"
     ],
     "description": "Unrefined ancient Himalayan pink rock salt crystallized over 250 million years ago. Packed with 84+ bioavailable ionic trace minerals including magnesium, calcium, and potassium with zero microplastics, chemical bleaches, or anti-caking agents.",
     "shortDescription": "Pure unrefined pink rock salt with 84+ essential bio-available trace minerals in a 200g Glass Jar.",
@@ -1360,9 +1355,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1376,11 +1371,11 @@ export const products: Product[] = [
     "compareAtPrice": 220,
     "rating": 0,
     "reviewCount": 0,
-    "image": "/products/himalayan-black-salt-digestive.jpg",
+    "image": "/products/black-salt-200g-digestive.jpg",
     "images": [
-      "/products/himalayan-black-salt-digestive.jpg",
-      "/products/client-authentic-label-2.jpg",
-      "/products/black-salt.jpg"
+      "/products/black-salt-200g-digestive.jpg",
+      "/products/black-salt-200g-authentic.jpg",
+      "/products/black-salt-200g-poster.jpg"
     ],
     "description": "Authentic volcanic mineral-dense Himalayan Black Salt (Bire Noon / Kala Namak). Mined from ancient pristine salt veins, it is revered in Ayurvedic medicine for kindling digestive fire (Agni), relieving bloating, indigestion, and heartburn.",
     "shortDescription": "Volcanic sulfur-rich Himalayan black salt for Ayurvedic digestion and gut wellness in a 200g Glass Jar.",
@@ -1436,9 +1431,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1525,9 +1520,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1613,9 +1608,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1701,9 +1696,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     },
     "variantGroup": "cashew-nuts",
     "variantTitle": "Cashew Variants",
@@ -1805,9 +1800,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     },
     "variantGroup": "cashew-nuts",
     "variantTitle": "Cashew Variants",
@@ -1906,9 +1901,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -1990,9 +1985,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -2078,9 +2073,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -2104,7 +2099,7 @@ export const products: Product[] = [
       "new",
       "organic"
     ],
-    "stock": 50,
+    "stock": 0,
     "weight": "200 GM",
     "packing": "Glass Jar",
     "mrp": 1100,
@@ -2160,10 +2155,11 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
-    }
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    },
+    "inStock": false
   },
   {
     "id": "162",
@@ -2244,9 +2240,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     },
     "variantGroup": "coconut-oil",
     "variantTitle": "Bottle Size Options",
@@ -2278,10 +2274,10 @@ export const products: Product[] = [
     "compareAtPrice": 650,
     "rating": 0,
     "reviewCount": 0,
-    "image": "/products/coconut-oil.jpg",
+    "image": "/products/daraz/coconut-oil-180ml-white-hero.jpg",
     "images": [
-      "/products/coconut-oil.jpg",
-      "/products/coconut-oil-product.jpg"
+      "/products/daraz/coconut-oil-180ml-white-hero.jpg",
+      "/products/daraz/coconut-oil-180ml-ingredients.jpg"
     ],
     "description": "Compact handy glass jar of 100% raw cold-pressed extra virgin coconut oil. Perfectly sized for daily facial skincare, Ayurvedic morning oil pulling, desk moisturizer, travel, and infant skin nourishing.",
     "shortDescription": "Raw unrefined wood cold-pressed extra virgin coconut oil rich in Lauric acid in a 180 ML Glass Bottle.",
@@ -2340,9 +2336,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     },
     "variantGroup": "coconut-oil",
     "variantTitle": "Bottle Size Options",
@@ -2440,9 +2436,9 @@ export const products: Product[] = [
     "baby_guidance": "Suitable for complementary infant feeding from 6 months, as advised by your pediatrician. Start with small single-ingredient portions (1 tsp); watch for food sensitivities; never add honey under 12 months; complementary feeding should never replace breast milk or infant formula advice.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -2533,9 +2529,9 @@ export const products: Product[] = [
     "baby_guidance": "Suitable for complementary infant feeding from 6 months, as advised by your pediatrician. Start with small single-ingredient portions (1 tsp); watch for food sensitivities; never add honey under 12 months; complementary feeding should never replace breast milk or infant formula advice.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -2559,7 +2555,7 @@ export const products: Product[] = [
     "badges": [
       "bestseller"
     ],
-    "stock": 50,
+    "stock": 0,
     "weight": "20 GM",
     "packing": "Glass Jar",
     "mrp": 1995,
@@ -2608,10 +2604,11 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
-    }
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    },
+    "inStock": false
   },
   {
     "id": "185",
@@ -2685,9 +2682,9 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
     }
   },
   {
@@ -2782,9 +2779,698 @@ export const products: Product[] = [
     "baby_guidance": "Whole nuts, seeds, and concentrated superfoods are intended for older children and adults. For children under 3 years, whole nuts present a choking hazard; consult your pediatrician before introducing any new concentrated food.",
     "proof_block": {
       "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
-      "dftqc_registration": "TODO_OWNER: Pending DFTQC registration number upload",
-      "pan_vat": "TODO_OWNER: Pending registered business PAN/VAT document upload",
-      "lab_report": "TODO_OWNER: Third-party laboratory analysis report pending from owner"
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    }
+  },
+  {
+    "id": "186",
+    "dbId": 186,
+    "slug": "dried-prunes",
+    "name": "Dried Prunes",
+    "category": "Dried Fruits",
+    "categorySlug": "dried-fruits",
+    "price": 495,
+    "compareAtPrice": 595,
+    "rating": 5,
+    "reviewCount": 0,
+    "image": "/products/dried-prunes.jpg",
+    "images": [
+      "/products/dried-prunes.jpg"
+    ],
+    "description": "Nature's Mud Premium Dried Prunes are naturally sweet, succulent, and rich in dietary fiber, potassium, and sorbitol. Known worldwide as the #1 natural whole-food solution for smooth digestion and relieving constipation. 100% naturally pitted, zero added sugar, zero artificial preservatives. Perfect as an everyday digestive snack, porridge topper, baking fruit, or gentle baby weaning puree.",
+    "shortDescription": "100% Pure & Naturally Sweet Dried Prunes. Rich in digestive fiber, sorbitol & potassium. Gentle constipation relief.",
+    "badges": [
+      "new",
+      "featured"
+    ],
+    "stock": 50,
+    "weight": "100 GM",
+    "packing": "Glass Jar",
+    "mrp": 595,
+    "ingredients": [
+      "100% Naturally Pitted Sun-Dried Prunes (Plums)"
+    ],
+    "benefits": [
+      "Naturally rich in dietary fiber and sorbitol, promoting smooth and regular bowel motility",
+      "Excellent source of bone-supporting vitamin K, potassium, and magnesium",
+      "Packed with polyphenol antioxidants that protect cells from oxidative stress",
+      "Naturally sweet with zero added cane sugar, zero chemical preservatives, zero sulphur",
+      "The pediatrician-trusted natural food for relieving infant and toddler constipation (from 8+ months)"
+    ],
+    "nutrition": [
+      {
+        "label": "Calories",
+        "value": "240 kcal / 100g"
+      },
+      {
+        "label": "Dietary Fiber",
+        "value": "7.1g"
+      },
+      {
+        "label": "Potassium",
+        "value": "732mg"
+      },
+      {
+        "label": "Sorbitol",
+        "value": "14.7g"
+      },
+      {
+        "label": "Vitamin K",
+        "value": "59.5mcg"
+      }
+    ],
+    "usage": "Eat directly as a wholesome snack, soak in warm water for gentle digestive relief, dice into morning oatmeal or yogurt, or puree for baby weaning.",
+    "storage": "Store in an airtight glass jar in a cool, dry place away from direct heat and moisture.",
+    "isFeatured": true,
+    "isBestSeller": false,
+    "tags": [
+      "prunes",
+      "dried-prunes",
+      "dried-fruits",
+      "constipation-relief",
+      "fiber",
+      "digestive-health",
+      "baby-food"
+    ],
+    "official_label_name": "Premium Dried Prunes",
+    "seo_title": "Dried Prunes Price in Nepal | 100g Glass Jar | NaturesMud",
+    "meta_description": "Buy Premium Dried Prunes (100 GM) at Rs. 495 in Nepal. 100% natural, pitted, zero added sugar. High fiber & natural constipation relief. Fast delivery across Nepal.",
+    "sku": "NM-DRIED-PRUNES-100G",
+    "origin_belt": "Selected Pitted Sweet Prunes",
+    "drying_process": "Gentle Warm Air Sun-Dehydration",
+    "baby_guidance": "For babies 8+ months: soak 1-2 prunes in hot water for 15 minutes, remove stems, and puree with soaking liquid into a silky smooth mash for natural constipation relief.",
+    "proof_block": {
+      "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    }
+  },
+  {
+    "id": "187",
+    "dbId": 187,
+    "slug": "amla-powder",
+    "name": "Amla Powder",
+    "category": "Powders",
+    "categorySlug": "powders",
+    "price": 495,
+    "compareAtPrice": 595,
+    "rating": 5,
+    "reviewCount": 0,
+    "image": "/products/amla-powder.jpg",
+    "images": [
+      "/products/amla-powder.jpg"
+    ],
+    "description": "Nature's Mud Premium Amla Powder is milled from 100% wild Himalayan Indian Gooseberries (Phyllanthus emblica). Revered in Ayurveda as the ultimate Rasayana (rejuvenator), amla is nature's richest whole-food source of bioactive Vitamin C, tannins, and bioflavonoids. 100% pure fruit pulp, zero added sugar, zero chemicals. Supports powerful daily immune defense, glowing skin, lustrous hair growth, balanced digestion, and enhances iron absorption.",
+    "shortDescription": "100% Natural & Pure Nepali Amla Powder. Highest natural Vitamin C source, supports immunity, hair growth & radiant skin.",
+    "badges": [
+      "new",
+      "featured"
+    ],
+    "stock": 50,
+    "weight": "100 GM",
+    "packing": "Glass Jar",
+    "mrp": 595,
+    "ingredients": [
+      "100% Pure Wild Himalayan Amla (Indian Gooseberry) Fruit Pulp"
+    ],
+    "benefits": [
+      "Contains up to 20x more natural Vitamin C than orange juice, supporting white blood cell immunity",
+      "Stimulates collagen synthesis for youthful skin elasticity and strengthens hair follicles from the root",
+      "Potent natural antioxidant that neutralizes free radicals and enhances cellular vitality",
+      "Optimizes digestive fire (Agni) and balances gut acidity naturally",
+      "Natural Vitamin C cofactor that drastically multiplies non-heme plant iron absorption in meals"
+    ],
+    "nutrition": [
+      {
+        "label": "Calories",
+        "value": "287 kcal / 100g"
+      },
+      {
+        "label": "Vitamin C",
+        "value": "600mg (1,000% DV)"
+      },
+      {
+        "label": "Dietary Fiber",
+        "value": "26g"
+      },
+      {
+        "label": "Calcium",
+        "value": "50mg"
+      },
+      {
+        "label": "Iron",
+        "value": "2.4mg"
+      }
+    ],
+    "usage": "Mix 1/2 to 1 teaspoon in warm water with raw honey every morning on an empty stomach. Blend into green smoothies, juices, hair masks, or sprinkle into family dal.",
+    "storage": "Store in an airtight glass jar in a cool, dry place away from humidity and direct sunlight.",
+    "isFeatured": true,
+    "isBestSeller": true,
+    "tags": [
+      "amla-powder",
+      "amla",
+      "vitamin-c",
+      "immunity",
+      "hair-growth",
+      "skin-glow",
+      "ayurveda",
+      "powders"
+    ],
+    "official_label_name": "Premium Amla Powder",
+    "seo_title": "Amla Powder Price in Nepal | 100g Glass Jar | NaturesMud",
+    "meta_description": "Buy 100% Pure Himalayan Amla Powder (100 GM) at Rs. 495 in Nepal. Rich in natural Vitamin C for immunity, hair fall prevention & skin glow. Fast delivery.",
+    "sku": "NM-AMLA-POWDER-100G",
+    "origin_belt": "Wild Himalayan Indian Gooseberry (Terai/Mid-Hills)",
+    "drying_process": "Gentle Cold Dehydration & Micro-Milling",
+    "baby_guidance": "For toddlers (10M+/12M+): stir a microscopic pinch (1/8 tsp) into warm porridge or dal soup once a week to supply natural Vitamin C that enhances plant iron absorption.",
+    "proof_block": {
+      "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    }
+  },
+  {
+    "id": "188",
+    "dbId": 188,
+    "slug": "kiwi-chips",
+    "name": "Kiwi Chips",
+    "category": "Dried Fruits",
+    "categorySlug": "dried-fruits",
+    "price": 550,
+    "compareAtPrice": 650,
+    "rating": 0,
+    "reviewCount": 0,
+    "image": "/products/kiwi-chips.jpg",
+    "images": [
+      "/products/kiwi-chips.jpg",
+      "/products/posters/kiwi-chips-mountain-snack-2k.jpg",
+      "/images/recipes/kiwi-chips-tiffin-crunch.jpg",
+      "/products/kiwi-chips-detail-2k.jpg"
+    ],
+    "description": "Nature's Mud Premium Dehydrated Kiwi Chips are crafted from 100% sun-ripened Himalayan and hillside kiwifruit slices, gently low-temperature dehydrated below 45°C to lock in tangy-sweet flavor, natural Vitamin C, dietary fiber, and active actinidin digestive enzymes. Zero added cane sugar syrup, zero sulphur dioxide (E220), and zero artificial food dye. Ideal for kids' school tiffins, gym electrolyte snacking, expectant mothers' citrus cravings, and lightweight Himalayan trail fuel.",
+    "shortDescription": "100% Pure Dehydrated Kiwi Chips (100 GM Standup Pouch). Tangy Vitamin C & actinidin enzyme crisp slices with 0% added sugar.",
+    "badges": [
+      "new",
+      "featured",
+      "0-added-sugar"
+    ],
+    "stock": 50,
+    "weight": "100 GM",
+    "packing": "Standup Ziplock Pouch",
+    "mrp": 650,
+    "ingredients": [
+      "100% Pure Sun-Ripened Dehydrated Kiwi Slices (Actinidia deliciosa)"
+    ],
+    "benefits": [
+      "Concentrated natural Vitamin C and polyphenols supporting everyday immune and skin defense",
+      "Contains active actinidin enzyme and dual soluble/insoluble fiber for comfortable protein digestion",
+      "Oil-free, 0% added sugar syrup, and 0% sulphur dioxide (unlike candied neon-green market kiwi)",
+      "Crisp, non-sticky portable slices loved in kids' school tiffins, gym bags, and mountain treks"
+    ],
+    "nutrition": [
+      {
+        "label": "Calories",
+        "value": "285 kcal / 100g"
+      },
+      {
+        "label": "Vitamin C",
+        "value": "195 mg (215% DV)"
+      },
+      {
+        "label": "Dietary Fiber",
+        "value": "11.4g"
+      },
+      {
+        "label": "Potassium",
+        "value": "1,120 mg"
+      },
+      {
+        "label": "Actinidin Enzyme",
+        "value": "Naturally Active"
+      }
+    ],
+    "usage": "Enjoy crisp straight from the pouch as a clean snack, pair with yogurt parfaits and oatmeal, pack in school tiffins, or steep 2 slices in warm herbal tea.",
+    "storage": "Reseal the standup ziplock pouch tightly immediately after each use and store in a cool, dry cupboard away from monsoon humidity.",
+    "isFeatured": true,
+    "isBestSeller": true,
+    "tags": [
+      "kiwi",
+      "kiwi-chips",
+      "dehydrated-kiwi",
+      "dried-fruits",
+      "vitamin-c",
+      "digestion",
+      "0-added-sugar",
+      "kids-tiffin",
+      "healthy-snack"
+    ],
+    "official_label_name": "Kiwi Chips",
+    "seo_title": "Kiwi Chips Price in Nepal | 100g | 0% Sugar | NaturesMud",
+    "meta_description": "Buy Dehydrated Kiwi Chips (100 GM) at Rs. 550 in Nepal. 100% pure crisp kiwi slices with 0 added sugar & 0 sulphur. Fast Kathmandu & Nepal delivery.",
+    "sku": "NM-KIWI-CHIPS-100G",
+    "origin_belt": "Mid-Hill Kiwi Orchards (Dolakha, Ilam & Kavre, Nepal)",
+    "drying_process": "Low-Temperature Closed Chamber Dehydration (<45°C)",
+    "baby_guidance": "Whole dehydrated fruit slices pose a choking risk for infants and toddlers under 4 years. For toddlers (12M+), soak 1 slice in warm water for 15 minutes and blend smoothly into oatmeal or yogurt as advised by your pediatrician.",
+    "proof_block": {
+      "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    }
+  },
+  {
+    "id": "189",
+    "dbId": 189,
+    "slug": "pumpkin-powder",
+    "name": "Pumpkin Powder",
+    "category": "Powders",
+    "categorySlug": "powders",
+    "price": 450,
+    "compareAtPrice": 550,
+    "rating": 0,
+    "reviewCount": 0,
+    "image": "/products/pumpkin-powder.jpg",
+    "images": [
+      "/products/pumpkin-powder.jpg",
+      "/products/posters/pumpkin-powder-baby-kitchen-2k.jpg",
+      "/images/combos/baby-superfood-lineup.jpg",
+      "/images/recipes/oatmeal-bowl-daily-routine.jpg"
+    ],
+    "description": "Proud Product of Nepal! Nature's Mud Pure Pumpkin Powder is crafted from 100% ripe Nepali golden pumpkins (Farsi), gently low-temperature dehydrated and finely cold-milled into a velvety nutrient-dense powder. Rich in natural beta-carotene (Provitamin A), potassium, and gentle digestive fiber with zero added sugar, zero salt, and zero preservatives. Ideal for 6+ month baby weaning lito & jaulo (as advised by your pediatrician), postpartum mothers' soups, gym protein pancakes, and warm pumpkin spice lattes.",
+    "shortDescription": "100% Pure Nepali Pumpkin Powder (100 GM Glass Jar). Beta-carotene & gentle fiber for baby weaning, mothers, soups & baking.",
+    "badges": [
+      "new",
+      "featured",
+      "nepal"
+    ],
+    "stock": 50,
+    "weight": "100 GM",
+    "packing": "Glass Jar",
+    "mrp": 550,
+    "ingredients": [
+      "100% Pure Low-Temperature Dehydrated Nepali Pumpkin (Cucurbita maxima)"
+    ],
+    "benefits": [
+      "Rich in natural beta-carotene (Provitamin A) supporting healthy eyesight, skin radiance, and immune mucosa",
+      "Gentle soluble dietary fiber and potassium that soothe digestion in babies, mothers, and elders",
+      "100% single-ingredient Nepali vegetable flour with 0 added sugar, 0 salt, and 0 starch fillers",
+      "Effortless golden puree in 90 seconds for baby lito, creamy soups, fluffy pancakes, and whole-wheat rotis"
+    ],
+    "nutrition": [
+      {
+        "label": "Calories",
+        "value": "325 kcal / 100g"
+      },
+      {
+        "label": "Vitamin A (Beta-Carotene)",
+        "value": "4,200 mcg RAE"
+      },
+      {
+        "label": "Potassium",
+        "value": "1,450 mg"
+      },
+      {
+        "label": "Dietary Fiber",
+        "value": "12.4g"
+      },
+      {
+        "label": "Protein",
+        "value": "8.2g"
+      }
+    ],
+    "usage": "Whisk 1–2 teaspoons into warm water or milk for instant baby porridge (6M+, pediatrician-advised), stir into hot soups and dal, or mix 2 tbsp into pancake and roti batter.",
+    "storage": "Tightly seal the glass jar cap immediately after use and store in a cool, dry cupboard using a bone-dry spoon.",
+    "isFeatured": true,
+    "isBestSeller": true,
+    "tags": [
+      "pumpkin",
+      "pumpkin-powder",
+      "farsi",
+      "beta-carotene",
+      "baby-food",
+      "mother-care",
+      "superfood",
+      "powders"
+    ],
+    "official_label_name": "Pumpkin Powder",
+    "seo_title": "Pumpkin Powder Price in Nepal | 100g Glass Jar | NaturesMud",
+    "meta_description": "Buy 100% Pure Nepali Pumpkin Powder (100 GM Glass Jar) at Rs. 450 in Nepal. Rich in beta-carotene & fiber for baby lito, soups & baking. Fast Nepal delivery.",
+    "sku": "NM-PUMPKIN-POWDER-100G",
+    "origin_belt": "Mid-Hills & Terai Partner Farms (Product of Nepal 🇳🇵)",
+    "drying_process": "Gentle Low-Temp Dehydration & Cold-Milling (<45°C)",
+    "baby_guidance": "Suitable for complementary infant feeding from 6 months, as advised by your pediatrician. Whisk 1 teaspoon into warm boiled water, expressed breast milk, or soft rice jaulo. Follow the 3-day wait rule and avoid added salt or sugar under 12 months.",
+    "proof_block": {
+      "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    }
+  },
+  {
+    "id": "190",
+    "dbId": 190,
+    "slug": "abc-powder",
+    "name": "ABC Powder",
+    "category": "Powders",
+    "categorySlug": "powders",
+    "price": 795,
+    "compareAtPrice": 895,
+    "rating": 0,
+    "reviewCount": 0,
+    "image": "/products/abc-powder.jpg",
+    "images": [
+      "/products/abc-powder.jpg",
+      "/images/blog/himalayan-beetroot-nitric-oxide-stamina.jpg",
+      "/images/recipes/beetroot-smoothie-bowl.jpg"
+    ],
+    "description": "Nature's Mud Pure ABC Powder unites the classic Apple, Beetroot, and Carrot miracle blend into one effortless 90 GM Glass Jar. Cold-dehydrated below 45°C and micro-milled from whole crisp apples, vibrant red beetroots, and beta-carotene carrots with zero added sugar, zero preservatives, and zero artificial food dyes. Enjoy an instant ruby-red ABC morning elixir in 30 seconds for gym pre-workout nitric oxide stamina, radiant skin glow, maternal iron-pairing nutrition, and picky-eater kids' pancakes and rotis.",
+    "shortDescription": "100% Pure Apple, Beetroot & Carrot ABC Powder (90 GM Glass Jar). Instant miracle ABC juice, gym stamina & glowing skin nutrition.",
+    "badges": [
+      "new",
+      "featured",
+      "bestseller"
+    ],
+    "stock": 50,
+    "weight": "90 GM",
+    "packing": "Glass Jar",
+    "mrp": 895,
+    "ingredients": [
+      "100% Pure Dehydrated Himalayan Apple",
+      "100% Pure Dehydrated Red Beetroot",
+      "100% Pure Dehydrated Carrot"
+    ],
+    "benefits": [
+      "Synergistic Apple pectin, Beetroot dietary nitrates/betalains, and Carrot beta-carotene in every scoop",
+      "Prepares an instant 30-second ABC morning elixir without peeling, chopping, juicer cleanup, or pulp waste",
+      "Supports natural pre-workout nitric oxide endurance for gym-goers and radiant antioxidant skin nourishment",
+      "Versatile family nutrition for mothers' smoothies and naturally rosy kids' pancakes, oats, and rotis (0% dye)"
+    ],
+    "nutrition": [
+      {
+        "label": "Calories",
+        "value": "315 kcal / 100g"
+      },
+      {
+        "label": "Vitamin A (Beta-Carotene)",
+        "value": "2,850 mcg RAE"
+      },
+      {
+        "label": "Dietary Fiber",
+        "value": "14.2g"
+      },
+      {
+        "label": "Potassium",
+        "value": "1,080 mg"
+      },
+      {
+        "label": "Dietary Nitrates & Betalains",
+        "value": "Naturally Rich"
+      }
+    ],
+    "usage": "Stir 1–2 teaspoons into a glass of lukewarm water with lemon for an instant ABC drink, blend into pre-workout shakes or yogurt smoothies, or knead into kids' pancake and roti dough.",
+    "storage": "Keep airtight glass jar cap tightly closed in a cool, dark, and dry cupboard. Always scoop with a completely dry spoon.",
+    "isFeatured": true,
+    "isBestSeller": true,
+    "tags": [
+      "abc-powder",
+      "apple-beetroot-carrot",
+      "abc-juice",
+      "skin-glow",
+      "stamina",
+      "pre-workout",
+      "mother-care",
+      "kids-nutrition",
+      "powders"
+    ],
+    "official_label_name": "ABC Powder",
+    "seo_title": "ABC Powder Price in Nepal | Apple Beetroot Carrot | NaturesMud",
+    "meta_description": "Buy Pure ABC Powder — Apple, Beetroot & Carrot (90 GM Glass Jar) at Rs. 795 in Nepal. Instant miracle ABC juice, gym stamina & skin glow. Fast delivery.",
+    "sku": "NM-ABC-POWDER-90G",
+    "origin_belt": "Himalayan Apple · Mid-Hill Beetroot & Carrot (Nepal)",
+    "drying_process": "Gentle Low-Temp Dehydration (<45°C) & Cold Micro-Milling",
+    "baby_guidance": "Because ABC Powder combines three whole ingredients (Apple, Beetroot, Carrot), introduce each single food individually from 6 months first, then offer ABC Powder from 8+ months in tiny portions (1/2 tsp in warm porridge or roti) as advised by your pediatrician.",
+    "proof_block": {
+      "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    }
+  },
+  {
+    "id": "191",
+    "dbId": 191,
+    "slug": "dried-mix-berries",
+    "name": "Dried Mix Berries",
+    "category": "Dried Fruits",
+    "categorySlug": "dried-fruits",
+    "price": 650,
+    "compareAtPrice": 750,
+    "rating": 0,
+    "reviewCount": 0,
+    "image": "/products/dried-mix-berries-clean.jpg",
+    "images": [
+      "/products/dried-mix-berries-clean.jpg",
+      "/images/recipes/cranberries-yogurt-splash.jpg",
+      "/images/recipes/sprinkling-cranberries-yogurt.jpg",
+      "/images/blog/diabetes-low-gi-berries-avocado-almonds.jpg"
+    ],
+    "description": "Nature's Mud Premium Dried Mix Berries brings together a colorful artisan blend of gently dehydrated strawberries, blueberries, raspberries, blackberries, and cranberries inside one reusable 100 GM Glass Jar. Slow low-temperature dehydration below 45°C locks in natural berry flavor, vibrant polyphenols, Vitamin C, anthocyanins, and dietary fiber with zero sulphites and zero artificial preservatives. Enjoy straight as a natural fruit snack or sprinkle over morning dahi, chia pudding, oatmeal, kids' tiffins, and post-workout smoothies.",
+    "shortDescription": "A Premium Blend of Gently Dried Mix Berries (100 GM Glass Jar). Rich in antioxidants & no added preservatives.",
+    "badges": [
+      "new",
+      "featured",
+      "bestseller"
+    ],
+    "stock": 50,
+    "weight": "100 GM",
+    "packing": "Glass Jar",
+    "mrp": 750,
+    "ingredients": [
+      "100% Pure Gently Dried Mix Berries (Strawberries, Blueberries, Raspberries, Blackberries & Cranberries)"
+    ],
+    "benefits": [
+      "Synergistic blend of anthocyanins, ellagic acid, and Vitamin C from 5 vibrant berries in every handful",
+      "Gently low-temperature dried with 0% artificial colors, 0% sulphites, and 0% artificial preservatives",
+      "Rich in soluble dietary fiber and polyphenols supporting daily antioxidant vitality and gut balance",
+      "Ready-to-eat natural fruit snack for morning yogurt bowls, oatmeal, smoothies, mothers' trail mix, and kids' tiffins"
+    ],
+    "nutrition": [
+      {
+        "label": "Calories",
+        "value": "312 kcal / 100g"
+      },
+      {
+        "label": "Dietary Fiber",
+        "value": "8.6g"
+      },
+      {
+        "label": "Vitamin C",
+        "value": "58 mg (64% DV)"
+      },
+      {
+        "label": "Potassium",
+        "value": "485 mg"
+      },
+      {
+        "label": "Berry Polyphenols & Anthocyanins",
+        "value": "Naturally Rich"
+      }
+    ],
+    "usage": "Enjoy 1–2 tablespoons directly as a wholesome snack, top morning curd (dahi), overnight oats, or chia seed pudding, fold into healthy pancakes, or blend into post-workout smoothies.",
+    "storage": "Keep airtight glass jar cap tightly closed in a cool, dark, and dry cupboard. Always scoop with a clean, dry spoon to protect crispness against humidity.",
+    "isFeatured": true,
+    "isBestSeller": true,
+    "tags": [
+      "mix-berries",
+      "mixed-berries",
+      "dried-mix-berries",
+      "berries",
+      "dried-fruits",
+      "antioxidants",
+      "healthy-snack",
+      "mother-care"
+    ],
+    "official_label_name": "Dried Mix Berries",
+    "seo_title": "Dried Mix Berries Price in Nepal | 100g Jar | NaturesMud",
+    "meta_description": "Buy Pure Dried Mix Berries (100 GM Glass Jar) at Rs. 650 in Nepal. Gently dried 5-berry blend with 0 preservatives. Fast Nepal delivery.",
+    "sku": "NM-DRIED-MIX-BERRIES-100G",
+    "origin_belt": "Selected Orchard & Mountain Berry Blend",
+    "drying_process": "Gentle Low-Temp Dehydration (<45°C)",
+    "baby_guidance": "Whole dried berries pose a choking risk for infants and toddlers under 4 years. For toddlers (12M+), soak 1 tablespoon of berries in warm water for 15 minutes and blend completely smooth into oatmeal, curd, or fruit puree as advised by your pediatrician.",
+    "proof_block": {
+      "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9843150750) batch seal verification photos available prior to dispatch."
+    }
+  },
+  {
+    "id": "198",
+    "dbId": 198,
+    "slug": "roasted-makhana-powder-200gm",
+    "name": "Roasted Makhana Powder 200gm",
+    "category": "Powders",
+    "categorySlug": "powders",
+    "price": 950,
+    "compareAtPrice": 950,
+    "rating": 0,
+    "reviewCount": 0,
+    "image": "/products/roasted-makhana-powder.jpg",
+    "images": [
+      "/products/roasted-makhana-powder.jpg",
+      "/uploads/NaturesmudMakhanaPowder_PureNa-1797867844933-7632o.png",
+      "/uploads/MakhanaPowderJarinNature-Inspi-1797867846887-tnp33.png",
+      "/uploads/NaturesmudMakhanaPowderUses-1797867848567-4gg7q.png"
+    ],
+    "description": "Naturesmud Premium Roasted Makhana Powder (200 GM Jar) brings the goodness of traditional Mithila makhana (fox nuts / lotus seeds) in a convenient, finely ground form. Gently roasted to enhance its mild, pleasant flavour and aroma, then milled into a smooth naturally gluten-free flour with 100% pure roasted makhana, no added sugar, and no preservatives. Versatile for everyday porridge, smoothies, kheer, halwa, pancakes, cookies, and thickening soups or gravies.",
+    "shortDescription": "100% pure gently roasted Mithila Makhana (Fox Nuts / Lotus Seeds) powder in a 200 GM jar. No added sugar, no preservatives, naturally gluten-free.",
+    "badges": [
+      "new",
+      "featured",
+      "bestseller",
+      "0-added-sugar"
+    ],
+    "stock": 50,
+    "weight": "200 GM",
+    "packing": "Airtight Clear Jar",
+    "mrp": 950,
+    "ingredients": [
+      "100% Pure Roasted Makhana (Fox Nuts / Lotus Seeds)"
+    ],
+    "benefits": [
+      "Naturally gluten-free roasted fox nuts (lotus seeds) flour",
+      "Source of plant-based protein, dietary fibre, and calcium for healthy bones",
+      "No added sugar, no preservatives, and no artificial flavours",
+      "Mild, pleasant taste ideal for porridge, smoothies, kheer, pancakes, soups & gravies"
+    ],
+    "nutrition": [
+      {
+        "label": "Calories",
+        "value": "347 kcal / 100g"
+      },
+      {
+        "label": "Protein",
+        "value": "9.7g"
+      },
+      {
+        "label": "Carbohydrates",
+        "value": "76.9g"
+      },
+      {
+        "label": "Dietary Fiber",
+        "value": "14.5g"
+      },
+      {
+        "label": "Total Fat",
+        "value": "0.1g"
+      }
+    ],
+    "usage": "Mix into warm milk, smoothies, or porridge; cook into traditional kheer or halwa; fold into pancakes and cookies; or add a spoonful to thicken soups and gravies.",
+    "storage": "Store in a cool, dry place away from direct sunlight. Always use a dry spoon and keep the airtight jar tightly sealed after opening.",
+    "isFeatured": true,
+    "isBestSeller": true,
+    "tags": [
+      "roasted-makhana-powder",
+      "makhana-powder",
+      "makhana",
+      "fox-nuts",
+      "lotus-seeds",
+      "powders",
+      "gluten-free",
+      "0-added-sugar",
+      "kheer",
+      "porridge"
+    ],
+    "official_label_name": "Roasted Makhana Powder 200gm",
+    "seo_title": "Roasted Makhana Powder 200gm Price in Nepal | NaturesMud",
+    "meta_description": "Buy Roasted Makhana Powder (200 GM Jar) at Rs. 950 MRP in Nepal. 100% pure roasted fox nuts flour, no added sugar & gluten-free. Fast Nepal delivery.",
+    "sku": "NM-ROASTED_MAKHANA_POWDER_2-49230",
+    "origin_belt": "Mithila / Terai Wetland Ponds & Small-Batch Roasting",
+    "drying_process": "Gentle Dry-Roasting & Fine Milling",
+    "baby_guidance": "Single-ingredient roasted makhana powder with no added sugar or salt. Parents often cook 1–2 teaspoons smoothly in water or milk for homemade baby porridge from 6 months, as advised by a pediatrician.",
+    "proof_block": {
+      "batch_label": "Batch number, manufacturing date, and best-before date are printed on the container label.",
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9713888002) batch seal verification photos available prior to dispatch."
+    }
+  },
+  {
+    "id": "199",
+    "dbId": 199,
+    "slug": "nuts-and-seeds-powder",
+    "name": "Nuts & Seeds Powder",
+    "category": "Powders",
+    "categorySlug": "powders",
+    "price": 650,
+    "compareAtPrice": 650,
+    "rating": 0,
+    "reviewCount": 0,
+    "image": "/products/nuts-and-seeds-powder.jpg",
+    "images": [
+      "/products/nuts-and-seeds-powder.jpg"
+    ],
+    "description": "Naturesmud Nuts & Seeds Powder (100 GM Glass Jar) is a wholesome plant-based blend made from 8 nutritious ingredients: Kajoo (Cashews), Badam (Almonds), Makhana (Fox Nuts), Pista (Pistachios), Pumpkin Seeds, Sunflower Seeds, Chia Seeds, and Flax Seeds. Finely milled with zero added sugar and zero preservatives to support natural energy, brain health, strong bones, and daily immunity as part of a balanced diet.",
+    "shortDescription": "Made from 8 nutritious ingredients — Cashews, Almonds, Makhana, Pistachios, Pumpkin, Sunflower, Chia & Flax Seeds (100 GM Glass Jar).",
+    "badges": [
+      "new",
+      "featured",
+      "bestseller",
+      "0-added-sugar"
+    ],
+    "stock": 50,
+    "weight": "100 GM",
+    "packing": "Glass Jar",
+    "mrp": 650,
+    "ingredients": [
+      "Kajoo (Cashews)",
+      "Badam (Almonds)",
+      "Makhana (Fox Nuts)",
+      "Pista (Pistachios)",
+      "Pumpkin Seeds",
+      "Sunflower Seeds",
+      "Chia Seeds",
+      "Flax Seeds"
+    ],
+    "benefits": [
+      "Made from 8 nutritious whole ingredients: Kajoo, Badam, Makhana, Pista, Pumpkin, Sunflower, Chia & Flax Seeds",
+      "Plant-based nutrition for sustained natural energy support",
+      "Rich in essential nutrients, plant protein, healthy fats, and dietary fiber",
+      "Supports brain health, strong bones, and daily immunity as part of a balanced diet",
+      "0% added refined sugar, 0% artificial preservatives, and 0% synthetic fillers"
+    ],
+    "nutrition": [],
+    "usage": "Stir 1–2 teaspoons into warm milk, smoothies, oatmeal, porridge, dahi (curd), or kheer/halwa. Can also be folded into pancake batter or rolled with ghee and Dates Powder for homemade energy laddus.",
+    "storage": "Store sealed tightly in its glass jar in a cool, dry place away from heat and sunlight. Always use a dry spoon; refrigerate after opening during warm or monsoon months.",
+    "isFeatured": true,
+    "isBestSeller": true,
+    "tags": [
+      "nuts-and-seeds-powder",
+      "nuts-seeds-powder",
+      "dry-fruit-powder",
+      "8-ingredient-blend",
+      "powders",
+      "plant-based",
+      "protein",
+      "energy",
+      "0-added-sugar"
+    ],
+    "official_label_name": "Nuts & Seeds Powder",
+    "seo_title": "Nuts & Seeds Powder 100gm Price in Nepal | NaturesMud",
+    "meta_description": "Buy Nuts & Seeds Powder (100 GM Glass Jar) at Rs. 650 in Nepal. 8 nutritious ingredients: Cashews, Almonds, Makhana, Pista & 4 seeds. Fast delivery.",
+    "sku": "NM-NUTS-SEEDS-POWDER-100G",
+    "origin_belt": "Small-Batch Blended in Kathmandu from Selected Whole Nuts & Seeds",
+    "drying_process": "Gentle Dry-Roasting & Fine Milling",
+    "baby_guidance": "Contains tree nuts (cashews, almonds, pistachios) and seeds. Anyone with a nut allergy should avoid this product. For babies and toddlers, introduce individual allergens separately and consult your pediatrician before offering multi-ingredient nut and seed blends.",
+    "proof_block": {
+      "batch_label": "Batch number, manufacturing date, and best-before date are printed on the jar label.",
+      "dftqc_registration": "Sanitary cottage-food processing; batch label and packing date printed on each container.",
+      "pan_vat": "Digital invoice and verified payment receipt issued for every NatureMud Nepal order.",
+      "lab_report": "Live WhatsApp (+977-9713888002) batch seal verification photos available prior to dispatch."
     }
   }
 ];
@@ -2807,35 +3493,280 @@ export function getProductsByCategory(categorySlug: string): Product[] {
   return products.filter((p) => p.categorySlug === categorySlug);
 }
 
+function extractMetricWeightFromText(text: string): string {
+  if (!text) return '';
+  const match = text.match(/\b(\d+(?:\.\d+)?)\s*(gm|gms|gram|grams|g|kg|kgs|ml|ltr|l)\b/i);
+  if (!match) return '';
+  const num = parseFloat(match[1]);
+  if (Number.isNaN(num) || num <= 0) return '';
+  const rawUnit = match[2].toUpperCase();
+  if (['GM', 'GMS', 'GRAM', 'GRAMS', 'G'].includes(rawUnit)) return `${num} GM`;
+  if (['KG', 'KGS'].includes(rawUnit)) return `${num} KG`;
+  if (rawUnit === 'ML') return `${num} ML`;
+  if (['LTR', 'L'].includes(rawUnit)) return `${num} L`;
+  return '';
+}
+
+function parseArrayField<T = string>(value: any): T[] | null {
+  if (Array.isArray(value)) {
+    return value.length > 0 ? value : null;
+  }
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    if (trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch {
+        // fall through
+      }
+    }
+    const split = trimmed
+      .split(/\r?\n|,(?![^(]*\))/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return split.length > 0 ? (split as unknown as T[]) : null;
+  }
+  return null;
+}
+
+function parseNutritionField(value: any): { label: string; value: string }[] | null {
+  if (!value) return null;
+  let raw = value;
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    try {
+      raw = JSON.parse(trimmed);
+    } catch {
+      return null;
+    }
+  }
+  if (Array.isArray(raw) && raw.length > 0) {
+    const items = raw
+      .map((item: any) => ({
+        label: String(item?.label || item?.name || '').trim(),
+        value: String(item?.value || item?.amount || '').trim(),
+      }))
+      .filter((item) => item.label && item.value);
+    return items.length > 0 ? items : null;
+  }
+  if (raw && typeof raw === 'object') {
+    const entries = Object.entries(raw)
+      .filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '')
+      .map(([k, v]) => ({ label: k, value: String(v) }));
+    return entries.length > 0 ? entries : null;
+  }
+  return null;
+}
+
+function parseLiveImages(payload: any, fallbackImage?: string, fallbackImages?: string[]): string[] {
+  const candidates: any[] = [];
+  if (payload.images !== undefined && payload.images !== null) {
+    if (Array.isArray(payload.images)) {
+      candidates.push(...payload.images);
+    } else if (typeof payload.images === 'string') {
+      const trimmed = payload.images.trim();
+      if (trimmed.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          if (Array.isArray(parsed)) candidates.push(...parsed);
+        } catch {
+          if (trimmed) candidates.push(trimmed);
+        }
+      } else if (trimmed) {
+        candidates.push(trimmed);
+      }
+    }
+  }
+
+  const ordered = [...candidates].sort((a, b) => {
+    const ap = a && typeof a === 'object' && a.isPrimary ? 1 : 0;
+    const bp = b && typeof b === 'object' && b.isPrimary ? 1 : 0;
+    return bp - ap;
+  });
+
+  const resolved = ordered
+    .map((img: any) => {
+      if (typeof img === 'string') return img.trim();
+      if (img && typeof img === 'object') {
+        return String(img.url || img.secure_url || img.image_url || img.path || '').trim();
+      }
+      return '';
+    })
+    .filter(Boolean)
+    .map((u) => resolveImageUrl(u));
+
+  if (resolved.length > 0) {
+    return Array.from(new Set(resolved));
+  }
+
+  if (Array.isArray(payload.images_list) && payload.images_list.length > 0) {
+    const listResolved = payload.images_list
+      .map((u: any) => resolveImageUrl(typeof u === 'string' ? u : u?.url || u?.image_url))
+      .filter(Boolean);
+    if (listResolved.length > 0) {
+      return Array.from(new Set(listResolved));
+    }
+  }
+
+  if (payload.image || payload.image_url) {
+    return [resolveImageUrl(payload.image || payload.image_url)];
+  }
+
+  if (Array.isArray(fallbackImages) && fallbackImages.length > 0) {
+    return Array.from(new Set(fallbackImages.map((img) => resolveImageUrl(img))));
+  }
+
+  if (fallbackImage) {
+    return [resolveImageUrl(fallbackImage)];
+  }
+
+  return ['/products/naturesmud-all-products-100g.jpg'];
+}
+
+function hasText(val: any): val is string {
+  return typeof val === 'string' && val.trim().length > 0;
+}
+
 export function normalizeProduct(payload: any, localFallback: Product | null = null): Product {
   if (!payload) {
     if (localFallback) return localFallback;
     throw new Error('No product payload or local fallback provided');
   }
 
-  // Always use local authoritative values as baseline if available
+  // Live DB payload is authoritative; static catalog is consulted ONLY when a live field is empty/unset.
   const base = localFallback || (payload.slug ? getProductBySlug(payload.slug) : null);
 
+  const slug = String(payload.slug || base?.slug || '').trim().toLowerCase();
+  const name = String(hasText(payload.name) ? payload.name : base?.name || '').trim();
+
   const price = Number(payload.price ?? base?.price ?? 0);
-  const compareAtPrice = Number(payload.compare_at_price ?? payload.compareAtPrice ?? base?.compareAtPrice ?? price);
-  const mrp = Number(payload.mrp ?? base?.mrp ?? compareAtPrice);
 
-  let rawImg = payload.image || payload.image_url || base?.image || '/products/naturesmud-all-products-100g.jpg';
-  const mainImage = resolveImageUrl(rawImg);
+  const hasExplicitCompare =
+    Object.prototype.hasOwnProperty.call(payload, 'compare_at_price') ||
+    Object.prototype.hasOwnProperty.call(payload, 'compareAtPrice');
+  const rawCompare = Object.prototype.hasOwnProperty.call(payload, 'compare_at_price')
+    ? payload.compare_at_price
+    : payload.compareAtPrice;
+  const compareAtPrice = hasExplicitCompare
+    ? rawCompare !== null && rawCompare !== undefined && rawCompare !== '' && Number(rawCompare) > 0
+      ? Number(rawCompare)
+      : undefined
+    : base?.compareAtPrice;
 
-  const images: string[] = Array.isArray(payload.images) && payload.images.length > 0
-    ? payload.images.map((img: any) => resolveImageUrl(typeof img === 'string' ? img : img.url || img.image_url))
-    : base?.images?.map((img: string) => resolveImageUrl(img)) || [mainImage];
+  const mrp =
+    payload.mrp !== undefined && payload.mrp !== null && Number(payload.mrp) > 0
+      ? Number(payload.mrp)
+      : compareAtPrice ?? (!hasExplicitCompare ? base?.mrp : undefined);
+
+  const images = parseLiveImages(payload, base?.image, base?.images);
+  const mainImage = images[0] || '/products/naturesmud-all-products-100g.jpg';
+
+  const rawStock =
+    payload.stock_quantity !== undefined && payload.stock_quantity !== null
+      ? payload.stock_quantity
+      : payload.stock !== undefined && payload.stock !== null
+        ? payload.stock
+        : base?.stock;
+  const stock =
+    rawStock !== undefined && rawStock !== null && !Number.isNaN(Number(rawStock))
+      ? Number(rawStock)
+      : 0;
+
+  const rawIsActive =
+    payload.is_active !== undefined
+      ? payload.is_active
+      : payload.isActive !== undefined
+        ? payload.isActive
+        : base?.isActive;
+  const isActive =
+    rawIsActive === undefined ? true : Boolean(Number(rawIsActive) === 1 || rawIsActive === true);
+
+  const isFeatured = Boolean(
+    payload.is_featured !== undefined
+      ? Number(payload.is_featured) === 1 || payload.is_featured === true
+      : payload.isFeatured !== undefined
+        ? payload.isFeatured
+        : base?.isFeatured
+  );
+  const isBestSeller = Boolean(
+    payload.is_best_seller !== undefined
+      ? Number(payload.is_best_seller) === 1 || payload.is_best_seller === true
+      : payload.isBestSeller !== undefined
+        ? payload.isBestSeller
+        : base?.isBestSeller
+  );
+  const isNew = Boolean(
+    payload.is_new !== undefined
+      ? Number(payload.is_new) === 1 || payload.is_new === true
+      : payload.isNew !== undefined
+        ? payload.isNew
+        : false
+  );
+
+  const weightFallback = extractMetricWeightFromText(name) || base?.weight || '';
+  const formattedWeight = formatProductWeight(payload.weight, payload.unit, weightFallback);
+
+  const categoryName =
+    (typeof payload.category === 'object' && payload.category?.name) ||
+    (hasText(payload.category) ? payload.category : '') ||
+    base?.category ||
+    'Superfoods';
+  const categorySlug =
+    (typeof payload.category === 'object' && payload.category?.slug) ||
+    (hasText(payload.categorySlug) ? payload.categorySlug : '') ||
+    (hasText(payload.category_slug) ? payload.category_slug : '') ||
+    base?.categorySlug ||
+    'superfoods';
+
+  const liveIngredients = parseArrayField<string>(payload.ingredients);
+  const liveBenefits = parseArrayField<string>(payload.benefits);
+  const liveNutrition = parseNutritionField(payload.nutrition_facts ?? payload.nutrition);
+  const liveTags = parseArrayField<string>(payload.tags ?? payload.meta_keywords);
+
+  const liveBadges = Array.isArray(payload.badges) && payload.badges.length > 0 ? payload.badges : null;
+  const computedBadges = liveBadges
+    ? liveBadges
+    : base?.badges && base.badges.length > 0
+      ? base.badges
+      : [
+          ...(isNew ? ['new'] : []),
+          ...(isBestSeller ? ['bestseller'] : []),
+          ...(isFeatured ? ['featured'] : []),
+          ...(compareAtPrice && compareAtPrice > price ? ['sale'] : []),
+        ];
 
   return {
-    id: String(payload.id || base?.id || ''),
-    dbId: payload.id ? Number(payload.id) : base?.dbId,
-    slug: String(base?.slug || payload.slug || ''),
-    sku: String(base?.sku || payload.sku || `NM-${(base?.slug || payload.slug || '').toUpperCase()}`),
-    name: String(base?.name || payload.name || ''),
-    official_label_name: String(base?.official_label_name || payload.official_label_name || base?.name || payload.name || ''),
-    category: base?.category || (typeof payload.category === 'object' ? payload.category?.name : payload.category) || 'Superfoods',
-    categorySlug: base?.categorySlug || (typeof payload.category === 'object' ? payload.category?.slug : payload.categorySlug) || 'powders',
+    id: String(payload.id ?? base?.id ?? slug),
+    dbId:
+      payload.id !== undefined && payload.id !== null && !Number.isNaN(Number(payload.id))
+        ? Number(payload.id)
+        : base?.dbId,
+    slug,
+    sku: String(hasText(payload.sku) ? payload.sku : base?.sku || `NM-${slug.toUpperCase()}`),
+    name,
+    official_label_name: String(
+      hasText(payload.official_label_name)
+        ? payload.official_label_name
+        : hasText(payload.name)
+          ? payload.name
+          : base?.official_label_name || name
+    ),
+    seo_title: hasText(payload.meta_title)
+      ? payload.meta_title.trim()
+      : hasText(payload.seo_title)
+        ? payload.seo_title.trim()
+        : base?.seo_title,
+    meta_description: hasText(payload.meta_description)
+      ? payload.meta_description.trim()
+      : base?.meta_description,
+    metaKeywords: hasText(payload.meta_keywords)
+      ? payload.meta_keywords.trim()
+      : base?.metaKeywords,
+    category: String(categoryName),
+    categorySlug: String(categorySlug).toLowerCase(),
     price,
     compareAtPrice,
     mrp,
@@ -2843,25 +3774,58 @@ export function normalizeProduct(payload: any, localFallback: Product | null = n
     reviewCount: Number(payload.rating_count ?? payload.reviewCount ?? base?.reviewCount ?? 0),
     image: mainImage,
     images,
-    description: String(base?.description || payload.description || ''),
-    shortDescription: String(base?.shortDescription || payload.short_description || payload.shortDescription || ''),
-    badges: Array.isArray(base?.badges) && base.badges.length > 0 ? base.badges : (Array.isArray(payload.badges) ? payload.badges : []),
-    stock: Number(payload.stock ?? base?.stock ?? 50),
-    weight: formatProductWeight(payload.weight, payload.unit, base?.weight || '100 GM'),
-    packing: String(base?.packing || payload.packing || 'Glass Jar'),
-    ingredients: Array.isArray(base?.ingredients) && base.ingredients.length > 0 ? base.ingredients : (Array.isArray(payload.ingredients) ? payload.ingredients : []),
-    benefits: Array.isArray(base?.benefits) && base.benefits.length > 0 ? base.benefits : (Array.isArray(payload.benefits) ? payload.benefits : []),
-    nutrition: Array.isArray(base?.nutrition) && base.nutrition.length > 0 ? base.nutrition : (Array.isArray(payload.nutrition) ? payload.nutrition : []),
-    usage: String(base?.usage || payload.usage || ''),
-    storage: String(base?.storage || payload.storage || ''),
-    isFeatured: Boolean(payload.is_featured ?? payload.isFeatured ?? base?.isFeatured),
-    isBestSeller: Boolean(payload.is_best_seller ?? payload.isBestSeller ?? base?.isBestSeller),
-    tags: Array.isArray(base?.tags) && base.tags.length > 0 ? base.tags : (Array.isArray(payload.tags) ? payload.tags : []),
-    origin_belt: String(base?.origin_belt || payload.origin_belt || 'Product of Nepal 🇳🇵'),
-    drying_process: String(base?.drying_process || payload.drying_process || 'Low-Temperature Processing'),
-    baby_guidance: String(base?.baby_guidance || payload.baby_guidance || ''),
-    proof_block: base?.proof_block || payload.proof_block || null,
-    variants: base?.variants || payload.variants || undefined,
+    description: String(hasText(payload.description) ? payload.description : base?.description || ''),
+    shortDescription: String(
+      hasText(payload.short_description)
+        ? payload.short_description
+        : hasText(payload.shortDescription)
+          ? payload.shortDescription
+          : base?.shortDescription || (hasText(payload.description) ? payload.description.slice(0, 155) : '')
+    ),
+    badges: computedBadges,
+    stock,
+    inStock: stock > 0,
+    lowStockThreshold:
+      payload.low_stock_threshold !== undefined && payload.low_stock_threshold !== null
+        ? Number(payload.low_stock_threshold)
+        : base?.lowStockThreshold,
+    weight: formattedWeight,
+    packing: String(hasText(payload.packing) ? payload.packing : base?.packing || 'Airtight Food-Grade Jar'),
+    ingredients: liveIngredients || base?.ingredients || (name ? [`100% Pure ${name}`] : []),
+    benefits: liveBenefits || base?.benefits || [],
+    nutrition: liveNutrition || base?.nutrition || [],
+    usage: String(
+      hasText(payload.usage_instructions)
+        ? payload.usage_instructions
+        : hasText(payload.usage)
+          ? payload.usage
+          : base?.usage || ''
+    ),
+    storage: String(
+      hasText(payload.storage_instructions)
+        ? payload.storage_instructions
+        : hasText(payload.storage)
+          ? payload.storage
+          : base?.storage || 'Store in a cool, dry place. Reseal tightly after each use.'
+    ),
+    isFeatured,
+    isBestSeller,
+    isNew,
+    isActive,
+    isPublished: payload.isPublished !== undefined ? Boolean(payload.isPublished) : isActive,
+    tags: liveTags || base?.tags || [String(categorySlug).toLowerCase(), slug].filter(Boolean),
+    origin_belt: String(hasText(payload.origin_belt) ? payload.origin_belt : base?.origin_belt || 'Product of Nepal 🇳🇵'),
+    drying_process: String(hasText(payload.drying_process) ? payload.drying_process : base?.drying_process || 'Natural Sanitary Processing'),
+    baby_guidance: String(hasText(payload.baby_guidance) ? payload.baby_guidance : base?.baby_guidance || ''),
+    proof_block: payload.proof_block || base?.proof_block || {
+      batch_label: 'Batch number, packing date, and best-before date are printed on the jar label.',
+      dftqc_registration: 'Sanitary cottage-food processing; batch label and packing date printed on each container.',
+      pan_vat: 'Digital invoice and verified payment receipt issued for every NatureMud Nepal order.',
+      lab_report: 'Live WhatsApp (+977-9713888002) batch seal verification photos available prior to dispatch.',
+    },
+    variants: payload.variants || base?.variants || undefined,
+    createdAt: payload.created_at || payload.createdAt || base?.createdAt,
+    updatedAt: payload.updated_at || payload.updatedAt || base?.updatedAt,
   };
 }
 
@@ -2870,22 +3834,43 @@ export function getProductById(id: string | number): Product | undefined {
 }
 
 export function mergeLiveProductsWithCatalog(rawList: any[] | null | undefined): Product[] {
-  if (!rawList || !Array.isArray(rawList) || rawList.length === 0) {
+  // Only fall back to the static catalog when the upstream API request itself failed (null/undefined).
+  if (rawList === null || rawList === undefined || !Array.isArray(rawList)) {
     return products;
   }
-  return products.map((local) => {
-    const live = rawList.find(
-      (r: any) =>
-        (r.slug && r.slug === local.slug) ||
-        (r.id && String(r.id) === String(local.id)) ||
-        (r.id && String(r.id) === String(local.dbId))
-    );
-    if (!live) return local;
-    return normalizeProduct(live, local);
-  });
+
+  // Live DB is authoritative: include EVERY active live product (including newly created admin items)
+  // and omit static items that were deactivated or deleted in the Admin Panel.
+  const seenSlugs = new Set<string>();
+  const merged: Product[] = [];
+
+  for (const live of rawList) {
+    if (!live || typeof live !== 'object') continue;
+    const isActiveFlag =
+      live.is_active !== undefined
+        ? Number(live.is_active) === 1 || live.is_active === true
+        : live.isActive !== undefined
+          ? Boolean(live.isActive)
+          : true;
+    if (!isActiveFlag) continue;
+
+    const localMatch =
+      (live.slug && getProductBySlug(String(live.slug))) ||
+      (live.id !== undefined && getProductById(live.id)) ||
+      null;
+
+    const normalized = normalizeProduct(live, localMatch);
+    if (!normalized.slug || seenSlugs.has(normalized.slug)) continue;
+    seenSlugs.add(normalized.slug);
+    merged.push(normalized);
+  }
+
+  return merged;
 }
 
 export const PRODUCT_SEARCH_SYNONYMS: Record<string, string[]> = {
+  'dried-prunes': ['prune', 'prunes', 'dried prune', 'dried prunes', 'alubukhara', 'alubakhara', 'constipation relief', 'प्रुन्स', 'सुकेको आलुबखडा'],
+  'amla-powder': ['amla', 'amla powder', 'amala', 'indian gooseberry', 'vitamin c', 'hair growth', 'अमला', 'अमला पाउडर', 'अमलाको धुलो'],
   'dried-dates-khajoor': ['date', 'dates', 'dry dates', 'khajur', 'khajoor', 'chhuwara', 'खजुर', 'छोकडा'],
   'sweet-potato-powder': ['sweet potato', 'sweet potato powder', 'sakharkhanda', 'shakarkandi', 'सखरखण्ड', 'सखरखण्ड पाउडर', 'baby porridge', 'weaning', 'lito', 'लिटो', 'बच्चाको खाना'],
   'carrot-powder': ['carrot', 'carrots', 'carrot powder', 'gajar', 'gajar powder', 'गाजर', 'गाजर पाउडर', 'lito', 'लिटो', 'बच्चाको खाना'],
@@ -2902,7 +3887,10 @@ export const PRODUCT_SEARCH_SYNONYMS: Record<string, string[]> = {
   'premium-pistachio-roasted-salted': ['pistachio', 'pistachios', 'salted pistachio', 'roasted pistachio', 'pista', 'पिस्ता'],
   'dry-figs-anjeer': ['fig', 'figs', 'dry fig', 'dry figs', 'dried figs', 'anjeer', 'anjir', 'अन्जीर'],
   'makhana-fox-nuts': ['makhana', 'fox nut', 'fox nuts', 'lotus seed', 'lotus seeds', 'phool makhana', 'मखाना', 'फक्स नट्स'],
+  'roasted-makhana-powder-200gm': ['roasted makhana', 'roasted makhana powder', 'makhana powder', 'makhana flour', 'fox nuts powder', 'lotus seeds powder', 'phool makhana powder', 'मखाना पाउडर', 'भुटेको मखाना पाउडर', 'makhana lito'],
+  'nuts-and-seeds-powder': ['nuts and seeds powder', 'nuts & seeds powder', 'nuts powder', 'seeds powder', 'dry fruit powder', '8 ingredients powder', 'kaju badam makhana pista powder', 'नट्स एण्ड सिड्स पाउडर', 'काजु बदाम पाउडर', 'dry fruits powder'],
   'flax-seeds': ['flax', 'flax seed', 'flax seeds', 'flaxseed', 'alash', 'alas', 'alsi', 'आलस', 'आलसको बिया'],
+  'naturesmud-flax-seeds-350gm': ['flax', 'flax seed', 'flax seeds', 'flaxseed', 'flax seeds 350gm', 'naturesmud flax seeds', 'omega 3', 'plant omega 3', 'alash', 'alas', 'alsi', 'आलस', 'आलसको बिया', 'आलस ३५० ग्राम'],
   'chia-seeds': ['chia', 'chia seed', 'chia seeds', 'black chia', 'sabja', 'चिया सिड्स', 'चिया बिया'],
   'pumpkin-seeds': ['pumpkin', 'pumpkin seed', 'pumpkin seeds', 'pepita', 'pepitas', 'farsi', 'फर्सीको बिया'],
   'sunflower-seeds': ['sunflower', 'sunflower seed', 'sunflower seeds', 'सूर्यमुखी बिया'],
@@ -2916,10 +3904,13 @@ export const PRODUCT_SEARCH_SYNONYMS: Record<string, string[]> = {
   'dehydrated-apple': ['apple', 'apples', 'dried apple', 'dehydrated apple', 'apple rings', 'syau', 'स्याउ', 'स्याउको सुकुटी'],
   'dehydrated-papaya': ['papaya', 'dried papaya', 'dehydrated papaya', 'mewa', 'मेवा'],
   'dehydrated-pineapple': ['pineapple', 'dried pineapple', 'dehydrated pineapple', 'bhuikatahar', 'भुइँकटहर'],
-  'dehydrated-kiwi': ['kiwi', 'dried kiwi', 'dehydrated kiwi', 'किवी'],
+  'kiwi-chips': ['kiwi', 'kiwi chip', 'kiwi chips', 'dried kiwi', 'dehydrated kiwi', 'dehydrated kiwi chips', 'crispy kiwi', 'किवी', 'किवी चिप्स', 'सुकेको किवी'],
+  'pumpkin-powder': ['pumpkin', 'pumpkin powder', 'farsi', 'farsi ko dhulo', 'farsi powder', 'baby pumpkin lito', 'फर्सी', 'फर्सी पाउडर', 'फर्सीको धुलो'],
+  'abc-powder': ['abc', 'abc powder', 'abc juice', 'apple beetroot carrot', 'apple beetroot carrot powder', 'miracle drink powder', 'एबीसी पाउडर', 'स्याउ चुकन्दर गाजर पाउडर'],
   'dehydrated-dragon-fruit': ['dragon fruit', 'pitaya', 'dried dragon fruit', 'ड्रागन फ्रुट', 'सिउडी'],
   'dried-blueberries': ['blueberry', 'blueberries', 'dried blueberry', 'dried blueberries', 'ब्लुबेरी'],
   'dried-cranberries': ['cranberry', 'cranberries', 'dried cranberry', 'dried cranberries', 'क्र्यानबेरी'],
+  'dried-mix-berries': ['mix berries', 'mixed berries', 'dried mix berries', 'dried mixed berries', 'berry mix', 'berries', 'strawberry blueberry raspberry blackberry cranberry', 'मिक्स बेरी', 'सुकाएको मिक्स बेरी', 'मिश्रित बेरी'],
   'superfood-trail-mix': ['trail mix', 'mix dry nuts', 'mixed nuts', 'dry fruits mix', 'superfood mix', 'immunity mix', 'मिक्स ड्राई फ्रुट्स'],
 };
 

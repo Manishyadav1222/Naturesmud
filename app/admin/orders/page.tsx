@@ -49,6 +49,13 @@ interface Order {
   grandTotal: number;
   createdAt: string;
   updatedAt: string;
+  attribution?: {
+    channel: string;
+    firstChannel?: string;
+    landingPage?: string;
+    utmCampaign?: string;
+    isTracked: boolean;
+  };
   customer: { id: string; name: string; email: string } | null;
   items: { id: string; quantity: number }[];
 }
@@ -316,8 +323,8 @@ export default function AdminOrdersPage() {
       `💳 *Payment Method:* ${order.paymentMethod || 'COD'} (${order.paymentStatus || 'PENDING'})`,
       `📊 *Order Status:* ${order.status}`,
       `━━━━━━━━━━━━━━━━━━━━`,
-      `📥 *Official PDF Tax Invoice:* https://naturesmud.shop/api/orders/${order.orderNumber.replace('#', '')}/invoice`,
-      `🔒 *Admin Order Link:* https://naturesmud.shop/admin/orders/${order.id}`,
+      `📥 *Official PDF Tax Invoice:* https://naturesmud.com/api/orders/${order.orderNumber.replace('#', '')}/invoice`,
+      `🔒 *Admin Order Link:* https://naturesmud.com/admin/orders/${order.id}`,
     ].filter(Boolean).join('\n');
 
     const directUrl = `https://wa.me/9779713888002?text=${encodeURIComponent(lines)}`;
@@ -583,6 +590,11 @@ export default function AdminOrdersPage() {
                               {order.orderNumber || order.id.slice(0, 8)}
                             </span>
                           </Link>
+                          {order.attribution?.isTracked && (
+                            <span className="mt-1 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              {order.attribution.channel}
+                            </span>
+                          )}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <Link href={`/admin/orders/${order.id}`}>

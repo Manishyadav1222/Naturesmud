@@ -124,6 +124,47 @@ async function uploadFile(localPath, remoteDir, remoteFileName, maxRetries = 4) 
   }
 }
 
+async function uploadBatch(items, maxRetries = 3) {
+  const ftp = require('basic-ftp');
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    const client = new ftp.Client();
+    client.timeout = 180000;
+    try {
+      await client.access({
+        host: config.host,
+        user: config.username,
+        password: config.password,
+        secure: false
+      });
+      const ensuredDirs = new Set();
+      for (const { localPath, remoteDir, remoteFileName } of items) {
+        if (!fs.existsSync(localPath)) continue;
+        let ftpDir = remoteDir;
+        if (ftpDir.startsWith(config.homeDir)) {
+          ftpDir = ftpDir.substring(config.homeDir.length);
+        }
+        const remotePath = ftpDir + '/' + remoteFileName;
+        const targetDir = path.posix.dirname(remotePath);
+        if (!ensuredDirs.has(targetDir)) {
+          await client.ensureDir(targetDir);
+          await client.cd('/');
+          ensuredDirs.add(targetDir);
+        }
+        console.log(`  [FTP-Batch] Uploading ${remotePath}...`);
+        await client.uploadFrom(localPath, remotePath);
+      }
+      console.log(`  [FTP-Batch] Uploaded ${items.length} files cleanly in one session!`);
+      return;
+    } catch (err) {
+      console.error(`  [FTP-Batch] Attempt ${attempt} failed: ${err.message}`);
+      if (attempt === maxRetries) throw err;
+      await new Promise(r => setTimeout(r, 3000 * attempt));
+    } finally {
+      client.close();
+    }
+  }
+}
+
 function saveFile(remoteDir, fileName, content) {
   return new Promise((resolve, reject) => {
     const postData = querystring.stringify({
@@ -207,16 +248,50 @@ function chmod_r($path) {
 chmod($dir, 0755);
 chmod_r($dir);
 
-// Ensure .htaccess has canonical 301 redirect to https://naturesmud.shop while preserving Passenger config
+// Ensure .htaccess has canonical 301 redirect to https://naturesmud.com AND preserves Passenger config
 $htaccessPath = $dir . '/.htaccess';
-if (file_exists($htaccessPath)) {
-    $htContent = file_get_contents($htaccessPath);
-    if (strpos($htContent, 'naturesmud.com') === false) {
-        $redirectBlock = "<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{HTTP_HOST} ^(www\\.)?naturesmud\\.com$ [NC,OR]\nRewriteCond %{HTTP_HOST} ^www\\.naturesmud\\.shop$ [NC]\nRewriteRule ^(.*)$ https://naturesmud.shop/$1 [L,R=301]\n</IfModule>\n\n";
-        file_put_contents($htaccessPath, $redirectBlock . $htContent);
-        chmod($htaccessPath, 0644);
-    }
-}
+$guaranteedHtaccess = <<<EOD
+# BEGIN Canonical Domain and HTTPS Redirect (NatureMud: naturesmud.com is Primary)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Redirect naturesmud.shop and www to https://naturesmud.com
+RewriteCond %{HTTP_HOST} ^(www\\.)?naturesmud\\.shop$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\\.naturesmud\\.com$ [NC]
+RewriteRule ^(.*)$ https://naturesmud.com/$1 [L,R=301]
+</IfModule>
+# END Canonical Domain and HTTPS Redirect
+
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
+PassengerAppRoot "/home8/kathma13/naturesmud.shop"
+PassengerBaseURI "/"
+PassengerNodejs "/home8/kathma13/nodevenv/naturesmud.shop/20/bin/node"
+PassengerAppType node
+PassengerStartupFile server.js
+PassengerMinInstances 1
+PassengerMaxInstances 1
+PassengerPoolIdleTime 0
+PassengerMaxPreloaderIdleTime 0
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
+
+# BEGIN cPanel-generated php ini directives, do not edit
+<IfModule php8_module>
+   php_value error_log "/home8/kathma13/logs/php.error.log"
+   php_flag log_errors On
+</IfModule>
+<IfModule lsapi_module>
+   php_value error_log "/home8/kathma13/logs/php.error.log"
+   php_flag log_errors On
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
+EOD;
+
+file_put_contents($htaccessPath, $guaranteedHtaccess);
+chmod($htaccessPath, 0644);
 
 // Create tmp/restart.txt to restart LiteSpeed / Passenger Node app
 if (!file_exists($dir . '/tmp')) {
@@ -236,14 +311,18 @@ async function main() {
   console.log('🚀 NATURE\'S MUD MASTER LIVE DEPLOY & PERSISTENCE PIPELINE');
   console.log('====================================================');
 
-  // 1. Sync database (Products, Catalog, Blogs, Recipes)
-  console.log('\n[1/6] 📊 Syncing Catalog, Blogs & Recipes to MySQL database...');
-  try {
-    execSync('node scripts/sync-database-catalog.js', { stdio: 'inherit' });
-    execSync('node scripts/sync-database-blogs.js', { stdio: 'inherit' });
-    console.log('✅ Database synchronized successfully!');
-  } catch (err) {
-    console.error('⚠️ Database sync error:', err.message);
+  // 1. Sync database (Products, Catalog, Blogs, Recipes) — OPT-IN via --sync-db only so live Admin edits are NEVER overwritten
+  if (process.argv.includes('--sync-db')) {
+    console.log('\n[1/6] 📊 Syncing Catalog, Blogs & Recipes to MySQL database (--sync-db)...');
+    try {
+      execSync('node scripts/sync-database-catalog.js', { stdio: 'inherit' });
+      execSync('node scripts/sync-database-blogs.js', { stdio: 'inherit' });
+      console.log('✅ Database synchronized successfully!');
+    } catch (err) {
+      console.error('⚠️ Database sync error:', err.message);
+    }
+  } else {
+    console.log('\n[1/6] ⏭️ Skipping local→DB catalog sync (preserving live Admin Panel edits; pass --sync-db to force).');
   }
 
   // 2. Build Next.js
@@ -256,8 +335,8 @@ async function main() {
   const localBuildId = fs.readFileSync(path.join(config.rootDir, '.next', 'BUILD_ID'), 'utf8').trim();
   console.log('✅ Build verified! BUILD_ID:', localBuildId);
 
-  // 3. Clean cache & package .next with ZipArchive
-  console.log('\n[3/6] 📦 Packaging .next with ZipArchive (POSIX modes)...');
+  // 3. Clean cache & package .next with ZipArchive (skip unused standalone/types/trace to keep archive ~10 MB)
+  console.log('\n[3/6] 📦 Packaging .next with ZipArchive (POSIX modes, excluding standalone/cache/types/trace)...');
   const cacheDir = path.join(config.rootDir, '.next', 'cache');
   if (fs.existsSync(cacheDir)) {
     fs.rmSync(cacheDir, { recursive: true, force: true });
@@ -275,18 +354,25 @@ async function main() {
     archive.on('error', reject);
     archive.pipe(output);
 
-    archive.directory(
-      path.join(config.rootDir, '.next'),
-      '.next',
-      (entry) => {
+    const nextRoot = path.join(config.rootDir, '.next');
+    const skipTopLevel = new Set(['standalone', 'cache', 'types', 'trace']);
+    for (const item of fs.readdirSync(nextRoot, { withFileTypes: true })) {
+      if (skipTopLevel.has(item.name)) continue;
+      const fullPath = path.join(nextRoot, item.name);
+      const entryMode = (entry) => {
         if (entry.name.endsWith('/') || entry.stats?.isDirectory?.()) {
           entry.mode = 0o755;
         } else {
           entry.mode = 0o644;
         }
         return entry;
+      };
+      if (item.isDirectory()) {
+        archive.directory(fullPath, `.next/${item.name}`, entryMode);
+      } else {
+        archive.file(fullPath, { name: `.next/${item.name}`, mode: 0o644 });
       }
-    );
+    }
 
     archive.finalize();
   });
@@ -301,6 +387,7 @@ async function main() {
       execSync('node scripts/generate-pdf-catalog.js', { cwd: config.rootDir, stdio: 'inherit' });
       execSync('node scripts/generate-catalog-poster.js', { cwd: config.rootDir, stdio: 'inherit' });
       execSync('node scripts/generate-shopping-feeds.mjs', { cwd: config.rootDir, stdio: 'inherit' });
+      execSync('node scripts/generate-daraz-32-sku-package.mjs', { cwd: config.rootDir, stdio: 'inherit' });
       execSync('node scripts/generate-phase7-packs.mjs', { cwd: config.rootDir, stdio: 'inherit' });
       execSync('node scripts/generate-phase9-measurement-pack.mjs', { cwd: config.rootDir, stdio: 'inherit' });
     } catch (e) {
@@ -308,10 +395,10 @@ async function main() {
     }
   }
 
-  // 4. Remote cleanup & upload
+  // 4. Upload first, then swap remote .next safely (prevents missing .next on upload retry)
   console.log('\n[4/6] 🌐 Uploading & extracting build to cPanel...');
-  await unlinkRemote(`${config.homeDir}/naturesmud.shop/.next`);
   await uploadFile(outZip, `${config.homeDir}/naturesmud.shop`, 'frontend-optimized-dist.zip');
+  await unlinkRemote(`${config.homeDir}/naturesmud.shop/.next`);
   await extractArchive(`${config.homeDir}/naturesmud.shop/frontend-optimized-dist.zip`, `${config.homeDir}/naturesmud.shop`);
   if (fs.existsSync(outZip)) fs.unlinkSync(outZip);
 
@@ -339,6 +426,8 @@ async function main() {
       'meta-catalog-feed.csv',
       'daraz-top-10-listings.csv',
       'daraz-top-10-listings.json',
+      'daraz-all-34-sku-listings.csv',
+      'daraz-all-34-sku-listings.json',
       'daraz-all-32-sku-listings.csv',
       'daraz-all-32-sku-listings.json',
       'keyword_map.json',
@@ -352,6 +441,12 @@ async function main() {
       'ai-citation-tracker-25-prompts.json',
       'phase9-measurement-pack.json',
       'products/nm-pistachio-jar.jpg',
+      'products/beetroot-powder-100g.jpg',
+      'site.webmanifest',
+      'sitemap-images.xml',
+      'products.json',
+      'master-search-intent-matrix.json',
+      'master-search-intent-matrix.csv',
       'images/posters/dashain-offer-poster.jpg',
       'images/dashain-offer.jpg',
     ];
@@ -363,20 +458,151 @@ async function main() {
     }
   }
 
-  // Upload server.js, next.config.mjs & .env to ensure passenger loads environment
+  // Batch upload config files & fresh product/Daraz assets over a single FTP connection
+  const batchUploads = [];
   const serverJsPath = path.join(config.rootDir, 'server.js');
   if (fs.existsSync(serverJsPath)) {
-    await uploadFile(serverJsPath, `${config.homeDir}/naturesmud.shop`, 'server.js');
+    batchUploads.push({ localPath: serverJsPath, remoteDir: `${config.homeDir}/naturesmud.shop`, remoteFileName: 'server.js' });
+  }
+  const freshPublicAssets = [
+    'products/roasted-makhana-powder.jpg',
+    'products/nuts-and-seeds-powder.jpg',
+    'products/dried-mix-berries.jpg',
+    'products/kiwi-chips.jpg',
+    'products/pumpkin-powder.jpg',
+    'products/abc-powder.jpg',
+    'products/posters/kiwi-chips-mountain-snack-2k.jpg',
+    'products/posters/pumpkin-powder-baby-kitchen-2k.jpg',
+    'products/posters/abc-powder-morning-elixir-2k.jpg',
+    'products/dried-prunes.jpg',
+    'products/amla-powder.jpg',
+    'products/black-salt-200g-authentic.jpg',
+    'products/black-salt-200g-digestive.jpg',
+    'products/black-salt-200g-poster.jpg',
+    'products/black-salt.jpg',
+    'products/client-authentic-label-1.jpg',
+    'products/client-authentic-label-2.jpg',
+    'products/himalayan-black-salt-digestive.jpg',
+    'products/pink-salt-200g-authentic.jpg',
+    'products/pink-salt-health-poster-200g.jpg',
+    'products/pink-salt-health-poster.jpg',
+    'products/pink-salt-moss-200g.jpg',
+    'products/pink-salt-moss.jpg',
+    'products/posters/pink-salt-crystals-roses-200g-2k.jpg',
+    'products/posters/pink-salt-crystals-roses-2k.jpg',
+    'products/posters/pink-salt-flat-2k.jpg',
+    'products/posters/pink-salt-wooden-bowl-200g-2k.jpg',
+    'products/blueberries.jpg',
+    'products/blueberries-2.jpg',
+    'products/blueberries-brain-power.jpg',
+    'products/blueberry-jar.jpeg',
+    'products/dried-blueberries.jpg',
+    'products/dried-blueberries-100g.jpg',
+    'products/dried-blueberries-orchard.jpg',
+    'products/nm-blueberry-jar.jpeg',
+    'products/nm-blueberry-jar-clean.jpg',
+    'products/nm-blueberry-purple.jpeg',
+    'products/nm-blueberry-shoot.jpeg',
+    'products/dried-mix-berries-clean.jpg',
+    'products/kiwi-chips-detail-2k.jpg',
+    'products/daraz/coconut-oil-180ml-white-hero.jpg',
+    'products/daraz/coconut-oil-180ml-ingredients.jpg',
+    'images/official-product-catalog.jpg',
+    'official-product-catalog.jpg',
+    'images/posters/blueberries-orchard.jpg',
+    'images/posters/himalayan_black_salt_digestive_r__202607240828.jpeg',
+    'images/posters/himalayan_pink_salt_health_poster_202607240828.jpeg',
+    'images/posters/himalayan_pink_salt_jar_moss_202607271522.jpeg',
+    'images/posters/naturesmud_himalayan_black_salt___202607241009.jpeg',
+    'images/recipes/pumpkin-skillet-flatbread-hero.jpg',
+    'images/recipes/pumpkin-powder-to-puree-steps.jpg',
+    'images/recipes/abc-powder-elixir-editorial.jpg',
+    'images/recipes/dried-mix-berries-parfait-bowl.jpg',
+    'images/recipes/dry-figs-anjeer-saffron-milk.jpg',
+    'images/recipes/kiwi-chips-tiffin-crunch.jpg',
+    'images/recipes/dates-powder-latte-porridge.jpg',
+    'images/recipes/makhana-spiced-crunch-bowl.jpg',
+    'images/recipes/cashew-crema-alfredo-bowl.jpg',
+    'images/recipes/macadamia-pistachio-nut-bark.jpg',
+    'images/recipes/dehydrated-fruits-grazing-board.jpg',
+    'images/recipes/himalayan-shilajit-copper-tonic.jpg',
+    'video-scripts-32-skus.json',
+    'video-scripts-32-skus.csv',
+    'gbp-optimization-pack.json',
+    'offsite-authority-outreach-pack.json',
+    'images/blog/diabetes-low-gi-berries-avocado-almonds.jpg',
+    'images/blog/dogs-safe-fruits-vegetables-guide.jpg',
+    'images/blog/fresh-vs-dried-fruits-weight-loss.jpg',
+    'images/blog/gym-kathmandu-lalitpur-diet-products.jpg',
+    'images/blog/healthy-fruits-weight-loss-diabetes-pregnancy.jpg',
+    'images/blog/real-food-gym-diet-products-nepal.jpg',
+    'images/mother-care/anc-4-visit-timeline.jpg',
+    'images/mother-care/pregnancy-nutrition-plate.jpg',
+    'images/mother-care/pregnancy-weight-gain-curve.jpg',
+    'images/mother-care/birth-preparedness-kit.jpg',
+    'images/mother-care/maternal-danger-signs-redflags.jpg',
+    'images/mother-care/true-vs-false-labor-guide.jpg',
+    'images/mother-care/labor-positions-comfort.jpg',
+    'images/mother-care/immediate-newborn-first-hour.jpg',
+    'images/mother-care/breastfeeding-4plus4-latch.jpg',
+    'images/mother-care/lactation-nutrition-hydration.jpg',
+    'images/mother-care/hand-expression-cup-feeding.jpg',
+    'images/mother-care/engorgement-mastitis-relief.jpg',
+    'images/mother-care/kangaroo-mother-care-warmth.jpg',
+    'images/mother-care/newborn-cord-bath-hygiene.jpg',
+    'images/mother-care/normal-newborn-quirks-reassurance.jpg',
+    'images/mother-care/newborn-stool-diaper-tracker.jpg',
+    'images/mother-care/newborn-emergency-jaundice-sepsis.jpg',
+    'images/mother-care/baby-weaning-6-to-24-months-ors.jpg',
+    'daraz-all-34-sku-listings.csv',
+    'daraz-all-34-sku-listings.json',
+    'daraz-all-32-sku-listings.csv',
+    'daraz-all-32-sku-listings.json',
+    'daraz-top-10-listings.csv',
+    'daraz-top-10-listings.json',
+    'keyword_map.json',
+    'keyword_map.csv',
+    'master-search-intent-matrix.json',
+    'weekly-rank-tracker-60-queries.json',
+    'sitemap-images.xml',
+    'llms.txt',
+    'merchant-feed.xml',
+    'meta-catalog-feed.xml',
+    'meta-catalog-feed.csv',
+    'products.json',
+  ];
+  for (const relPath of freshPublicAssets) {
+    const localFile = path.join(config.rootDir, 'public', relPath);
+    if (fs.existsSync(localFile)) {
+      const subDir = path.posix.dirname(relPath);
+      const targetRemoteDir =
+        subDir && subDir !== '.'
+          ? `${config.homeDir}/naturesmud.shop/public/${subDir}`
+          : `${config.homeDir}/naturesmud.shop/public`;
+      batchUploads.push({ localPath: localFile, remoteDir: targetRemoteDir, remoteFileName: path.basename(relPath) });
+    }
+  }
+  const contentDossierSlugs = ['roasted-makhana-powder-200gm.json', 'nuts-and-seeds-powder.json', 'dried-mix-berries.json', 'kiwi-chips.json', 'pumpkin-powder.json', 'abc-powder.json', 'superfood-trail-mix.json', 'naturesmud-flax-seeds-350gm.json'];
+  for (const fileName of contentDossierSlugs) {
+    const localDossier = path.join(config.rootDir, 'content', 'products', fileName);
+    if (fs.existsSync(localDossier)) {
+      batchUploads.push({
+        localPath: localDossier,
+        remoteDir: `${config.homeDir}/naturesmud.shop/content/products`,
+        remoteFileName: fileName,
+      });
+    }
   }
   const nextConfigPath = path.join(config.rootDir, 'next.config.mjs');
   if (fs.existsSync(nextConfigPath)) {
-    await uploadFile(nextConfigPath, `${config.homeDir}/naturesmud.shop`, 'next.config.mjs');
+    batchUploads.push({ localPath: nextConfigPath, remoteDir: `${config.homeDir}/naturesmud.shop`, remoteFileName: 'next.config.mjs' });
   }
   const envProdPath = path.join(config.rootDir, '.env.production');
   if (fs.existsSync(envProdPath)) {
-    await uploadFile(envProdPath, `${config.homeDir}/naturesmud.shop`, '.env');
-    await uploadFile(envProdPath, `${config.homeDir}/naturesmud.shop`, '.env.production');
+    batchUploads.push({ localPath: envProdPath, remoteDir: `${config.homeDir}/naturesmud.shop`, remoteFileName: '.env' });
+    batchUploads.push({ localPath: envProdPath, remoteDir: `${config.homeDir}/naturesmud.shop`, remoteFileName: '.env.production' });
   }
+  await uploadBatch(batchUploads);
   console.log('✅ Archive, server.js, next.config.mjs, .env, llms.txt & fresh 8-page catalog PDFs uploaded and verified!');
 
   // 5. Server-side Native Fast Permission Fix & Passenger Restart
@@ -397,8 +623,9 @@ async function main() {
     c.close();
   } catch (e) {}
 
-  // 5.5. Live MySQL Database Synchronization
-  console.log('\n[5.5/6] 🗄️ Synchronizing Live MySQL Database (api.naturesmud.shop)...');
+  // 5.5. Live MySQL Database Synchronization (OPT-IN ONLY via --sync-db to protect live Admin edits!)
+  if (process.argv.includes('--sync-db')) {
+  console.log('\n[5.5/6] 🗄️ Synchronizing Live MySQL Database (api.naturesmud.shop) [--sync-db enabled]...');
   try {
     const productsFilePath = path.join(config.rootDir, 'lib', 'data', 'products.ts');
     let content = fs.readFileSync(productsFilePath, 'utf8').replace(/\r\n/g, '\n');
@@ -538,7 +765,7 @@ foreach ($catalog as $p) {
         $ratingCount = intval($revStats['cnt'] ?? 0);
         $ratingAvg = $ratingCount > 0 ? round(floatval($revStats['avg_r']), 1) : 0;
         $isFeatured = !empty($p['isFeatured']) ? 1 : 0;
-        $isBestSeller = !empty($p['isBestseller']) ? 1 : 0;
+        $isBestSeller = (!empty($p['isBestSeller']) || !empty($p['isBestseller'])) ? 1 : 0;
         $upd = $pdo->prepare("UPDATE products SET
             name = :name,
             category_id = :category_id,
@@ -618,30 +845,109 @@ echo json_encode([
   } catch (err) {
     console.warn('  ⚠️ Database synchronization notice:', err.message);
   }
+  } else {
+    console.log('\n[5.5/6] ⏭️ Skipping MySQL product overwrite (preserving live Admin Panel edits; pass --sync-db to force seed).');
+  }
 
   // 6. Verification
   console.log('\n[6/6] 🩺 Verifying Live Production Status...');
   await new Promise(r => setTimeout(r, 2500));
   
   const testEndpoints = [
-    'https://naturesmud.shop/',
-    'https://naturesmud.shop/products',
-    'https://naturesmud.shop/products/dates-powder',
-    'https://naturesmud.shop/products/sweet-potato-powder',
-    'https://naturesmud.shop/products/raw-himalayan-almonds',
-    'https://naturesmud.shop/offers',
-    'https://naturesmud.shop/blog',
-    'https://naturesmud.shop/recipes',
-    'https://naturesmud.shop/catalog',
-    'https://naturesmud.shop/catalog.pdf',
-    'https://naturesmud.shop/Nature_Mud_Product_Catalog.pdf',
-    'https://naturesmud.shop/cart',
-    'https://naturesmud.shop/checkout',
-    'https://naturesmud.shop/wishlist',
-    'https://naturesmud.shop/sitemap.xml',
-    'https://naturesmud.shop/robots.txt',
-    'https://naturesmud.shop/llms.txt',
-    'https://api.naturesmud.shop/api/v1/products?per_page=100'
+    'https://naturesmud.com/',
+    'https://naturesmud.com/products',
+    'https://naturesmud.com/products/roasted-makhana-powder-200gm',
+    'https://naturesmud.com/products/nuts-and-seeds-powder',
+    'https://naturesmud.com/products/roasted-makhana-powder.jpg',
+    'https://naturesmud.com/products/nuts-and-seeds-powder.jpg',
+    'https://naturesmud.com/products/abc-powder',
+    'https://naturesmud.com/products/kiwi-chips',
+    'https://naturesmud.com/products/pumpkin-powder',
+    'https://naturesmud.com/products/dried-mix-berries',
+    'https://naturesmud.com/abc-powder-price-in-nepal',
+    'https://naturesmud.com/abc-powder-in-kathmandu',
+    'https://naturesmud.com/abc-powder-near-me-kathmandu',
+    'https://naturesmud.com/kiwi-chips-price-in-nepal',
+    'https://naturesmud.com/kiwi-chips-in-kathmandu',
+    'https://naturesmud.com/kiwi-chips-near-me-kathmandu',
+    'https://naturesmud.com/pumpkin-powder-price-in-nepal',
+    'https://naturesmud.com/pumpkin-powder-in-kathmandu',
+    'https://naturesmud.com/pumpkin-powder-near-me-kathmandu',
+    'https://naturesmud.com/dried-mix-berries-price-in-nepal',
+    'https://naturesmud.com/dried-mix-berries-in-kathmandu',
+    'https://naturesmud.com/dried-mix-berries-near-me-kathmandu',
+    'https://naturesmud.com/products/abc-powder.jpg',
+    'https://naturesmud.com/products/kiwi-chips.jpg',
+    'https://naturesmud.com/products/pumpkin-powder.jpg',
+    'https://naturesmud.com/products/dried-mix-berries.jpg',
+    'https://naturesmud.com/products/posters/abc-powder-morning-elixir-2k.jpg',
+    'https://naturesmud.com/products/posters/kiwi-chips-mountain-snack-2k.jpg',
+    'https://naturesmud.com/products/posters/pumpkin-powder-baby-kitchen-2k.jpg',
+    'https://naturesmud.com/blog/abc-powder-in-nepal-benefits-uses-gym-skin-mothers-price',
+    'https://naturesmud.com/blog/kiwi-chips-in-nepal-dehydrated-kiwi-benefits-digestion-price',
+    'https://naturesmud.com/blog/pumpkin-powder-in-nepal-baby-food-mother-care-benefits-price',
+    'https://naturesmud.com/blog/dried-mix-berries-in-nepal-benefits-uses-price',
+    'https://naturesmud.com/recipes/abc-powder-pre-workout-nitric-oxide-gym-elixir-nepal',
+    'https://naturesmud.com/recipes/kiwi-chips-kids-crunchy-school-tiffin-parfait-nepal',
+    'https://naturesmud.com/recipes/pumpkin-powder-6-month-baby-golden-jaulo-lito-nepal',
+    'https://naturesmud.com/recipes/dried-mix-berries-yogurt-chia-antioxidant-breakfast-bowl',
+    'https://naturesmud.com/products/dried-prunes',
+    'https://naturesmud.com/products/amla-powder',
+    'https://naturesmud.com/products/dates-powder',
+    'https://naturesmud.com/products/sweet-potato-powder',
+    'https://naturesmud.com/products/raw-himalayan-almonds',
+    'https://naturesmud.com/baby-weaning',
+    'https://naturesmud.com/blog/dried-prunes-in-nepal-benefits-constipation-relief-price',
+    'https://naturesmud.com/blog/amla-powder-in-nepal-benefits-uses-hair-skin-immunity-price',
+    'https://naturesmud.com/blog/honest-healthy-fruits-guide-weight-loss-diabetes-pregnancy-dogs',
+    'https://naturesmud.com/blog/best-real-food-gym-diet-products-nepal-macro-math',
+    'https://naturesmud.com/blog/14-day-clean-pantry-4-day-gym-challenge-nepal',
+    'https://naturesmud.com/images/blog/real-food-gym-diet-products-nepal.jpg',
+    'https://naturesmud.com/images/blog/healthy-fruits-weight-loss-diabetes-pregnancy.jpg',
+    'https://naturesmud.com/images/blog/diabetes-low-gi-berries-avocado-almonds.jpg',
+    'https://naturesmud.com/images/blog/dogs-safe-fruits-vegetables-guide.jpg',
+    'https://naturesmud.com/images/blog/fresh-vs-dried-fruits-weight-loss.jpg',
+    'https://naturesmud.com/images/blog/gym-kathmandu-lalitpur-diet-products.jpg',
+    'https://naturesmud.com/recipes/warm-stewed-prune-puree-recipe-nepal',
+    'https://naturesmud.com/recipes/morning-amla-powder-immunity-drink-recipe-nepal',
+    'https://naturesmud.com/offers',
+    'https://naturesmud.com/vlogs',
+    'https://naturesmud.com/blog',
+    'https://naturesmud.com/recipes',
+    'https://naturesmud.com/recipes/5-minute-pumpkin-powder-puree-skillet-flatbread',
+    'https://naturesmud.com/blog/pumpkin-powder-video-blog-skillet-flatbread-script-recipe',
+    'https://naturesmud.com/blog/abc-powder-video-blog-nitric-glow-elixir-script-recipe',
+    'https://naturesmud.com/blog/dried-mix-berries-video-blog-parfait-bowl-script-recipe',
+    'https://naturesmud.com/blog/shilajit-resin-video-blog-copper-tonic-script-recipe',
+    'https://naturesmud.com/recipes/himalayan-shilajit-warm-copper-mineral-ritual-recipe',
+    'https://naturesmud.com/images/recipes/pumpkin-skillet-flatbread-hero.jpg',
+    'https://naturesmud.com/images/recipes/pumpkin-powder-to-puree-steps.jpg',
+    'https://naturesmud.com/images/recipes/himalayan-shilajit-copper-tonic.jpg',
+    'https://naturesmud.com/catalog',
+    'https://naturesmud.com/catalog.pdf',
+    'https://naturesmud.com/Nature_Mud_Product_Catalog.pdf',
+    'https://naturesmud.com/cart',
+    'https://naturesmud.com/checkout',
+    'https://naturesmud.com/wishlist',
+    'https://naturesmud.com/locations',
+    'https://naturesmud.com/powders-in-nepal',
+    'https://naturesmud.com/powders-in-kathmandu',
+    'https://naturesmud.com/powders-in-pokhara',
+    'https://naturesmud.com/powders-in-chitwan',
+    'https://naturesmud.com/powders-in-butwal',
+    'https://naturesmud.com/powders-in-biratnagar',
+    'https://naturesmud.com/dry-fruits-price-in-nepal',
+    'https://naturesmud.com/dry-fruits-in-nepal',
+    'https://naturesmud.com/dry-fruits-in-kathmandu',
+    'https://naturesmud.com/dry-fruits-near-me-kathmandu',
+    'https://naturesmud.com/dry-fruits-in-pokhara',
+    'https://naturesmud.com/dehydrated-fruits-in-kathmandu',
+    'https://naturesmud.com/sitemap.xml',
+    'https://naturesmud.com/sitemap-images.xml',
+    'https://naturesmud.com/robots.txt',
+    'https://naturesmud.com/llms.txt',
+    'https://api.naturesmud.shop/api/v1/products?per_page=100',
+    'https://api.naturesmud.shop/api/v1/blogs?per_page=200'
   ];
 
   for (const url of testEndpoints) {

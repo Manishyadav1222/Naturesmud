@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../middlewares/auth';
 import { requireMinRole } from '../middlewares/rbac';
 import { laravelDb } from '../services/laravelDb';
+import { triggerStorefrontRevalidate } from '../services/revalidate.service';
 
 const router = Router();
 
@@ -119,7 +120,9 @@ router.post('/', requireMinRole('CONTENT_MANAGER'), async (req, res, next) => {
     );
 
     const [rows] = await laravelDb.query('SELECT * FROM blog_posts WHERE id = ?', [(result as any).insertId]);
-    res.status(201).json({ data: mapBlogPost((rows as any[])[0]) });
+    const created = (rows as any[])[0];
+    void triggerStorefrontRevalidate({ resource: 'blog', slug: created?.slug });
+    res.status(201).json({ data: mapBlogPost(created) });
   } catch (err: any) {
     if (err.message?.includes('ER_DUP_ENTRY') || err.code === 'ER_DUP_ENTRY') {
       return res.status(400).json({ message: 'A blog post with this slug already exists' });
@@ -176,7 +179,13 @@ router.put('/:id', requireMinRole('CONTENT_MANAGER'), async (req, res, next) => 
     }
 
     const [updatedRows] = await laravelDb.query('SELECT * FROM blog_posts WHERE id = ?', [id]);
-    res.json({ data: mapBlogPost((updatedRows as any[])[0]) });
+    const updatedPost = (updatedRows as any[])[0];
+    void triggerStorefrontRevalidate({
+      resource: 'blog',
+      slug: updatedPost?.slug,
+      previousSlug: (rows as any[])[0]?.slug,
+    });
+    res.json({ data: mapBlogPost(updatedPost) });
   } catch (err: any) {
     if (err.message?.includes('ER_DUP_ENTRY') || err.code === 'ER_DUP_ENTRY') {
       return res.status(400).json({ message: 'A blog post with this slug already exists' });
@@ -192,6 +201,7 @@ router.delete('/:id', requireMinRole('ADMIN'), async (req, res, next) => {
     if ((result as any).affectedRows === 0) {
       return res.status(404).json({ message: 'Blog post not found' });
     }
+    void triggerStorefrontRevalidate({ resource: 'blog' });
     res.json({ data: { success: true } });
   } catch (err) {
     next(err);

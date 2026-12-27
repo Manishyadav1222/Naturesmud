@@ -20,7 +20,7 @@ export default function AdminSettingsPage() {
     tagline: 'Pure Food · Real Nature · 0 Additives · 0 Preservatives',
     supportEmail: 'info@naturesmud.shop',
     supportPhone: '+977-9713888002',
-    address: 'Baneshwor, Kathmandu, Nepal',
+    address: 'Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal',
     whatsapp: '+977-9713888002',
     facebook: 'https://www.facebook.com/profile.php?id=61589084257990',
     instagram: 'https://www.instagram.com/naturesmud_official/',

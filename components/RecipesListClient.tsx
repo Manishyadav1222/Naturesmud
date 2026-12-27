@@ -3,30 +3,49 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Clock, Users, Search, ChefHat, Sparkles, ArrowRight } from 'lucide-react';
+import { Clock, Users, Search, ChefHat, Sparkles, ArrowRight, Sliders, Video } from 'lucide-react';
+import LandingBenefitsRecipesShowcase from '@/components/LandingBenefitsRecipesShowcase';
 import { Recipe } from '@/lib/types';
 
 interface RecipesListClientProps {
   initialRecipes: Recipe[];
+  hybridMetaBySlug?: Record<string, { genre: string; vblogSlug: string }>;
 }
 
-export default function RecipesListClient({ initialRecipes }: RecipesListClientProps) {
+export default function RecipesListClient({
+  initialRecipes,
+  hybridMetaBySlug = {},
+}: RecipesListClientProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [selectedGenre, setSelectedGenre] = useState<string>('ALL');
   const [visibleCount, setVisibleCount] = useState<number>(12);
 
-  // Extract unique categories
+  // Extract unique categories & genres
   const categories = ['ALL', ...Array.from(new Set(initialRecipes.map((r) => r.category))).filter(Boolean)];
+  const genres = [
+    'ALL',
+    ...Array.from(
+      new Set(
+        initialRecipes
+          .map((r) => hybridMetaBySlug[r.slug]?.genre)
+          .filter((g): g is string => Boolean(g))
+      )
+    ),
+  ];
 
   // Filter recipes
   const filteredRecipes = initialRecipes.filter((recipe) => {
+    const metaGenre = hybridMetaBySlug[recipe.slug]?.genre || '';
     const matchesCat = selectedCategory === 'ALL' || recipe.category === selectedCategory;
+    const matchesGenre = selectedGenre === 'ALL' || metaGenre === selectedGenre;
     const matchesSearch =
       searchTerm.trim() === '' ||
       recipe.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       recipe.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      recipe.category.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesCat && matchesSearch;
+      recipe.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      metaGenre.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesCat && matchesGenre && matchesSearch;
   });
 
   const featured = filteredRecipes[0];
@@ -60,8 +79,24 @@ export default function RecipesListClient({ initialRecipes }: RecipesListClientP
               Healthy Himalayan Recipes
             </h1>
             <p className="text-white/80 text-sm sm:text-base mt-3 leading-relaxed font-body">
-              100+ easy, nutrient-dense recipes crafted with Nature&apos;s Mud organic sweet potato powder, dates powder, raw mountain honey, seeds, and dried fruits.
+              Customize every recipe with our interactive Hybrid Studio (1x/2x/4x scaler, 4 flavor modes &amp; add-ons) crafted for Nature&apos;s Mud powders, dried berries, chips, nuts &amp; botanicals.
             </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                href="/recipes/5-minute-pumpkin-powder-puree-skillet-flatbread"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#C9982A] px-4 py-2 text-xs font-extrabold text-[#1E3A18] hover:bg-[#e1b145] transition-colors shadow-md"
+              >
+                <Sliders className="w-3.5 h-3.5" />
+                Featured: 5-Min Pumpkin Flatbread Hybrid
+              </Link>
+              <Link
+                href="/vlogs"
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/25 px-4 py-2 text-xs font-bold text-white hover:bg-white/20 transition-colors"
+              >
+                <Video className="w-3.5 h-3.5 text-[#EBC164]" />
+                Watch All 38 Product Video Blogs &amp; Scripts
+              </Link>
+            </div>
           </div>
 
           {/* Search Bar */}
@@ -95,33 +130,59 @@ export default function RecipesListClient({ initialRecipes }: RecipesListClientP
         </div>
       </section>
 
-      {/* Category Pills Bar */}
+      {/* Category & Genre Pills Bar */}
       <section className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs w-full max-w-full overflow-hidden">
-        <div className="container-nm px-4 py-3 max-w-6xl mx-auto flex items-center justify-between gap-4 w-full max-w-full overflow-hidden">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full max-w-full">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => {
-                  setSelectedCategory(cat);
-                  setVisibleCount(12);
-                }}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-[#2D5A27] text-white shadow-sm'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
-                }`}
-              >
-                {cat === 'ALL' ? 'All Recipes' : cat}
-              </button>
-            ))}
+        <div className="container-nm px-4 py-3 max-w-6xl mx-auto space-y-2 w-full max-w-full overflow-hidden">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full max-w-full">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => {
+                    setSelectedCategory(cat);
+                    setVisibleCount(12);
+                  }}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    selectedCategory === cat
+                      ? 'bg-[#2D5A27] text-white shadow-sm'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
+                  }`}
+                >
+                  {cat === 'ALL' ? 'All Categories' : cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="shrink-0 hidden md:block">
+              <span className="text-xs text-gray-500 font-medium">
+                {filteredRecipes.length} recipes
+              </span>
+            </div>
           </div>
 
-          <div className="shrink-0 hidden md:block">
-            <span className="text-xs text-gray-500 font-medium">
-              {filteredRecipes.length} recipes
-            </span>
-          </div>
+          {genres.length > 1 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 border-t border-gray-100 pt-2">
+              <span className="text-[11px] font-extrabold text-amber-800 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
+                <Sliders className="w-3 h-3" /> Genre:
+              </span>
+              {genres.map((g) => (
+                <button
+                  key={g}
+                  onClick={() => {
+                    setSelectedGenre(g);
+                    setVisibleCount(12);
+                  }}
+                  className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    selectedGenre === g
+                      ? 'bg-[#C9982A] text-[#1E3A18] shadow-xs'
+                      : 'bg-[#FAF7F2] text-gray-700 hover:bg-amber-50 border border-amber-200/60'
+                  }`}
+                >
+                  {g === 'ALL' ? 'All 8 Hybrid Genres' : g}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -136,6 +197,7 @@ export default function RecipesListClient({ initialRecipes }: RecipesListClientP
               onClick={() => {
                 setSearchTerm('');
                 setSelectedCategory('ALL');
+                setSelectedGenre('ALL');
                 setVisibleCount(12);
               }}
               className="mt-4 px-4 py-2 rounded-xl bg-[#2D5A27] text-white text-xs font-bold hover:bg-[#23471e] transition-colors"
@@ -149,6 +211,7 @@ export default function RecipesListClient({ initialRecipes }: RecipesListClientP
             {featured && (
               <Link
                 href={`/recipes/${featured.slug}`}
+                prefetch={false}
                 className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-gray-100 min-h-[260px]">
@@ -168,9 +231,19 @@ export default function RecipesListClient({ initialRecipes }: RecipesListClientP
                 </div>
 
                 <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center">
-                  <span className="text-xs font-black text-[#2D5A27] bg-[#2D5A27]/10 px-3 py-1 rounded-lg uppercase tracking-wider w-fit">
-                    {featured.category}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-black text-[#2D5A27] bg-[#2D5A27]/10 px-3 py-1 rounded-lg uppercase tracking-wider w-fit">
+                      {featured.category}
+                    </span>
+                    {hybridMetaBySlug[featured.slug]?.genre && (
+                      <span className="text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1 rounded-lg">
+                        {hybridMetaBySlug[featured.slug].genre}
+                      </span>
+                    )}
+                    <span className="text-xs font-bold text-emerald-900 bg-emerald-100 px-3 py-1 rounded-lg inline-flex items-center gap-1">
+                      <Sliders className="w-3 h-3" /> Hybrid Customizer
+                    </span>
+                  </div>
 
                   <h2 className="font-heading font-black text-xl sm:text-2xl lg:text-3xl text-gray-900 mt-3 group-hover:text-[#2D5A27] transition-colors leading-tight">
                     {featured.title}
@@ -208,6 +281,7 @@ export default function RecipesListClient({ initialRecipes }: RecipesListClientP
                 <Link
                   key={recipe.id}
                   href={`/recipes/${recipe.slug}`}
+                  prefetch={false}
                   className="group bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
                 >
                   <div className="aspect-[16/10] relative overflow-hidden bg-gray-100">
@@ -218,9 +292,12 @@ export default function RecipesListClient({ initialRecipes }: RecipesListClientP
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3">
+                    <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5">
                       <span className="text-[11px] font-black text-white bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-full uppercase tracking-wider">
                         {recipe.category}
+                      </span>
+                      <span className="text-[10px] font-extrabold text-[#1E3A18] bg-[#EBC164]/95 px-2.5 py-0.5 rounded-full">
+                        Hybrid · {hybridMetaBySlug[recipe.slug]?.genre?.split(' & ')[0] || 'Custom'}
                       </span>
                     </div>
                   </div>
@@ -267,6 +344,9 @@ export default function RecipesListClient({ initialRecipes }: RecipesListClientP
           </div>
         )}
       </main>
+
+      {/* Benefits & Recipes One-by-One · Nepal Launch Spotlight (moved from Home to Recipes) */}
+      <LandingBenefitsRecipesShowcase />
     </div>
   );
 }

@@ -23,15 +23,12 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'NaturesMud Nepal | Himalayan Superfoods, Dried Fruits & Powders',
-    template: '%s | NaturesMud Nepal',
+    default: 'NatureMud | Pure Dry Fruits & Superfood Powders Nepal',
+    template: '%s | NatureMud',
   },
-  applicationName: 'NaturesMud',
+  applicationName: 'NatureMud',
   description:
-    'Shop 100% pure dehydrated fruits, superfood powders, mountain nuts & cold-pressed oils in Nepal. 0 additives, 0 added sugar. Fast delivery across Nepal.',
-  alternates: {
-    canonical: './',
-  },
+    'Buy 100% pure dry fruits, dehydrated fruits & superfood powders in Nepal. 0 added sugar & preservatives. 24h Kathmandu delivery & 77-district COD.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -52,24 +49,24 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteConfig.url,
-    siteName: 'NaturesMud Nepal',
-    title: 'NaturesMud Nepal | Himalayan Superfoods, Dried Fruits & Powders',
+    siteName: 'NatureMud',
+    title: 'NatureMud | Pure Dry Fruits & Superfood Powders Nepal',
     description:
-      'Shop 100% pure dehydrated fruits, superfood powders, mountain nuts & cold-pressed oils in Nepal. 0 additives, 0 added sugar. Fast delivery across Nepal.',
+      'Buy 100% pure superfood powders, dehydrated fruits, raw dry fruits, seeds & cold-pressed oils in Nepal. Fast delivery from Sitapaila, Kathmandu.',
     images: [
       {
         url: '/naturesmud-og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'NaturesMud Nepal — Pure Superfoods, Dehydrated Fruits & Powders',
+        alt: 'NatureMud Nepal — Pure Dry Fruits, Dehydrated Fruits & Superfood Powders',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NaturesMud Nepal | Himalayan Superfoods, Dried Fruits & Powders',
+    title: 'NatureMud | Pure Dry Fruits & Superfood Powders Nepal',
     description:
-      'Shop 100% pure dehydrated fruits, superfood powders, mountain nuts & cold-pressed oils in Nepal. 0 additives, 0 added sugar. Fast delivery across Nepal.',
+      'Buy 100% pure superfood powders, dehydrated fruits, raw dry fruits, seeds & cold-pressed oils in Nepal. Fast delivery from Sitapaila, Kathmandu.',
     images: ['/naturesmud-og-image.jpg'],
   },
   verification: {
@@ -77,10 +74,10 @@ export const metadata: Metadata = {
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
   },
   other: {
-    'geo.region': 'NP-BA',
-    'geo.placename': 'Kathmandu, Nepal',
-    'geo.position': '27.7172;85.3240',
-    'ICBM': '27.7172, 85.3240',
+    'geo.region': 'NP-P3',
+    'geo.placename': 'Sitapaila, Nagarjun-4, Kathmandu, Nepal',
+    'geo.position': '27.7182;85.2734',
+    'ICBM': '27.7182, 85.2734',
     'target_country': 'Nepal',
     ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
       ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION }
@@ -112,16 +109,23 @@ const jsonLd = {
     {
       '@type': ['Organization', 'Brand'],
       '@id': `${siteConfig.url}/#organization`,
-      name: 'NaturesMud',
+      name: 'NatureMud',
+      legalName: 'NatureMud Nepal',
       alternateName: [
-        'NaturesMud Nepal',
         "Nature's Mud",
+        'NaturesMud',
+        'NatureMud Nepal',
+        'NaturesMud Nepal',
         'Nature Mud',
-        'Nature Mud Nepal',
         'नेचर्स मड',
+        'naturesmud.com',
+        'naturesmud.shop',
       ],
       slogan: siteConfig.tagline,
       url: siteConfig.url,
+      founder: {
+        '@id': `${siteConfig.url}/#founder`,
+      },
       logo: {
         '@type': 'ImageObject',
         '@id': `${siteConfig.url}/#logo`,
@@ -129,7 +133,7 @@ const jsonLd = {
         contentUrl: `${siteConfig.url}/icon-512x512.png`,
         width: 512,
         height: 512,
-        caption: 'NaturesMud Nepal',
+        caption: 'NatureMud Nepal Official Logo',
       },
       image: `${siteConfig.url}/icon-512x512.png`,
       description: siteConfig.description,
@@ -137,7 +141,7 @@ const jsonLd = {
       email: siteConfig.email,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Baneshwor',
+        streetAddress: 'Sitapaila, Nagarjun-4',
         addressLocality: 'Kathmandu',
         addressRegion: 'Bagmati Province',
         postalCode: '44600',
@@ -176,18 +180,56 @@ const jsonLd = {
         { '@type': 'City', name: 'Birendranagar' },
       ],
       sameAs: [
+        'https://naturesmud.com',
+        'https://naturesmud.shop',
         siteConfig.social.facebook,
         siteConfig.social.instagram,
         siteConfig.social.tiktok,
         siteConfig.social.youtube,
+        siteConfig.social.daraz,
       ],
+      knowsAbout: [
+        'Dry Fruits in Nepal',
+        'Dry Fruits Price in Nepal',
+        'Dry Fruits in Kathmandu',
+        'Dry Fruits Near Me',
+        'Dehydrated Fruits in Nepal',
+        'Kaju Cashew Nuts Nepal',
+        'Badam Almonds Nepal',
+        'Okhar Mountain Walnuts Nepal',
+        'Pista Pistachios Nepal',
+        'Anjeer Dry Figs Nepal',
+        'Kismis Raisins Nepal',
+        'Himalayan Makhana Fox Nuts',
+        'Superfood Powders Nepal',
+      ],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteConfig.url}/#founder`,
+      name: siteConfig.founder.name,
+      alternateName: siteConfig.founder.alternateNames,
+      jobTitle: siteConfig.founder.role,
+      description: siteConfig.founder.bio,
+      url: siteConfig.founder.profileUrl,
+      worksFor: {
+        '@id': `${siteConfig.url}/#organization`,
+      },
     },
     {
       '@type': 'WebSite',
       '@id': `${siteConfig.url}/#website`,
       url: siteConfig.url,
-      name: 'NaturesMud',
-      alternateName: ['NaturesMud Nepal', "Nature's Mud"],
+      name: 'NatureMud',
+      alternateName: [
+        "Nature's Mud",
+        'NaturesMud',
+        'NatureMud Nepal',
+        'Nature Mud',
+        'नेचर्स मड',
+        'naturesmud.com',
+        'naturesmud.shop',
+      ],
       description: siteConfig.description,
       inLanguage: 'en-NP',
       publisher: {
@@ -205,7 +247,8 @@ const jsonLd = {
     {
       '@type': ['OnlineStore', 'HealthFoodStore', 'LocalBusiness'],
       '@id': `${siteConfig.url}/#localbusiness`,
-      name: 'NaturesMud Nepal',
+      name: 'NatureMud Nepal',
+      alternateName: ['NatureMud', "Nature's Mud"],
       parentOrganization: {
         '@id': `${siteConfig.url}/#organization`,
       },
@@ -218,9 +261,10 @@ const jsonLd = {
       image: `${siteConfig.url}/products/naturesmud-all-products-100g.jpg`,
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: 27.6915,
-        longitude: 85.342,
+        latitude: 27.7182,
+        longitude: 85.2734,
       },
+      hasMap: siteConfig.social.googleBusinessProfile,
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
@@ -235,7 +279,7 @@ const jsonLd = {
       },
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Baneshwor',
+        streetAddress: 'Sitapaila, Nagarjun-4',
         addressLocality: 'Kathmandu',
         addressRegion: 'Bagmati Province',
         postalCode: '44600',
@@ -249,8 +293,28 @@ const jsonLd = {
       ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'NaturesMud Nepal Canonical Product Categories',
+        name: 'NaturesMud Nepal Canonical Product Categories & Dry Fruits Hubs',
         itemListElement: [
+          {
+            '@type': 'OfferCatalog',
+            name: 'Dry Fruits in Nepal Complete Guide',
+            url: `${siteConfig.url}/dry-fruits-in-nepal`,
+          },
+          {
+            '@type': 'OfferCatalog',
+            name: 'Dry Fruits Price in Nepal (2026 Master Rate Sheet)',
+            url: `${siteConfig.url}/dry-fruits-price-in-nepal`,
+          },
+          {
+            '@type': 'OfferCatalog',
+            name: 'Dry Fruits in Kathmandu (5 Outlets & 24h Delivery)',
+            url: `${siteConfig.url}/dry-fruits-in-kathmandu`,
+          },
+          {
+            '@type': 'OfferCatalog',
+            name: 'Dry Fruits Near Me (Kathmandu Valley Express)',
+            url: `${siteConfig.url}/dry-fruits-near-me-kathmandu`,
+          },
           {
             '@type': 'OfferCatalog',
             name: 'Pure Fruit & Vegetable Powders in Nepal',
@@ -273,7 +337,7 @@ const jsonLd = {
           },
           {
             '@type': 'OfferCatalog',
-            name: 'Cold-Pressed Coconut Oils & Rosemary in Nepal',
+            name: 'Cold-Pressed Extra Virgin Coconut Oil in Nepal',
             url: `${siteConfig.url}/category/oils`,
           },
           {
@@ -284,61 +348,6 @@ const jsonLd = {
         ],
       },
     },
-    {
-      '@type': 'ItemList',
-      '@id': `${siteConfig.url}/#featured-products`,
-      name: 'NaturesMud Pure Superfoods, Powders & Dehydrated Fruits Nepal',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Freeze Dried Avocado Powder',
-          url: `${siteConfig.url}/products/freeze-dried-avocado-powder`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Freeze Dried Strawberry Powder',
-          url: `${siteConfig.url}/products/strawberry-powder`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Banana Powder',
-          url: `${siteConfig.url}/products/banana-powder`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 4,
-          name: 'Moringa Leaf Powder',
-          url: `${siteConfig.url}/products/moringa-leaf-powder`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 5,
-          name: 'Sweet Potato Powder',
-          url: `${siteConfig.url}/products/sweet-potato-powder`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 6,
-          name: 'Dates Powder',
-          url: `${siteConfig.url}/products/dates-powder`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 7,
-          name: 'Dehydrated Mango',
-          url: `${siteConfig.url}/products/dehydrated-mango`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 8,
-          name: 'Pure Mountain Himalayan Shilajit Resin',
-          url: `${siteConfig.url}/products/pure-mountain-himalayan-shilajit-resin`,
-        },
-      ],
-    },
   ],
 };
 
@@ -346,6 +355,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <head>
+        <meta property="og:site_name" content="NatureMud" />
+        <meta name="application-name" content="NatureMud" />
+        <meta name="apple-mobile-web-app-title" content="NatureMud" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="icon" href="/icon-48x48.png" type="image/png" sizes="48x48" />

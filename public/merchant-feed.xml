@@ -2,17 +2,17 @@
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
     <title>NaturesMud Nepal — Official Google Merchant &amp; Product Feed</title>
-    <link>https://naturesmud.shop</link>
-    <description>Official first-party product feed for NaturesMud Nepal — 32 canonical single-ingredient dehydrated fruits, superfood powders, nuts, seeds, cold-pressed oils, and Himalayan salts.</description>
+    <link>https://naturesmud.com</link>
+    <description>Official first-party product feed for NaturesMud Nepal — 40 canonical single-ingredient dehydrated fruits, superfood powders, nuts, seeds, cold-pressed oils, and Himalayan salts.</description>
     <item>
       <g:id>NM-BANANA-POWDER</g:id>
       <title>Banana Powder</title>
       <description>Nature&apos;s Mud Pure Banana Powder is crafted from 100% naturally ripened and dehydrated bananas. Packed with natural potassium, dietary fiber, and essential vitamins. Zero added sugar, zero preservatives, zero artificial additives. Perfectly suited for baby porridge, weaning, morning smoothies, pancake batters, oatmeal, and quick healthy energy drinks.</description>
-      <link>https://naturesmud.shop/products/banana-powder</link>
-      <g:image_link>https://naturesmud.shop/products/banana-powder.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/banana-powder-ad-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/banana-powder-scene-1.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/banana-powder-scene-2.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/banana-powder</link>
+      <g:image_link>https://naturesmud.com/products/banana-powder.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/banana-powder-ad-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/banana-powder-scene-1.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/banana-powder-scene-2.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>650 NPR</g:price>
@@ -45,12 +45,12 @@
       <g:id>NM-MORINGA-LEAF-POWDER</g:id>
       <title>Moringa Leaf Powder</title>
       <description>Handpicked from shade-dried Himalayan Moringa oleifera leaves, NaturesMud Moringa Leaf Powder is a nutrient-dense whole-food green powder. Naturally contains plant amino acids, iron, calcium, and chlorophyll. 100% natural, gluten-free, and additive-free for daily smoothies, dal, and soups.</description>
-      <link>https://naturesmud.shop/products/moringa-leaf-powder</link>
-      <g:image_link>https://naturesmud.shop/products/moringa-leaf-powder.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/moringa-leaf-advertising-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/moringa-leaf-social-template-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/moringa-powder-leaves-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/moringa-powder-jar-2k.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/moringa-leaf-powder</link>
+      <g:image_link>https://naturesmud.com/products/moringa-leaf-powder.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/moringa-leaf-advertising-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/moringa-leaf-social-template-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/moringa-powder-leaves-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/moringa-powder-jar-2k.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>690 NPR</g:price>
@@ -83,10 +83,10 @@
       <g:id>NM-FREEZE-DRIED-AVOCADO-POWDER</g:id>
       <title>Freeze Dried Avocado Powder</title>
       <description>Proudly harvested and crafted in Nepal! Nature&apos;s Mud Freeze Dried Avocado Powder preserves the rich buttery texture and heart-healthy monounsaturated fats of fresh avocados. Processed with advanced gentle freeze-drying technology to preserve raw cellular nutrients, natural potassium, Vitamin E, and dietary fiber. 100% natural, no sugar, no preservatives.</description>
-      <link>https://naturesmud.shop/products/freeze-dried-avocado-powder</link>
-      <g:image_link>https://naturesmud.shop/products/avocado-powder-v2.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/avocado-powder-v2.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/images/lifestyle/avocado-powder-holding-jar.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/freeze-dried-avocado-powder</link>
+      <g:image_link>https://naturesmud.com/products/avocado-powder-v2.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/avocado-powder-v2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/lifestyle/avocado-powder-holding-jar.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>790 NPR</g:price>
@@ -119,10 +119,10 @@
       <g:id>NM-STRAWBERRY-POWDER</g:id>
       <title>Freeze Dried Strawberry Powder</title>
       <description>Indulge in the pure aroma and vibrant ruby color of whole Himalayan strawberries. Nature&apos;s Mud Freeze Dried Strawberry Powder delivers real fruit lasting goodness from ripe strawberries to protect natural polyphenols, Vitamin C, and luscious berry flavor. 100% natural, rich in nutrients, zero artificial color, zero synthetic flavor.</description>
-      <link>https://naturesmud.shop/products/strawberry-powder</link>
-      <g:image_link>https://naturesmud.shop/products/strawberry-powder-v2.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/strawberry-powder-v2.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/images/lifestyle/strawberry-powder-holding-jar.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/strawberry-powder</link>
+      <g:image_link>https://naturesmud.com/products/strawberry-powder-v2.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/strawberry-powder-v2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/lifestyle/strawberry-powder-holding-jar.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>1395 NPR</g:price>
@@ -155,12 +155,12 @@
       <g:id>NM-DRY-FIGS-ANJEER</g:id>
       <title>Dry Figs (Anjeer)</title>
       <description>NaturesMud Dry Figs (Anjeer) are hand-selected, plump, sun-dried whole figs with a chewy texture and natural fruit sweetness. Naturally rich in soluble fiber, iron, calcium, and potassium. 100% natural with 0% added sugar and 0% preservatives, packed in an airtight 200 GM glass jar.</description>
-      <link>https://naturesmud.shop/products/dry-figs-anjeer</link>
-      <g:image_link>https://naturesmud.shop/products/dry-figs-anjeer.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/dry-figs-advertisement-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/dry-figs-product-photo-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/dry-figs-flat-lay-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/dried-figs.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dry-figs-anjeer</link>
+      <g:image_link>https://naturesmud.com/products/dry-figs-anjeer.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/dry-figs-advertisement-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/dry-figs-product-photo-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/dry-figs-flat-lay-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/dried-figs.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>690 NPR</g:price>
@@ -193,10 +193,10 @@
       <g:id>NM-MAKHANA-FOX-NUTS</g:id>
       <title>Makhana (Fox Nuts)</title>
       <description>Premium Himalayan Fox Nuts (Makhana). A healthy, crunchy, and lightweight snack loaded with antioxidants, calcium, and protein. Enjoy guilt-free snacking with these beautifully puffed lotus seeds.</description>
-      <link>https://naturesmud.shop/products/makhana-fox-nuts</link>
-      <g:image_link>https://naturesmud.shop/products/nm-makhana-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/makhana-fox-nuts-surrounded-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/fox-nuts-jar-2k.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/makhana-fox-nuts</link>
+      <g:image_link>https://naturesmud.com/products/nm-makhana-jar.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/makhana-fox-nuts-surrounded-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/fox-nuts-jar-2k.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>390 NPR</g:price>
@@ -229,12 +229,12 @@
       <g:id>NM-DEHYDRATED-MANGO</g:id>
       <title>Dehydrated Mango</title>
       <description>Golden, intensely flavorful naturally dried mango slices sourced directly from the Tarai lowlands of Nepal. Gently dehydrated at low temperatures with 0 additives and 0 preservatives—pure tropical sweetness packed with Vitamins A &amp; C.</description>
-      <link>https://naturesmud.shop/products/dehydrated-mango</link>
-      <g:image_link>https://naturesmud.shop/products/nm-mango-pouch.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/nm-mango-prod.jpeg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/dehydrated-mango-poster.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/authentic-dehydrated-mango.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/mango.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dehydrated-mango</link>
+      <g:image_link>https://naturesmud.com/products/nm-mango-pouch.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/nm-mango-prod.jpeg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/dehydrated-mango-poster.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/authentic-dehydrated-mango.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/mango.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>595 NPR</g:price>
@@ -267,11 +267,11 @@
       <g:id>NM-DEHYDRATED-PINEAPPLE</g:id>
       <title>Dehydrated Pineapple</title>
       <description>Tangy-sweet pineapple slices harvested from sun-drenched terraced hills and slowly dehydrated. Naturally contains bromelain enzyme, vitamin C, and manganese for refreshing tropical nutrition.</description>
-      <link>https://naturesmud.shop/products/dehydrated-pineapple</link>
-      <g:image_link>https://naturesmud.shop/products/nm-pineapple-design.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/authentic-dehydrated-pineapple.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/dehydrated-pineapple.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/nm-pineapple-pouch.jpeg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dehydrated-pineapple</link>
+      <g:image_link>https://naturesmud.com/products/nm-pineapple-design.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/authentic-dehydrated-pineapple.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/dehydrated-pineapple.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/nm-pineapple-pouch.jpeg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>590 NPR</g:price>
@@ -304,12 +304,12 @@
       <g:id>NM-DEHYDRATED-APPLE</g:id>
       <title>Dehydrated Apple</title>
       <description>Crisp and naturally sweet dehydrated apple rings from high-altitude Himalayan orchards in Jumla and Mustang. Packed with soluble pectin fiber, quercetin, and polyphenols for cardiovascular health and gut digestion.</description>
-      <link>https://naturesmud.shop/products/dehydrated-apple</link>
-      <g:image_link>https://naturesmud.shop/products/nm-apple-pouch.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/nm-apple-design.jpeg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/dehydrated-apple-poster.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/authentic-dehydrated-apple.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/apple.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dehydrated-apple</link>
+      <g:image_link>https://naturesmud.com/products/nm-apple-pouch.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/nm-apple-design.jpeg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/dehydrated-apple-poster.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/authentic-dehydrated-apple.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/apple.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>510 NPR</g:price>
@@ -342,10 +342,10 @@
       <g:id>NM-DEHYDRATED-COCONUT-CHIPS</g:id>
       <title>Dehydrated Coconut Chips</title>
       <description>Gently dehydrated whole coconut flakes rich in medium-chain triglycerides (MCTs) and dietary fiber. A keto-friendly, crunchy whole-food snack that provides sustained cellular energy, aids digestion, and supports everyday vitality.</description>
-      <link>https://naturesmud.shop/products/dehydrated-coconut-chips</link>
-      <g:image_link>https://naturesmud.shop/products/dehydrated-coconut-chips.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/dehydrated-coconut-chips-100g.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/coconut-chips-pouch.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dehydrated-coconut-chips</link>
+      <g:image_link>https://naturesmud.com/products/dehydrated-coconut-chips.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/dehydrated-coconut-chips-100g.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/coconut-chips-pouch.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>475 NPR</g:price>
@@ -378,12 +378,12 @@
       <g:id>NM-DEHYDRATED-PAPAYA</g:id>
       <title>Dehydrated Papaya</title>
       <description>Chewy, naturally sweet papaya spears gently dehydrated below 42°C to preserve live digestive enzymes (papain), vitamin C, and fiber. 0 additives, 0 preservatives, and no artificial colors.</description>
-      <link>https://naturesmud.shop/products/dehydrated-papaya</link>
-      <g:image_link>https://naturesmud.shop/products/nm-papaya-flat.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/papaya-pouch-fruit-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/papaya-orange-bg-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/papaya-social-template-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/papaya-2.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dehydrated-papaya</link>
+      <g:image_link>https://naturesmud.com/products/nm-papaya-flat.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/papaya-pouch-fruit-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/papaya-orange-bg-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/papaya-social-template-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/papaya-2.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>450 NPR</g:price>
@@ -416,12 +416,12 @@
       <g:id>NM-DRIED-BLUEBERRIES</g:id>
       <title>Dried Blueberries</title>
       <description>Whole wild alpine berries harvested at high Himalayan altitudes. Naturally rich in dark-violet Anthocyanins to support screen-weary eyes, promote sharp mental focus, and deliver powerful antioxidant protection.</description>
-      <link>https://naturesmud.shop/products/dried-blueberries</link>
-      <g:image_link>https://naturesmud.shop/products/nm-blueberry-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/blueberries-flowers-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/blueberries-jar-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/blueberries-surrounded-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/nm-blueberry-purple.jpeg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dried-blueberries</link>
+      <g:image_link>https://naturesmud.com/products/nm-blueberry-jar-clean.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/blueberries-flowers-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/blueberries-jar-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/blueberries-surrounded-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/lifestyle/dried-blueberries-holding-jar-1.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>650 NPR</g:price>
@@ -454,12 +454,12 @@
       <g:id>NM-DRIED-CRANBERRIES</g:id>
       <title>Dried Cranberries</title>
       <description>Plump, ruby-red whole dried cranberries bursting with natural tart-sweet flavor and naturally occurring Proanthocyanidins (PACs), Vitamin C, and dietary fiber. Ideal for daily snacking, oatmeal, yogurt bowls, and baking.</description>
-      <link>https://naturesmud.shop/products/dried-cranberries</link>
-      <g:image_link>https://naturesmud.shop/products/nm-cranberry-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/cranberries-juice-splash-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/cranberries-roses-flat-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/cranberries-social-template-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/cranberries-jar-bg-2k.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dried-cranberries</link>
+      <g:image_link>https://naturesmud.com/products/nm-cranberry-jar.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/cranberries-juice-splash-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/cranberries-roses-flat-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/cranberries-social-template-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/cranberries-jar-bg-2k.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>415 NPR</g:price>
@@ -492,12 +492,12 @@
       <g:id>NM-DATES-POWDER</g:id>
       <title>Dates Powder</title>
       <description>100% pure dehydrated date powder made by slowly drying and micro-grinding whole premium dates. The healthiest, unrefined natural sweetener alternative to white table sugar for children, toddlers, and fitness enthusiasts. Loaded with natural potassium, magnesium, iron, and fiber without spiking blood sugar aggressively.</description>
-      <link>https://naturesmud.shop/products/dates-powder</link>
-      <g:image_link>https://naturesmud.shop/products/nm-dates-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/dates-powder-on-wood-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/dates-powder-roses-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/dates-powder-social-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/dates-powder-jar-2k.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/dates-powder</link>
+      <g:image_link>https://naturesmud.com/products/nm-dates-jar.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/dates-powder-on-wood-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/dates-powder-roses-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/dates-powder-social-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/dates-powder-jar-2k.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>400 NPR</g:price>
@@ -530,12 +530,12 @@
       <g:id>NM-BEETROOT-POWDER</g:id>
       <title>Beetroot Powder</title>
       <description>Cold-dehydrated and finely milled from 100% pure Nepali red beetroots (Beta vulgaris). Naturally rich in dietary nitrates, betalains, iron, potassium, and folate for pre-workout smoothies, juices, rotis, and everyday whole-food nutrition—with zero added sugar, zero preservatives, and zero artificial colors.</description>
-      <link>https://naturesmud.shop/products/beetroot-powder</link>
-      <g:image_link>https://naturesmud.shop/products/nm-beetroot-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/beetroot-powder-explosion-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/beetroot-powder-social-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/beetroot-powder-studio-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/beetroot-powder-flat-2k.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/beetroot-powder</link>
+      <g:image_link>https://naturesmud.com/products/beetroot-powder-100g.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/beetroot-glass-jar.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/beetroot-powder-explosion-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/beetroot-powder-social-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/beetroot-powder-studio-2k.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>430 NPR</g:price>
@@ -568,12 +568,12 @@
       <g:id>NM-HIMALAYAN-PINK-SALT</g:id>
       <title>Himalayan Pink Salt</title>
       <description>Unrefined ancient Himalayan pink rock salt crystallized over 250 million years ago. Packed with 84+ bioavailable ionic trace minerals including magnesium, calcium, and potassium with zero microplastics, chemical bleaches, or anti-caking agents.</description>
-      <link>https://naturesmud.shop/products/himalayan-pink-salt</link>
-      <g:image_link>https://naturesmud.shop/products/nm-pink-salt-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/pink-salt-crystals-roses-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/pink-salt-flat-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/client-authentic-label-1.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/pink-salt-crystals.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/himalayan-pink-salt</link>
+      <g:image_link>https://naturesmud.com/products/nm-pink-salt-jar.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/pink-salt-crystals-roses-200g-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/pink-salt-wooden-bowl-200g-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/pink-salt-200g-authentic.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/pink-salt-crystals.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>250 NPR</g:price>
@@ -606,10 +606,10 @@
       <g:id>NM-PURE-HIMALAYAN-BLACK-SALT-BIRE-NOON</g:id>
       <title>Himalayan Black Salt (Bire Noon)</title>
       <description>Authentic volcanic mineral-dense Himalayan Black Salt (Bire Noon / Kala Namak). Mined from ancient pristine salt veins, it is revered in Ayurvedic medicine for kindling digestive fire (Agni), relieving bloating, indigestion, and heartburn.</description>
-      <link>https://naturesmud.shop/products/pure-himalayan-black-salt-bire-noon</link>
-      <g:image_link>https://naturesmud.shop/products/himalayan-black-salt-digestive.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/client-authentic-label-2.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/black-salt.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/pure-himalayan-black-salt-bire-noon</link>
+      <g:image_link>https://naturesmud.com/products/black-salt-200g-digestive.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/black-salt-200g-authentic.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/black-salt-200g-poster.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>220 NPR</g:price>
@@ -642,12 +642,12 @@
       <g:id>NM-CHIA-SEEDS</g:id>
       <title>Chia Seeds</title>
       <description>Whole organic black chia seeds loaded with plant-based Omega-3 ALA, soluble fiber, calcium, and clean plant protein. Hydrophilic seeds that expand up to 10x in liquids to support steady hydration, weight balance, and gut motility.</description>
-      <link>https://naturesmud.shop/products/chia-seeds</link>
-      <g:image_link>https://naturesmud.shop/products/nm-chia-display.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/chia-seeds-flowers-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/chia-seeds-purple-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/chia-seeds-swirl-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/nm-chia-ad.jpeg</g:additional_image_link>
+      <link>https://naturesmud.com/products/chia-seeds</link>
+      <g:image_link>https://naturesmud.com/products/nm-chia-display.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/chia-seeds-flowers-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/chia-seeds-purple-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/chia-seeds-swirl-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/nm-chia-ad.jpeg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>495 NPR</g:price>
@@ -680,12 +680,12 @@
       <g:id>NM-PUMPKIN-SEEDS</g:id>
       <title>Pumpkin Seeds</title>
       <description>Raw unroasted dark-green pumpkin seed kernels (pepitas) packed in a 300 GM airtight container. A rich whole-food source of plant protein, natural zinc, magnesium, iron, and healthy fats for breakfast bowls, trail mix, and daily snacking.</description>
-      <link>https://naturesmud.shop/products/pumpkin-seeds</link>
-      <g:image_link>https://naturesmud.shop/products/pumpkin-seeds-product-shot.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/pumpkin-seeds.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/pumpkin-seeds-2.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/pumpkin-seeds-flat-lay-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/images/lifestyle/pumpkin-seeds-holding-jar-1.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/pumpkin-seeds</link>
+      <g:image_link>https://naturesmud.com/products/pumpkin-seeds-product-shot.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/pumpkin-seeds.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/pumpkin-seeds-2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/pumpkin-seeds-flat-lay-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/lifestyle/pumpkin-seeds-holding-jar-1.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>650 NPR</g:price>
@@ -718,12 +718,12 @@
       <g:id>NM-PREMIUM-CASHEWNUTS</g:id>
       <title>Raw Cashew Nuts</title>
       <description>Handpicked whole jumbo W240 grade cashew nuts, delightfully sweet, buttery, and crunch-packed. Rich in copper, magnesium, plant protein, and heart-healthy oleic acid for bone strength, energy metabolism, and cardiac wellness.</description>
-      <link>https://naturesmud.shop/products/premium-cashewnuts</link>
-      <g:image_link>https://naturesmud.shop/products/nm-cashew-new-jar.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/nm-cashew-jar2.jpeg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/authentic-cashewnuts-roasted.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/cashewnuts-roasted.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/images/lifestyle/cashews-holding-jar-1.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/premium-cashewnuts</link>
+      <g:image_link>https://naturesmud.com/products/nm-cashew-new-jar.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/nm-cashew-jar2.jpeg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/authentic-cashewnuts-roasted.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/cashewnuts-roasted.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/lifestyle/cashews-holding-jar-1.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>750 NPR</g:price>
@@ -756,12 +756,12 @@
       <g:id>NM-ROASTED-CASHEWNUTS</g:id>
       <title>Roasted Cashew Nuts</title>
       <description>Artisan slow-roasted golden cashew nuts roasted without added oils or synthetic flavor enhancers. Delicate toasty aroma with an irresistible crisp snap, delivering pure wholesome nut satisfaction.</description>
-      <link>https://naturesmud.shop/products/roasted-cashewnuts</link>
-      <g:image_link>https://naturesmud.shop/products/nm-roasted-cashew-new.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/cashews-cream-bg-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/cashews-tropical-leaves-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/nm-cashew-jar2.jpeg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/authentic-cashewnuts-roasted.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/roasted-cashewnuts</link>
+      <g:image_link>https://naturesmud.com/products/nm-roasted-cashew-new.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/cashews-cream-bg-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/cashews-tropical-leaves-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/nm-cashew-jar2.jpeg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/authentic-cashewnuts-roasted.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>750 NPR</g:price>
@@ -794,10 +794,10 @@
       <g:id>NM-ROASTED-ALMONDS</g:id>
       <title>Roasted Almonds</title>
       <description>Crispy slow-roasted mountain almonds sealed in a glass jar for maximum crunch and flavor. Exceptionally rich in Vitamin E, plant protein, dietary fiber, and heart-protective monounsaturated fatty acids.</description>
-      <link>https://naturesmud.shop/products/roasted-almonds</link>
-      <g:image_link>https://naturesmud.shop/products/roasted-almonds-v2.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/roasted-almonds-v2.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/images/lifestyle/raw-almonds-holding-jar.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/roasted-almonds</link>
+      <g:image_link>https://naturesmud.com/products/roasted-almonds-v2.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/roasted-almonds-v2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/lifestyle/raw-almonds-holding-jar.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>750 NPR</g:price>
@@ -830,10 +830,10 @@
       <g:id>NM-RAW-HIMALAYAN-ALMONDS</g:id>
       <title>Raw Almonds</title>
       <description>Unpasteurized, premium raw almonds harvested from pristine mountain orchards. Ideal for soaking overnight (badam pani) to activate live digestive enzymes, making fresh almond milk, and fueling daily cognitive memory.</description>
-      <link>https://naturesmud.shop/products/raw-himalayan-almonds</link>
-      <g:image_link>https://naturesmud.shop/products/nm-almond-jar-v2.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/nm-almond-jar-v2.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/images/lifestyle/raw-almonds-holding-jar.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/raw-himalayan-almonds</link>
+      <g:image_link>https://naturesmud.com/products/nm-almond-jar-v2.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/nm-almond-jar-v2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/lifestyle/raw-almonds-holding-jar.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>750 NPR</g:price>
@@ -866,9 +866,9 @@
       <g:id>NM-SUPERFOOD-TRAIL-MIX</g:id>
       <title>Superfood Trail Mix (Nuts &amp; Seeds)</title>
       <description>The ultimate energy blend of premium whole cashews, mountain almonds, raw pumpkin seeds, black chia seeds, dried cranberries, and wild blueberries. Crafted for high-altitude trekking endurance, gym workouts, and clean afternoon focus.</description>
-      <link>https://naturesmud.shop/products/superfood-trail-mix</link>
-      <g:image_link>https://naturesmud.shop/products/superfood-mix.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/superfood-mix-2.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/superfood-trail-mix</link>
+      <g:image_link>https://naturesmud.com/products/superfood-mix.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/superfood-mix-2.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>690 NPR</g:price>
@@ -901,10 +901,10 @@
       <g:id>NM-MACADAMIA-NUTS</g:id>
       <title>Macadamia Nuts</title>
       <description>Velvety, rich whole macadamia kernels loaded with monounsaturated palmitoleic acid (Omega-7) and flavonoids for wholesome daily nutrition and culinary richness. The queen of gourmet nuts with a melt-in-the-mouth texture.</description>
-      <link>https://naturesmud.shop/products/macadamia-nuts</link>
-      <g:image_link>https://naturesmud.shop/products/macadamia.jpg</g:image_link>
+      <link>https://naturesmud.com/products/macadamia-nuts</link>
+      <g:image_link>https://naturesmud.com/products/macadamia.jpg</g:image_link>
       <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>1100 NPR</g:price>
       <g:brand>NaturesMud</g:brand>
       <g:mpn>NM-184</g:mpn>
@@ -935,9 +935,9 @@
       <g:id>NM-VIRGIN-COCONUT-OIL-500ML</g:id>
       <title>Extra Virgin Coconut Oil (500ml)</title>
       <description>Centrifuged and cold-pressed from fresh organic coconut milk without heat, bleach, or chemical deodorizers. Rich in 50%+ Lauric Acid for immune defense, clean cooking, baby body massage, and lustrous hair revitalization.</description>
-      <link>https://naturesmud.shop/products/virgin-coconut-oil-500ml</link>
-      <g:image_link>https://naturesmud.shop/products/coconut-oil.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/coconut-oil-product.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/virgin-coconut-oil-500ml</link>
+      <g:image_link>https://naturesmud.com/products/coconut-oil.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/coconut-oil-product.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>1750 NPR</g:price>
@@ -970,9 +970,9 @@
       <g:id>NM-VIRGIN-COCONUT-OIL-180ML</g:id>
       <title>Extra Virgin Coconut Oil (180ml)</title>
       <description>Compact handy glass jar of 100% raw cold-pressed extra virgin coconut oil. Perfectly sized for daily facial skincare, Ayurvedic morning oil pulling, desk moisturizer, travel, and infant skin nourishing.</description>
-      <link>https://naturesmud.shop/products/virgin-coconut-oil-180ml</link>
-      <g:image_link>https://naturesmud.shop/products/coconut-oil.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/coconut-oil-product.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/virgin-coconut-oil-180ml</link>
+      <g:image_link>https://naturesmud.com/products/daraz/coconut-oil-180ml-white-hero.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/daraz/coconut-oil-180ml-ingredients.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>650 NPR</g:price>
@@ -1005,12 +1005,12 @@
       <g:id>NM-CARROT-POWDER</g:id>
       <title>Carrot Powder</title>
       <description>Sun-dried and gently milled organic carrots harvested from fertile mid-hill farms of Nepal. Packed with beta-carotene (pro-vitamin A), lutein, and dietary fiber to protect eyes, support cell regeneration, and enhance everyday cooking with a mild natural sweetness.</description>
-      <link>https://naturesmud.shop/products/carrot-powder</link>
-      <g:image_link>https://naturesmud.shop/products/nm-carrot-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/carrot-powder-explosion-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/carrot-benefits-poster.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/carrot-powder-eye-health.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/carrot-powder-marble.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/carrot-powder</link>
+      <g:image_link>https://naturesmud.com/products/nm-carrot-jar.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/carrot-powder-explosion-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/carrot-benefits-poster.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/carrot-powder-eye-health.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/carrot-powder-marble.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>490 NPR</g:price>
@@ -1043,12 +1043,12 @@
       <g:id>NM-SWEET-POTATO-POWDER</g:id>
       <title>Sweet Potato Powder</title>
       <description>100% pure organic dehydrated sweet potato powder milled from farm-fresh Nepali sweet potatoes. A nutrient-dense complex carbohydrate powerhouse packed with Vitamin A (beta-carotene), fiber, potassium, and minerals. Perfect for infant weaning porridge, baby cereals, pre-workout energy shakes, pancakes, and healthy baking with pure single-ingredient Himalayan goodness.</description>
-      <link>https://naturesmud.shop/products/sweet-potato-powder</link>
-      <g:image_link>https://naturesmud.shop/products/nm-sweet-potato-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/sweet-potato-jar-display.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/sweet-potato-product-poster.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/sweet-potato-creation-process.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/sweet-potato-powder-100g.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/sweet-potato-powder</link>
+      <g:image_link>https://naturesmud.com/products/nm-sweet-potato-jar.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/sweet-potato-jar-display.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/sweet-potato-product-poster.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/sweet-potato-creation-process.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/sweet-potato-powder-100g.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>510 NPR</g:price>
@@ -1081,11 +1081,11 @@
       <g:id>NM-PURE-MOUNTAIN-HIMALAYAN-SHILAJIT-RESIN</g:id>
       <title>Pure Himalayan Shilajit Resin</title>
       <description>100% pure Himalayan Shilajit resin harvested from high-altitude Himalayan rock crevices in Nepal and purified using traditional hot spring water filtration and sun-drying. Naturally contains fulvic compounds, humic substances, and trace rock minerals traditionally dissolved in warm water or milk.</description>
-      <link>https://naturesmud.shop/products/pure-mountain-himalayan-shilajit-resin</link>
-      <g:image_link>https://naturesmud.shop/products/nm-shilajit-jar.jpeg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/shilajit.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/pure-mountain-himalayan-shilajit-resin</link>
+      <g:image_link>https://naturesmud.com/products/nm-shilajit-jar.jpeg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/shilajit.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>1995 NPR</g:price>
       <g:brand>NaturesMud</g:brand>
       <g:mpn>NM-40</g:mpn>
@@ -1116,8 +1116,8 @@
       <g:id>NM-FLAX-SEEDS</g:id>
       <title>Flax Seeds (Alash)</title>
       <description>Whole raw brown Himalayan flax seeds (Alash / आलस) naturally rich in plant-based Omega-3 alpha-linolenic acid (ALA), dietary lignans, and soluble &amp; insoluble prebiotic fiber. Ideal for roasting and grinding into traditional Nepali Alash ko Chhop, stirring into morning oatmeal, smoothies, roti dough, and supporting healthy digestion and heart wellness.</description>
-      <link>https://naturesmud.shop/products/flax-seeds</link>
-      <g:image_link>https://naturesmud.shop/products/flax-seeds.jpg</g:image_link>
+      <link>https://naturesmud.com/products/flax-seeds</link>
+      <g:image_link>https://naturesmud.com/products/flax-seeds.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>570 NPR</g:price>
@@ -1150,12 +1150,12 @@
       <g:id>NM-PREMIUM-PISTACHIO-ROASTED-SALTED</g:id>
       <title>Premium Pistachio Roasted &amp; Salted</title>
       <description>Handpicked premium Afghan &amp; Himalayan pistachios, slow-roasted to a perfect golden crunch and lightly seasoned with pure Himalayan pink salt. Naturally rich in Vitamin B6, potassium, antioxidants, and heart-healthy monounsaturated fats. Each kernel is carefully shelled-open for freshness and packed in an airtight glass jar to preserve crispness.</description>
-      <link>https://naturesmud.shop/products/premium-pistachio-roasted-salted</link>
-      <g:image_link>https://naturesmud.shop/products/nm-pistachio-jar.jpg</g:image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/pistachios.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/pistachios-product-photo-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/pistachios-jar-display-2k.jpg</g:additional_image_link>
-      <g:additional_image_link>https://naturesmud.shop/products/posters/pistachios-exploding-2k.jpg</g:additional_image_link>
+      <link>https://naturesmud.com/products/premium-pistachio-roasted-salted</link>
+      <g:image_link>https://naturesmud.com/products/nm-pistachio-jar.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/pistachios.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/pistachios-product-photo-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/pistachios-jar-display-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/pistachios-exploding-2k.jpg</g:additional_image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>895 NPR</g:price>
@@ -1171,6 +1171,292 @@
       <g:custom_label_1>200 GM</g:custom_label_1>
       <g:custom_label_2>Glass Jar</g:custom_label_2>
       <g:shipping_weight>200g</g:shipping_weight>
+      <g:return_policy_label>7_day_return</g:return_policy_label>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:region>Bagmati</g:region>
+        <g:service>Kathmandu Valley Express Delivery (24 Hours)</g:service>
+        <g:price>100.00 NPR</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:service>All-Nepal Courier Delivery (2-5 Days)</g:service>
+        <g:price>150.00 NPR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>NM-DRIED-PRUNES</g:id>
+      <title>Premium Dried Prunes</title>
+      <description>Nature&apos;s Mud Premium Dried Prunes are naturally sweet, succulent, and rich in dietary fiber, potassium, and sorbitol. Known worldwide as the #1 natural whole-food solution for smooth digestion and relieving constipation. 100% naturally pitted, zero added sugar, zero artificial preservatives. Perfect as an everyday digestive snack, porridge topper, baking fruit, or gentle baby weaning puree.</description>
+      <link>https://naturesmud.com/products/dried-prunes</link>
+      <g:image_link>https://naturesmud.com/products/dried-prunes.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>495 NPR</g:price>
+      <g:brand>NaturesMud</g:brand>
+      <g:mpn>NM-186</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:unit_pricing_measure>100g</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100g</g:unit_pricing_base_measure>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:fb_product_category>food &amp; beverages &gt; food</g:fb_product_category>
+      <g:product_type>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Dried Fruits</g:product_type>
+      <g:custom_label_0>dried-fruits</g:custom_label_0>
+      <g:custom_label_1>100 GM</g:custom_label_1>
+      <g:custom_label_2>Glass Jar</g:custom_label_2>
+      <g:shipping_weight>100g</g:shipping_weight>
+      <g:return_policy_label>7_day_return</g:return_policy_label>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:region>Bagmati</g:region>
+        <g:service>Kathmandu Valley Express Delivery (24 Hours)</g:service>
+        <g:price>100.00 NPR</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:service>All-Nepal Courier Delivery (2-5 Days)</g:service>
+        <g:price>150.00 NPR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>NM-AMLA-POWDER</g:id>
+      <title>Premium Amla Powder</title>
+      <description>Nature&apos;s Mud Premium Amla Powder is milled from 100% wild Himalayan Indian Gooseberries (Phyllanthus emblica). Revered in Ayurveda as the ultimate Rasayana (rejuvenator), amla is nature&apos;s richest whole-food source of bioactive Vitamin C, tannins, and bioflavonoids. 100% pure fruit pulp, zero added sugar, zero chemicals. Supports powerful daily immune defense, glowing skin, lustrous hair growth, balanced digestion, and enhances iron absorption.</description>
+      <link>https://naturesmud.com/products/amla-powder</link>
+      <g:image_link>https://naturesmud.com/products/amla-powder.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>495 NPR</g:price>
+      <g:brand>NaturesMud</g:brand>
+      <g:mpn>NM-187</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:unit_pricing_measure>100g</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100g</g:unit_pricing_base_measure>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:fb_product_category>food &amp; beverages &gt; food</g:fb_product_category>
+      <g:product_type>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Powders</g:product_type>
+      <g:custom_label_0>powders</g:custom_label_0>
+      <g:custom_label_1>100 GM</g:custom_label_1>
+      <g:custom_label_2>Glass Jar</g:custom_label_2>
+      <g:shipping_weight>100g</g:shipping_weight>
+      <g:return_policy_label>7_day_return</g:return_policy_label>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:region>Bagmati</g:region>
+        <g:service>Kathmandu Valley Express Delivery (24 Hours)</g:service>
+        <g:price>100.00 NPR</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:service>All-Nepal Courier Delivery (2-5 Days)</g:service>
+        <g:price>150.00 NPR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>NM-KIWI-CHIPS</g:id>
+      <title>Kiwi Chips</title>
+      <description>Nature&apos;s Mud Premium Dehydrated Kiwi Chips are crafted from 100% sun-ripened Himalayan and hillside kiwifruit slices, gently low-temperature dehydrated below 45°C to lock in tangy-sweet flavor, natural Vitamin C, dietary fiber, and active actinidin digestive enzymes. Zero added cane sugar syrup, zero sulphur dioxide (E220), and zero artificial food dye. Ideal for kids&apos; school tiffins, gym electrolyte snacking, expectant mothers&apos; citrus cravings, and lightweight Himalayan trail fuel.</description>
+      <link>https://naturesmud.com/products/kiwi-chips</link>
+      <g:image_link>https://naturesmud.com/products/kiwi-chips.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/kiwi-chips-mountain-snack-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/recipes/kiwi-chips-tiffin-crunch.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/products/kiwi-chips-detail-2k.jpg</g:additional_image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>550 NPR</g:price>
+      <g:brand>NaturesMud</g:brand>
+      <g:mpn>NM-188</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:unit_pricing_measure>100g</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100g</g:unit_pricing_base_measure>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:fb_product_category>food &amp; beverages &gt; food</g:fb_product_category>
+      <g:product_type>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Dried Fruits</g:product_type>
+      <g:custom_label_0>dried-fruits</g:custom_label_0>
+      <g:custom_label_1>100 GM</g:custom_label_1>
+      <g:custom_label_2>Standup Ziplock Pouch</g:custom_label_2>
+      <g:shipping_weight>100g</g:shipping_weight>
+      <g:return_policy_label>7_day_return</g:return_policy_label>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:region>Bagmati</g:region>
+        <g:service>Kathmandu Valley Express Delivery (24 Hours)</g:service>
+        <g:price>100.00 NPR</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:service>All-Nepal Courier Delivery (2-5 Days)</g:service>
+        <g:price>150.00 NPR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>NM-PUMPKIN-POWDER</g:id>
+      <title>Pumpkin Powder</title>
+      <description>Proud Product of Nepal! Nature&apos;s Mud Pure Pumpkin Powder is crafted from 100% ripe Nepali golden pumpkins (Farsi), gently low-temperature dehydrated and finely cold-milled into a velvety nutrient-dense powder. Rich in natural beta-carotene (Provitamin A), potassium, and gentle digestive fiber with zero added sugar, zero salt, and zero preservatives. Ideal for 6+ month baby weaning lito &amp; jaulo (as advised by your pediatrician), postpartum mothers&apos; soups, gym protein pancakes, and warm pumpkin spice lattes.</description>
+      <link>https://naturesmud.com/products/pumpkin-powder</link>
+      <g:image_link>https://naturesmud.com/products/pumpkin-powder.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/products/posters/pumpkin-powder-baby-kitchen-2k.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/combos/baby-superfood-lineup.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/recipes/oatmeal-bowl-daily-routine.jpg</g:additional_image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>450 NPR</g:price>
+      <g:brand>NaturesMud</g:brand>
+      <g:mpn>NM-189</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:unit_pricing_measure>100g</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100g</g:unit_pricing_base_measure>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:fb_product_category>food &amp; beverages &gt; food</g:fb_product_category>
+      <g:product_type>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Powders</g:product_type>
+      <g:custom_label_0>powders</g:custom_label_0>
+      <g:custom_label_1>100 GM</g:custom_label_1>
+      <g:custom_label_2>Glass Jar</g:custom_label_2>
+      <g:shipping_weight>100g</g:shipping_weight>
+      <g:return_policy_label>7_day_return</g:return_policy_label>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:region>Bagmati</g:region>
+        <g:service>Kathmandu Valley Express Delivery (24 Hours)</g:service>
+        <g:price>100.00 NPR</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:service>All-Nepal Courier Delivery (2-5 Days)</g:service>
+        <g:price>150.00 NPR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>NM-ABC-POWDER</g:id>
+      <title>ABC Powder</title>
+      <description>Nature&apos;s Mud Pure ABC Powder unites the classic Apple, Beetroot, and Carrot miracle blend into one effortless 90 GM Glass Jar. Cold-dehydrated below 45°C and micro-milled from whole crisp apples, vibrant red beetroots, and beta-carotene carrots with zero added sugar, zero preservatives, and zero artificial food dyes. Enjoy an instant ruby-red ABC morning elixir in 30 seconds for gym pre-workout nitric oxide stamina, radiant skin glow, maternal iron-pairing nutrition, and picky-eater kids&apos; pancakes and rotis.</description>
+      <link>https://naturesmud.com/products/abc-powder</link>
+      <g:image_link>https://naturesmud.com/products/abc-powder.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/images/blog/himalayan-beetroot-nitric-oxide-stamina.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/recipes/beetroot-smoothie-bowl.jpg</g:additional_image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>795 NPR</g:price>
+      <g:brand>NaturesMud</g:brand>
+      <g:mpn>NM-190</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:unit_pricing_measure>90g</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100g</g:unit_pricing_base_measure>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:fb_product_category>food &amp; beverages &gt; food</g:fb_product_category>
+      <g:product_type>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Powders</g:product_type>
+      <g:custom_label_0>powders</g:custom_label_0>
+      <g:custom_label_1>90 GM</g:custom_label_1>
+      <g:custom_label_2>Glass Jar</g:custom_label_2>
+      <g:shipping_weight>90g</g:shipping_weight>
+      <g:return_policy_label>7_day_return</g:return_policy_label>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:region>Bagmati</g:region>
+        <g:service>Kathmandu Valley Express Delivery (24 Hours)</g:service>
+        <g:price>100.00 NPR</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:service>All-Nepal Courier Delivery (2-5 Days)</g:service>
+        <g:price>150.00 NPR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>NM-DRIED-MIX-BERRIES</g:id>
+      <title>Dried Mix Berries</title>
+      <description>Nature&apos;s Mud Premium Dried Mix Berries brings together a colorful artisan blend of gently dehydrated strawberries, blueberries, raspberries, blackberries, and cranberries inside one reusable 100 GM Glass Jar. Slow low-temperature dehydration below 45°C locks in natural berry flavor, vibrant polyphenols, Vitamin C, anthocyanins, and dietary fiber with zero sulphites and zero artificial preservatives. Enjoy straight as a natural fruit snack or sprinkle over morning dahi, chia pudding, oatmeal, kids&apos; tiffins, and post-workout smoothies.</description>
+      <link>https://naturesmud.com/products/dried-mix-berries</link>
+      <g:image_link>https://naturesmud.com/products/dried-mix-berries-clean.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/images/recipes/cranberries-yogurt-splash.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/recipes/sprinkling-cranberries-yogurt.jpg</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/images/blog/diabetes-low-gi-berries-avocado-almonds.jpg</g:additional_image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>650 NPR</g:price>
+      <g:brand>NaturesMud</g:brand>
+      <g:mpn>NM-191</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:unit_pricing_measure>100g</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100g</g:unit_pricing_base_measure>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:fb_product_category>food &amp; beverages &gt; food</g:fb_product_category>
+      <g:product_type>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Dried Fruits</g:product_type>
+      <g:custom_label_0>dried-fruits</g:custom_label_0>
+      <g:custom_label_1>100 GM</g:custom_label_1>
+      <g:custom_label_2>Glass Jar</g:custom_label_2>
+      <g:shipping_weight>100g</g:shipping_weight>
+      <g:return_policy_label>7_day_return</g:return_policy_label>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:region>Bagmati</g:region>
+        <g:service>Kathmandu Valley Express Delivery (24 Hours)</g:service>
+        <g:price>100.00 NPR</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:service>All-Nepal Courier Delivery (2-5 Days)</g:service>
+        <g:price>150.00 NPR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>NM-ROASTED-MAKHANA-POWDER-200GM</g:id>
+      <title>Roasted Makhana Powder 200gm</title>
+      <description>Naturesmud Premium Roasted Makhana Powder (200 GM Jar) brings the goodness of traditional Mithila makhana (fox nuts / lotus seeds) in a convenient, finely ground form. Gently roasted to enhance its mild, pleasant flavour and aroma, then milled into a smooth naturally gluten-free flour with 100% pure roasted makhana, no added sugar, and no preservatives. Versatile for everyday porridge, smoothies, kheer, halwa, pancakes, cookies, and thickening soups or gravies.</description>
+      <link>https://naturesmud.com/products/roasted-makhana-powder-200gm</link>
+      <g:image_link>https://naturesmud.com/products/roasted-makhana-powder.jpg</g:image_link>
+      <g:additional_image_link>https://naturesmud.com/uploads/NaturesmudMakhanaPowder_PureNa-1797867844933-7632o.png</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/uploads/MakhanaPowderJarinNature-Inspi-1797867846887-tnp33.png</g:additional_image_link>
+      <g:additional_image_link>https://naturesmud.com/uploads/NaturesmudMakhanaPowderUses-1797867848567-4gg7q.png</g:additional_image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>950 NPR</g:price>
+      <g:brand>NaturesMud</g:brand>
+      <g:mpn>NM-198</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:unit_pricing_measure>200g</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100g</g:unit_pricing_base_measure>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:fb_product_category>food &amp; beverages &gt; food</g:fb_product_category>
+      <g:product_type>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Powders</g:product_type>
+      <g:custom_label_0>powders</g:custom_label_0>
+      <g:custom_label_1>200 GM</g:custom_label_1>
+      <g:custom_label_2>Airtight Clear Jar</g:custom_label_2>
+      <g:shipping_weight>200g</g:shipping_weight>
+      <g:return_policy_label>7_day_return</g:return_policy_label>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:region>Bagmati</g:region>
+        <g:service>Kathmandu Valley Express Delivery (24 Hours)</g:service>
+        <g:price>100.00 NPR</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NP</g:country>
+        <g:service>All-Nepal Courier Delivery (2-5 Days)</g:service>
+        <g:price>150.00 NPR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>NM-NUTS-AND-SEEDS-POWDER</g:id>
+      <title>Nuts &amp; Seeds Powder</title>
+      <description>Naturesmud Nuts &amp; Seeds Powder (100 GM Glass Jar) is a wholesome plant-based blend made from 8 nutritious ingredients: Kajoo (Cashews), Badam (Almonds), Makhana (Fox Nuts), Pista (Pistachios), Pumpkin Seeds, Sunflower Seeds, Chia Seeds, and Flax Seeds. Finely milled with zero added sugar and zero preservatives to support natural energy, brain health, strong bones, and daily immunity as part of a balanced diet.</description>
+      <link>https://naturesmud.com/products/nuts-and-seeds-powder</link>
+      <g:image_link>https://naturesmud.com/products/nuts-and-seeds-powder.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>650 NPR</g:price>
+      <g:brand>NaturesMud</g:brand>
+      <g:mpn>NM-199</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:unit_pricing_measure>100g</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100g</g:unit_pricing_base_measure>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:fb_product_category>food &amp; beverages &gt; food</g:fb_product_category>
+      <g:product_type>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Powders</g:product_type>
+      <g:custom_label_0>powders</g:custom_label_0>
+      <g:custom_label_1>100 GM</g:custom_label_1>
+      <g:custom_label_2>Glass Jar</g:custom_label_2>
+      <g:shipping_weight>100g</g:shipping_weight>
       <g:return_policy_label>7_day_return</g:return_policy_label>
       <g:shipping>
         <g:country>NP</g:country>

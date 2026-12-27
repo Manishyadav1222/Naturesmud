@@ -27,7 +27,6 @@ import {
 import { initialFestivalOffers, FestivalOffer, getActiveCampaignOffers } from '@/lib/data/offers';
 import { useCartStore } from '@/lib/store/cart-store';
 import FeaturesStrip from '@/components/FeaturesStrip';
-import DashainOfferShowcaseSection from '@/components/DashainOfferShowcaseSection';
 import { ProductCard } from '@/components/ProductCard';
 import { products as staticProducts, normalizeProduct } from '@/lib/data/products';
 import { Product } from '@/lib/types';
@@ -47,12 +46,12 @@ export default function FestivalOffersPage() {
   useEffect(() => {
     async function fetchOffers() {
       try {
-        const res = await fetch('/api/admin/marketing/offers');
+        const res = await fetch(`/api/admin/marketing/offers?_t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const json = await res.json();
-          if (json.data && Array.isArray(json.data) && json.data.length > 0) {
+          if (json.data && Array.isArray(json.data)) {
             const activeOnly = getActiveCampaignOffers(json.data);
-            if (activeOnly.length > 0) setOffers(activeOnly);
+            setOffers(activeOnly);
           }
         }
       } catch {
@@ -65,7 +64,7 @@ export default function FestivalOffersPage() {
   useEffect(() => {
     async function fetchDynamicProducts() {
       try {
-        const res = await fetch('/api/products?limit=100');
+        const res = await fetch(`/api/products?limit=200&_t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const json = await res.json();
           const prods = json.data || json.products || (Array.isArray(json) ? json : null);
@@ -95,8 +94,8 @@ export default function FestivalOffersPage() {
         price: offer.offerPrice,
         compareAtPrice: offer.originalPrice,
         image: offer.items[0]?.image || '/products/superfood-mix.jpg',
-        weight: 'Festival Bundle',
-        category: offer.categoryLabel || 'Festival Combo',
+        weight: '3-Product Value Bundle',
+        category: offer.categoryLabel || 'Value Combo',
       },
       1
     );
@@ -114,8 +113,8 @@ export default function FestivalOffersPage() {
         price: offer.offerPrice,
         compareAtPrice: offer.originalPrice,
         image: offer.items[0]?.image || '/products/superfood-mix.jpg',
-        weight: 'Festival Bundle',
-        category: offer.categoryLabel || 'Festival Combo',
+        weight: '3-Product Value Bundle',
+        category: offer.categoryLabel || 'Value Combo',
       },
       1
     );
@@ -125,15 +124,62 @@ export default function FestivalOffersPage() {
 
   const filteredOffers = offers.filter((o) => {
     if (activeCategory === 'ALL') return true;
-    if (activeCategory === 'FESTIVAL') return o.isFestival;
     return o.categoryLabel?.toLowerCase() === activeCategory.toLowerCase();
   });
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#2B2B2B] flex flex-col font-sans">
       <main className="flex-1">
-        {/* 🎉 Grand Dashain Offer Showcase with Poster, Glowing Text, 3 Tiers & All Products */}
-        <DashainOfferShowcaseSection products={soloProducts} defaultShowAll={true} />
+        <section className="bg-gradient-to-br from-[#F4EFE4] via-[#FAF7F2] to-[#EFE8D8] border-b border-[#88A158]/20 py-10 sm:py-12 px-4">
+          <div className="max-w-5xl mx-auto text-center">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#4F6837]/10 text-[#4F6837] text-xs font-bold tracking-wider uppercase mb-3">
+              Active Storewide Offers · Updated
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-[#143025] tracking-tight leading-tight">
+              Free Delivery &amp; Himalayan Pink Salt Offers
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-[#5C6658] max-w-2xl mx-auto">
+              Enjoy Free Delivery across Nepal on orders over Rs. 3,000 and a complimentary 200 GM Himalayan Pink Salt jar (worth Rs. 250) on orders over Rs. 5,000+, dispatched fresh from Sitapaila, Kathmandu.
+            </p>
+
+            {/* 2 Active Storewide Offers Highlight Cards */}
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto">
+              <div className="rounded-2xl bg-white border-2 border-emerald-500/30 p-5 shadow-sm flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <Truck className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider mb-1">
+                    Offer 1 · Orders Over Rs. 3,000
+                  </span>
+                  <h2 className="font-heading font-extrabold text-lg text-[#143025]">
+                    Free Delivery Across Nepal
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#5C6658] mt-1">
+                    Automatically unlocked at checkout for Kathmandu Valley &amp; all 77 districts of Nepal when your cart reaches Rs. 3,000+.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-white border-2 border-rose-400/40 p-5 shadow-sm flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                  <Gift className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider mb-1">
+                    Offer 2 · Orders Over Rs. 5,000+
+                  </span>
+                  <h2 className="font-heading font-extrabold text-lg text-[#143025]">
+                    Free Himalayan Pink Salt (200 GM)
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#5C6658] mt-1">
+                    Get Free Delivery PLUS a complimentary 200 GM jar of pure Himalayan Pink Salt (worth Rs. 250) automatically added to your order!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* 4 Core Animated Trust Features Strip */}
         <FeaturesStrip className="my-0 shadow-xs" />
@@ -190,17 +236,7 @@ export default function FestivalOffersPage() {
                   : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
               }`}
             >
-              🌟 All Special Combos ({offers.length})
-            </button>
-            <button
-              onClick={() => setActiveCategory('FESTIVAL')}
-              className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
-                activeCategory === 'FESTIVAL'
-                  ? 'bg-[#2D5A27] text-white shadow-md'
-                  : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
-              }`}
-            >
-              🇳🇵 Festival Dhamaka Deals
+              🌟 All Value Combos ({offers.length})
             </button>
             {Array.from(new Set(offers.map((o) => o.categoryLabel).filter(Boolean))).map((cat) => (
               <button

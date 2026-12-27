@@ -1,42 +1,42 @@
 {
-  "generatedAt": "2026-10-13T11:08:32.884Z",
+  "generatedAt": "2026-12-27T01:49:39.564Z",
   "phase": "Phase 9 — Measure (Search Console, Bing Webmaster, GA4 Ecommerce, Microsoft Clarity, 60-Query Rank Sheet, 25-Prompt AI Tracker, 30/60/90-Day Targets)",
-  "canonicalDomain": "https://naturesmud.shop",
+  "canonicalDomain": "https://naturesmud.com",
   "webmasterAndFeedSubmissions": {
     "googleSearchConsole": {
-      "propertyType": "Domain Property (naturesmud.shop) + URL Prefix (https://naturesmud.shop/)",
+      "propertyType": "Domain Property (naturesmud.com) + URL Prefix (https://naturesmud.com/)",
       "verificationMethod": "DNS TXT record or NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION meta tag in app/layout.tsx",
-      "sitemapToSubmit": "https://naturesmud.shop/sitemap.xml",
+      "sitemapToSubmit": "https://naturesmud.com/sitemap.xml",
       "sitemapUrlCount": 99,
       "priorityInspectionUrls": [
-        "https://naturesmud.shop/",
-        "https://naturesmud.shop/products",
-        "https://naturesmud.shop/category/powders",
-        "https://naturesmud.shop/category/dried-fruits",
-        "https://naturesmud.shop/category/nuts",
-        "https://naturesmud.shop/category/seeds",
-        "https://naturesmud.shop/category/oils",
-        "https://naturesmud.shop/category/salts-spices",
-        "https://naturesmud.shop/products/dates-powder",
-        "https://naturesmud.shop/products/sweet-potato-powder",
-        "https://naturesmud.shop/products/banana-powder",
-        "https://naturesmud.shop/products/beetroot-powder",
-        "https://naturesmud.shop/products/moringa-leaf-powder",
-        "https://naturesmud.shop/blog/baby-food-nepal-6-months-chart-weaning-guide",
-        "https://naturesmud.shop/blog/dry-fruits-price-in-nepal-per-100g-1kg-comparison-guide"
+        "https://naturesmud.com/",
+        "https://naturesmud.com/products",
+        "https://naturesmud.com/category/powders",
+        "https://naturesmud.com/category/dried-fruits",
+        "https://naturesmud.com/category/nuts",
+        "https://naturesmud.com/category/seeds",
+        "https://naturesmud.com/category/oils",
+        "https://naturesmud.com/category/salts-spices",
+        "https://naturesmud.com/products/dates-powder",
+        "https://naturesmud.com/products/sweet-potato-powder",
+        "https://naturesmud.com/products/banana-powder",
+        "https://naturesmud.com/products/beetroot-powder",
+        "https://naturesmud.com/products/moringa-leaf-powder",
+        "https://naturesmud.com/blog/baby-food-nepal-6-months-chart-weaning-guide",
+        "https://naturesmud.com/blog/dry-fruits-price-in-nepal-per-100g-1kg-comparison-guide"
       ]
     },
     "bingWebmasterTools": {
       "verificationMethod": "Import from Google Search Console OR NEXT_PUBLIC_BING_VERIFICATION (msvalidate.01) meta tag in app/layout.tsx",
-      "sitemapToSubmit": "https://naturesmud.shop/sitemap.xml",
+      "sitemapToSubmit": "https://naturesmud.com/sitemap.xml",
       "aiGroundingImportance": "Powers ChatGPT Search, Microsoft Copilot, and DuckDuckGo indexation for Nepal queries"
     },
     "aiAndShoppingFeeds": {
-      "llmsTxtUrl": "https://naturesmud.shop/llms.txt",
-      "entitiesJsonLdUrl": "https://naturesmud.shop/api/entities/products",
-      "googleMerchantXmlFeedUrl": "https://naturesmud.shop/merchant-feed.xml",
-      "metaCatalogXmlFeedUrl": "https://naturesmud.shop/meta-catalog-feed.xml",
-      "metaCatalogCsvFeedUrl": "https://naturesmud.shop/meta-catalog-feed.csv"
+      "llmsTxtUrl": "https://naturesmud.com/llms.txt",
+      "entitiesJsonLdUrl": "https://naturesmud.com/api/entities/products",
+      "googleMerchantXmlFeedUrl": "https://naturesmud.com/merchant-feed.xml",
+      "metaCatalogXmlFeedUrl": "https://naturesmud.com/meta-catalog-feed.xml",
+      "metaCatalogCsvFeedUrl": "https://naturesmud.com/meta-catalog-feed.csv"
     }
   },
   "analyticsAndHeatmapSetup": {
@@ -196,8 +196,8 @@
     ]
   },
   "summaryCounts": {
-    "weeklyRankQueriesTotal": 60,
-    "productSkuQueries": 32,
+    "weeklyRankQueriesTotal": 68,
+    "productSkuQueries": 40,
     "categoryClusterQueries": 15,
     "babyGiftFitnessQueries": 13,
     "aiCitationPromptsTotal": 25

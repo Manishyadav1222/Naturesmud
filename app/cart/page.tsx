@@ -40,9 +40,9 @@ export default function CartPage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
           <ShoppingBag className="w-20 h-20 text-gray-300 mx-auto mb-6" />
           <h1 className="font-heading font-bold text-3xl mb-3">Your Cart is Empty</h1>
-          <p className="text-gray-600 mb-8">Enjoy Free Delivery over Rs. 3,000 &amp; Free Himalayan Pink Salt over Rs. 5,000+ (Valid till Dashain End)!</p>
+          <p className="text-gray-600 mb-8">Enjoy Free Delivery over Rs. 3,000 &amp; Free Himalayan Pink Salt (200 GM) on orders over Rs. 5,000+!</p>
           <Link href="/products" className="inline-flex items-center gap-2 px-8 py-4 bg-[#3A6B35] text-white rounded-full font-semibold hover:bg-[#2d5429] transition-colors">
-            <ShoppingBag className="w-5 h-5" /> Shop Dashain Offer
+            <ShoppingBag className="w-5 h-5" /> Shop Superfoods
           </Link>
         </div>
       </div>
@@ -62,15 +62,15 @@ export default function CartPage() {
 
         <h1 className="font-heading font-bold text-3xl sm:text-4xl text-[#2B2B2B] mb-4">Shopping Cart</h1>
 
-        {/* 🎉 Glowing Dashain Offer Banner on Cart Page */}
-        <div className="mb-8 rounded-2xl bg-gradient-to-r from-[#5a0b0b] via-[#8b1515] to-[#1a3826] p-4 sm:p-5 text-white border-2 border-amber-400/60 shadow-lg dashain-glow-box">
+        {/* Active Free Delivery & Pink Salt Offer Banner on Cart Page */}
+        <div className="mb-8 rounded-2xl bg-gradient-to-r from-[#143025] via-[#1f4831] to-[#1a3826] p-4 sm:p-5 text-white border-2 border-emerald-400/50 shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-[#4a0808] text-[10px] font-black uppercase tracking-wider mb-1">
-                🎉 Dashain Blessings &amp; Health Offer Active · Valid Till Dashain End
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 text-[#143025] text-[10px] font-black uppercase tracking-wider mb-1">
+                🚚 Free Delivery &amp; Salt Offer Active
               </span>
-              <p className="font-heading text-sm sm:text-lg font-black text-amber-200 dashain-glow-text">
-                {unlockedFreeShipping ? '✓ FREE Delivery Unlocked!' : `🚚 Add ${formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} for FREE Delivery`} · {unlockedFreePinkSalt ? '✓ FREE Pink Salt (200g) Unlocked!' : `🎁 Add ${formatPrice(freePinkSaltThreshold - subtotal)} for FREE Pink Salt (200g)!`}
+              <p className="font-heading text-sm sm:text-lg font-black text-emerald-100">
+                {unlockedFreeShipping ? '✓ FREE Delivery Unlocked!' : `🚚 Add ${formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} for FREE Delivery`} · {unlockedFreePinkSalt ? '✓ FREE Pink Salt (200g) Unlocked!' : `🧂 Add ${formatPrice(freePinkSaltThreshold - subtotal)} for FREE Pink Salt (200g)!`}
               </p>
             </div>
           </div>
@@ -146,13 +146,13 @@ export default function CartPage() {
                 </div>
                 <div className="flex-1">
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider mb-1">
-                    <Gift className="w-3 h-3" /> Dashain Bonus Gift (Orders Over Rs. 5,000+)
+                    <Gift className="w-3 h-3" /> Free Salt Offer (Orders Over Rs. 5,000+)
                   </span>
                   <h3 className="font-heading font-bold text-gray-900">
                     {DASHAIN_OFFER_CONFIG.freeGiftProduct.name} ({DASHAIN_OFFER_CONFIG.freeGiftProduct.weight})
                   </h3>
                   <p className="text-xs text-gray-600 mt-0.5">
-                    100% Pure Himalayan Pink Salt Jar included FREE with your Dashain order!
+                    100% Pure Himalayan Pink Salt Jar included FREE with your order over Rs. 5,000+!
                   </p>
                   <div className="mt-1 flex items-center gap-2">
                     <span className="font-black text-emerald-700 text-sm">FREE (Rs. 0)</span>

@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   description:
     'Answers on NaturesMud baby weaning powders (6m+), dates powder, dehydrated fruits, monsoon storage, unit prices, and Cash on Delivery across Nepal.',
   alternates: {
-    canonical: 'https://naturesmud.shop/faq',
+    canonical: 'https://naturesmud.com/faq',
   },
   openGraph: {
-    title: 'FAQ — Baby Weaning, Superfoods, Storage & Delivery in Nepal | NaturesMud',
+    title: 'FAQ — Baby Weaning, Superfoods, Storage & Delivery in Nepal | NatureMud',
     description:
-      'Everything you need to know about NaturesMud 0-additive superfood powders, dehydrated fruits, baby weaning nutrition, and delivery across Nepal.',
-    url: 'https://naturesmud.shop/faq',
-    siteName: 'NaturesMud Nepal',
+      'Everything you need to know about NatureMud 0-additive superfood powders, dehydrated fruits, baby weaning nutrition, and delivery across Nepal.',
+    url: 'https://naturesmud.com/faq',
+    siteName: 'NatureMud',
     type: 'website',
   },
 };
@@ -25,8 +25,8 @@ const faqJsonLd = {
   '@graph': [
     {
       '@type': 'FAQPage',
-      '@id': 'https://naturesmud.shop/faq#faqpage',
-      url: 'https://naturesmud.shop/faq',
+      '@id': 'https://naturesmud.com/faq#faqpage',
+      url: 'https://naturesmud.com/faq',
       name: 'NaturesMud Nepal — Frequently Asked Questions',
       mainEntity: faqs.map((faq) => ({
         '@type': 'Question',
@@ -40,8 +40,8 @@ const faqJsonLd = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://naturesmud.shop' },
-        { '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://naturesmud.shop/faq' },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://naturesmud.com' },
+        { '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://naturesmud.com/faq' },
       ],
     },
   ],

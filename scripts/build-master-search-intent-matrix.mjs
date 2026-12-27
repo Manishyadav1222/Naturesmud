@@ -53,7 +53,11 @@ const NEPALI_TRANSLATIONS = {
   'macadamia-nuts': { nepali: 'म्याकाडामिया नट्स', devanagari: 'प्रिमियम बटरयुक्त म्याकाडामिया नट्स', roman: 'macadamia nuts nepal', uses: 'लक्जरी स्न्याकिङ, किटो डाइट' },
   'premium-pistachio-roasted-salted': { nepali: 'पिस्ता', devanagari: 'भुटेको र हल्का नुनिलो प्रिमियम पिस्ता', roman: 'pista / salted pistachios', uses: 'मिठाई, खाजा, पाहुनालाई उपहार' },
   'virgin-coconut-oil-500ml': { nepali: 'भर्जिन नरिवलको तेल (५०० ml)', devanagari: 'कोल्ड-प्रेस्ड एक्स्ट्रा भर्जिन नरिवल तेल', roman: 'extra virgin nariwal tel 500ml', uses: 'खाना पकाउन, बेबी मसाज, आयल पुलिङ' },
-  'virgin-coconut-oil-180ml': { nepali: 'भर्जिन नरिवलको तेल (१८० ml)', devanagari: 'कम्प्याक्ट भर्जिन नरिवल तेल (ट्राभल/बेबी)', roman: 'extra virgin nariwal tel 180ml', uses: 'शिशुको मालिस टेबल, छालाको हेरचाह, यात्रा' }
+  'virgin-coconut-oil-180ml': { nepali: 'भर्जिन नरिवलको तेल (१८० ml)', devanagari: 'कम्प्याक्ट भर्जिन नरिवल तेल (ट्राभल/बेबी)', roman: 'extra virgin nariwal tel 180ml', uses: 'शिशुको मालिस टेबल, छालाको हेरचाह, यात्रा' },
+  'kiwi-chips': { nepali: 'किवि चिप्स', devanagari: 'सुकाएको शुद्ध नेपाली किवि चिप्स', roman: 'kiwi chips / sukako kiwi', uses: 'भिटामिन सी स्न्याक, दही ओट्स र टिफिन' },
+  'pumpkin-powder': { nepali: 'फर्सी पाउडर', devanagari: 'शुद्ध फर्सीको धुलो (फर्सी पाउडर)', roman: 'pharsi ko dhulo / pumpkin powder', uses: 'शिशुको लिटो, आमाको तातो सुप र प्यानकेक' },
+  'abc-powder': { nepali: 'एबिसी पाउडर', devanagari: 'स्याउ, चुकन्दर र गाजरको एबिसी पाउडर', roman: 'abc powder / apple beetroot carrot', uses: 'बिहानको ग्लो ड्रिङ्क, जिम स्ट्यामिना र स्मूदी' },
+  'dried-mix-berries': { nepali: 'मिक्स बेरी', devanagari: 'चिनी बिनाको सुकाएको मिक्स बेरी', roman: 'dried mix berries nepal', uses: 'दही, चिया पुडिङ, ओट्स, स्मूदी र एन्टिअक्सिडेन्ट स्न्याक' }
 };
 
 // Planned SKUs (e.g. Amla Powder)
@@ -87,7 +91,7 @@ function addRecord(data) {
 // 1. Process 32 Active Products across primary & secondary intents
 products.forEach(p => {
   const trans = NEPALI_TRANSLATIONS[p.slug] || { nepali: p.name, devanagari: p.name, roman: p.slug, uses: 'दैनिक भान्सा र स्वास्थ्य' };
-  const prodUrl = `https://naturesmud.shop/products/${p.slug}`;
+  const prodUrl = `https://naturesmud.com/products/${p.slug}`;
   const priceStr = `Rs. ${p.price}`;
   const weightStr = p.weight;
 
@@ -253,7 +257,7 @@ PLANNED_SKUS.forEach(p => {
     location_relevance: 'Kathmandu & All Nepal',
     competitor_observations: 'Many unbranded amla powders sold loose in Asan/Indrachowk with dust and grit risks.',
     best_destination_page: `Proposed Hub: /blog/amla-powder-in-nepal-guide (Waitlist / Educational)`,
-    canonical_url: `https://naturesmud.shop/catalog`,
+    canonical_url: `https://naturesmud.com/catalog`,
     content_action_needed: 'DO NOT publish live buy page or fake stock. Maintain an educational waitlist or guide until commercial stock arrives.',
     recommended_seo_title: `Amla Powder in Nepal: Sourcing, Purity & Benefits Guide — NaturesMud`,
     recommended_meta_description: `Learn about pure Amla Powder sourcing, quality standards, and uses in Nepal. Join the NaturesMud pre-launch notification list.`,
@@ -347,7 +351,7 @@ CATEGORY_DEFINITIONS.forEach(cat => {
     location_relevance: 'Kathmandu Valley & All Nepal',
     competitor_observations: 'Retail grocery websites feature messy category trees without filters for glass packaging or added sugar.',
     best_destination_page: `Category Hub: /products?category=${encodeURIComponent(cat.name)}`,
-    canonical_url: `https://naturesmud.shop/products?category=${encodeURIComponent(cat.name)}`,
+    canonical_url: `https://naturesmud.com/products?category=${encodeURIComponent(cat.name)}`,
     content_action_needed: 'Provide clear subcategory pills, responsive sorting by price and popularity, and educational intro text.',
     recommended_seo_title: `${cat.name} in Nepal | Pure Superfoods Collection (${cat.skus} SKUs) — NaturesMud`,
     recommended_meta_description: `Shop ${cat.skus} varieties of pure ${cat.name} in Nepal. ${cat.description} Packaged in airtight glass jars with fast delivery.`,
@@ -423,7 +427,7 @@ DISCOVERY_HUBS.forEach(hub => {
     location_relevance: 'Kathmandu / Global NRNs',
     competitor_observations: 'Generic gift portals deliver sugar-laden chocolates and bakery sweets rather than nutritious superfoods.',
     best_destination_page: `Landing Page: ${hub.url}`,
-    canonical_url: `https://naturesmud.shop${hub.url}`,
+    canonical_url: `https://naturesmud.com${hub.url}`,
     content_action_needed: 'Ensure currency transparency, international card guidance, local recipient phone inputs, and clear bundle pricing.',
     recommended_seo_title: `${hub.name} | Healthy Superfood Bundles — NaturesMud Nepal`,
     recommended_meta_description: `Order verified NaturesMud superfoods via ${hub.url}. Transparent pricing, express Kathmandu delivery, authentic gift messages.`,

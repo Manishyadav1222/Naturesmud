@@ -4,8 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, Sparkles, ArrowUpRight } from 'lucide-react';
-import { categories } from '@/lib/data/categories';
+import { categories as staticCategories } from '@/lib/data/categories';
+import { Category } from '@/lib/types';
 import { resolveImageUrl } from '@/lib/utils';
+
+const HIDDEN_CATEGORY_SLUGS = new Set(['combos', 'ayurveda', 'healthy-snacks', 'spices']);
 
 const CATEGORY_META: Record<string, { tag: string; bgGradient: string; badgeColor: string }> = {
   'dried-fruits': {
@@ -40,7 +43,20 @@ const CATEGORY_META: Record<string, { tag: string; bgGradient: string; badgeColo
   },
 };
 
-export default function MobileCategorySection() {
+export default function MobileCategorySection({ categories: propCategories }: { categories?: Category[] }) {
+  const sourceCategories = propCategories && propCategories.length > 0 ? propCategories : staticCategories;
+  const categories = sourceCategories.filter(
+    (cat) => !HIDDEN_CATEGORY_SLUGS.has(String(cat.slug || '').trim().toLowerCase())
+  );
+  const desktopColsClass =
+    categories.length === 7
+      ? 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-7'
+      : categories.length === 6
+      ? 'grid-cols-3 sm:grid-cols-6 lg:grid-cols-6'
+      : 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-6';
+
+  if (categories.length === 0) return null;
+
   return (
     <section className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-8 lg:px-12 mt-4 sm:mt-6 lg:mt-8 pt-2 pb-2">
       <div className="bg-white/85 backdrop-blur-md rounded-3xl p-3.5 sm:p-5 lg:p-6 border border-[#EAE3D6] shadow-sm">
@@ -65,8 +81,8 @@ export default function MobileCategorySection() {
           </Link>
         </div>
 
-        {/* Category Grid: 3 cols on mobile, 6 cols on tablet & laptop */}
-        <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-6 gap-2 sm:gap-3 lg:gap-4">
+        {/* Category Grid: symmetrical row on laptop & tablet */}
+        <div className={`grid ${desktopColsClass} gap-2 sm:gap-3 lg:gap-4`}>
           {categories.map((cat) => {
             const meta = CATEGORY_META[cat.slug] || {
               tag: 'Single Origin',

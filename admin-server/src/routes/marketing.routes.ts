@@ -2,6 +2,10 @@ import { Router } from 'express';
 import { authenticate } from '../middlewares/auth';
 import { requireMinRole } from '../middlewares/rbac';
 import { laravelDb } from '../services/laravelDb';
+import { triggerStorefrontRevalidate } from '../services/revalidate.service';
+
+const OFFERS_KV_KEY = 'marketing_festival_offers_v1';
+const CAMPAIGNS_KV_KEY = 'marketing_campaigns_v1';
 
 const router = Router();
 
@@ -190,9 +194,41 @@ let festivalOffers: any[] = [
   },
 ];
 
+async function loadOffers(): Promise<any[]> {
+  try {
+    const saved = await laravelDb.getKv<any[]>(OFFERS_KV_KEY);
+    if (Array.isArray(saved)) return saved;
+  } catch (err: any) {
+    console.warn('[marketing] failed to load offers from KV:', err?.message);
+  }
+  return festivalOffers;
+}
+
+async function saveOffers(list: any[]): Promise<void> {
+  festivalOffers = list;
+  await laravelDb.setKv(OFFERS_KV_KEY, list);
+}
+
+async function loadCampaigns(): Promise<any[]> {
+  try {
+    const saved = await laravelDb.getKv<any[]>(CAMPAIGNS_KV_KEY);
+    if (Array.isArray(saved)) return saved;
+  } catch (err: any) {
+    console.warn('[marketing] failed to load campaigns from KV:', err?.message);
+  }
+  return campaigns;
+}
+
+async function saveCampaigns(list: any[]): Promise<void> {
+  campaigns = list;
+  await laravelDb.setKv(CAMPAIGNS_KV_KEY, list);
+}
+
 // Publicly readable for storefront & homepage showcases
-router.get('/offers', (req, res) => {
-  res.json({ data: festivalOffers });
+router.get('/offers', async (_req, res) => {
+  const offers = await loadOffers();
+  res.setHeader('Cache-Control', 'no-store, must-revalidate');
+  res.json({ success: true, data: offers });
 });
 
 // Admin-protected routes
@@ -274,6 +310,7 @@ router.post('/coupons', requireMinRole('MARKETING'), async (req, res, next) => {
       ]
     );
 
+    void triggerStorefrontRevalidate({ resource: 'coupons' });
     res.status(201).json({
       success: true,
       message: 'Coupon created successfully',
@@ -299,6 +336,7 @@ router.patch('/coupons/:id', requireMinRole('MARKETING'), async (req, res, next)
         `UPDATE coupons SET is_active = ?, updated_at = NOW() WHERE id = ?`,
         [newActive, id]
       );
+      void triggerStorefrontRevalidate({ resource: 'coupons' });
     }
     res.json({ success: true, message: 'Coupon status updated successfully' });
   } catch (err) {
@@ -348,6 +386,7 @@ router.put('/coupons/:id', requireMinRole('MARKETING'), async (req, res, next) =
       ]
     );
 
+    void triggerStorefrontRevalidate({ resource: 'coupons' });
     res.json({ success: true, message: 'Coupon updated successfully' });
   } catch (err) {
     next(err);
@@ -361,6 +400,7 @@ router.patch('/coupons/:id/toggle', requireMinRole('MARKETING'), async (req, res
       `UPDATE coupons SET is_active = NOT is_active, updated_at = NOW() WHERE id = ?`,
       [id]
     );
+    void triggerStorefrontRevalidate({ resource: 'coupons' });
     res.json({ success: true, message: 'Coupon status updated' });
   } catch (err) {
     next(err);
@@ -371,6 +411,7 @@ router.delete('/coupons/:id', requireMinRole('ADMIN'), async (req, res, next) =>
   try {
     const { id } = req.params;
     await laravelDb.query(`DELETE FROM coupons WHERE id = ?`, [id]);
+    void triggerStorefrontRevalidate({ resource: 'coupons' });
     res.json({ success: true, message: 'Coupon deleted successfully' });
   } catch (err) {
     next(err);
@@ -413,103 +454,158 @@ let campaigns = [
   },
 ];
 
-router.get('/campaigns', requireMinRole('VIEWER'), (req, res) => {
+router.get('/campaigns', requireMinRole('VIEWER'), async (_req, res) => {
+  const list = await loadCampaigns();
   res.json({
-    data: campaigns,
+    data: list,
     pagination: {
       page: 1,
-      limit: 20,
-      total: campaigns.length,
+      limit: 50,
+      total: list.length,
       totalPages: 1,
     },
   });
 });
 
-router.post('/campaigns', requireMinRole('MARKETING'), (req, res) => {
-  const newCamp = {
-    id: `camp-${Date.now()}`,
-    ...req.body,
-    impressions: 0,
-    clicks: 0,
-    conversions: 0,
-    revenueGenerated: 0,
-    status: req.body.status || 'ACTIVE',
-    createdAt: new Date().toISOString(),
-  };
-  campaigns.push(newCamp);
-  res.status(201).json({ success: true, data: newCamp });
+router.post('/campaigns', requireMinRole('MARKETING'), async (req, res, next) => {
+  try {
+    const list = await loadCampaigns();
+    const newCamp = {
+      id: `camp-${Date.now()}`,
+      ...req.body,
+      impressions: 0,
+      clicks: 0,
+      conversions: 0,
+      revenueGenerated: 0,
+      status: req.body.status || 'ACTIVE',
+      createdAt: new Date().toISOString(),
+    };
+    list.push(newCamp);
+    await saveCampaigns(list);
+    void triggerStorefrontRevalidate({ resource: 'campaigns' });
+    res.status(201).json({ success: true, data: newCamp });
+  } catch (err) {
+    next(err);
+  }
 });
 
-router.patch('/campaigns/:id', requireMinRole('MARKETING'), (req, res) => {
-  const { id } = req.params;
-  const index = campaigns.findIndex((c) => c.id === id);
-  if (index === -1) return res.status(404).json({ success: false, message: 'Campaign not found' });
-  campaigns[index] = { ...campaigns[index], ...req.body, updatedAt: new Date().toISOString() };
-  res.json({ success: true, data: campaigns[index] });
+router.patch('/campaigns/:id', requireMinRole('MARKETING'), async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const list = await loadCampaigns();
+    const index = list.findIndex((c) => c.id === id);
+    if (index === -1) return res.status(404).json({ success: false, message: 'Campaign not found' });
+    list[index] = { ...list[index], ...req.body, updatedAt: new Date().toISOString() };
+    await saveCampaigns(list);
+    void triggerStorefrontRevalidate({ resource: 'campaigns' });
+    res.json({ success: true, data: list[index] });
+  } catch (err) {
+    next(err);
+  }
 });
 
-router.delete('/campaigns/:id', requireMinRole('ADMIN'), (req, res) => {
-  const { id } = req.params;
-  campaigns = campaigns.filter((c) => c.id !== id);
-  res.json({ success: true, message: 'Campaign deleted successfully' });
+router.delete('/campaigns/:id', requireMinRole('ADMIN'), async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const list = await loadCampaigns();
+    const nextList = list.filter((c) => c.id !== id);
+    await saveCampaigns(nextList);
+    void triggerStorefrontRevalidate({ resource: 'campaigns' });
+    res.json({ success: true, message: 'Campaign deleted successfully' });
+  } catch (err) {
+    next(err);
+  }
 });
 
 // ── Admin Festival Offer Operations ──────────────────────────
-router.post('/offers', requireMinRole('MARKETING'), (req, res) => {
-  const newOffer = {
-    id: req.body.id || `offer-${Date.now()}`,
-    title: req.body.title || 'New Festival Offer',
-    subtitle: req.body.subtitle || '',
-    festivalName: req.body.festivalName || 'Special Offer',
-    badge: req.body.badge || `${req.body.discountPercentage || 20}% OFF`,
-    discountPercentage: Number(req.body.discountPercentage) || 20,
-    originalPrice: Number(req.body.originalPrice) || 0,
-    offerPrice: Number(req.body.offerPrice) || 0,
-    couponCode: req.body.couponCode || 'FESTIVE',
-    endsAt: req.body.endsAt || new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-    tag: req.body.tag || 'Special Combo',
-    themeColor: req.body.themeColor || 'gold',
-    items: Array.isArray(req.body.items) ? req.body.items : [],
-    highlights: Array.isArray(req.body.highlights) ? req.body.highlights : [],
-    isFestival: req.body.isFestival !== false,
-    isActive: req.body.isActive !== false,
-    createdAt: new Date().toISOString(),
-  };
+router.post('/offers', requireMinRole('MARKETING'), async (req, res, next) => {
+  try {
+    const list = await loadOffers();
+    const newOffer = {
+      id: req.body.id || `offer-${Date.now()}`,
+      title: req.body.title || 'New Festival Offer',
+      subtitle: req.body.subtitle || '',
+      festivalName: req.body.festivalName || 'Special Offer',
+      badge: req.body.badge || `${req.body.discountPercentage || 10}% OFF`,
+      discountPercentage: Number(req.body.discountPercentage) || 10,
+      originalPrice: Number(req.body.originalPrice) || 0,
+      offerPrice: Number(req.body.offerPrice) || 0,
+      couponCode: req.body.couponCode || 'HEALTH10',
+      startDate: req.body.startDate || new Date().toISOString().slice(0, 10),
+      endDate: req.body.endDate || undefined,
+      endsAt: req.body.endsAt || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+      tag: req.body.tag || 'Special Combo',
+      themeColor: req.body.themeColor || 'gold',
+      items: Array.isArray(req.body.items) ? req.body.items : [],
+      highlights: Array.isArray(req.body.highlights) ? req.body.highlights : [],
+      isFestival: req.body.isFestival !== false,
+      isActive: req.body.isActive !== false,
+      isEvergreen: Boolean(req.body.isEvergreen),
+      createdAt: new Date().toISOString(),
+    };
 
-  const existingIdx = festivalOffers.findIndex((o) => o.id === newOffer.id);
-  if (existingIdx >= 0) {
-    festivalOffers[existingIdx] = { ...festivalOffers[existingIdx], ...newOffer };
-    return res.json({ success: true, data: festivalOffers[existingIdx] });
+    const existingIdx = list.findIndex((o) => o.id === newOffer.id);
+    if (existingIdx >= 0) {
+      list[existingIdx] = { ...list[existingIdx], ...newOffer };
+      await saveOffers(list);
+      void triggerStorefrontRevalidate({ resource: 'offers' });
+      return res.json({ success: true, data: list[existingIdx] });
+    }
+
+    list.unshift(newOffer);
+    await saveOffers(list);
+    void triggerStorefrontRevalidate({ resource: 'offers' });
+    res.status(201).json({ success: true, data: newOffer });
+  } catch (err) {
+    next(err);
   }
-
-  festivalOffers.unshift(newOffer);
-  res.status(201).json({ success: true, data: newOffer });
 });
 
-router.put('/offers/:id', requireMinRole('MARKETING'), (req, res) => {
-  const { id } = req.params;
-  const index = festivalOffers.findIndex((o) => o.id === id);
-  if (index === -1) {
-    return res.status(404).json({ success: false, message: 'Offer not found' });
+router.put('/offers/:id', requireMinRole('MARKETING'), async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const list = await loadOffers();
+    const index = list.findIndex((o) => o.id === id);
+    if (index === -1) {
+      return res.status(404).json({ success: false, message: 'Offer not found' });
+    }
+    list[index] = { ...list[index], ...req.body, updatedAt: new Date().toISOString() };
+    await saveOffers(list);
+    void triggerStorefrontRevalidate({ resource: 'offers' });
+    res.json({ success: true, data: list[index] });
+  } catch (err) {
+    next(err);
   }
-  festivalOffers[index] = { ...festivalOffers[index], ...req.body, updatedAt: new Date().toISOString() };
-  res.json({ success: true, data: festivalOffers[index] });
 });
 
-router.patch('/offers/:id', requireMinRole('MARKETING'), (req, res) => {
-  const { id } = req.params;
-  const index = festivalOffers.findIndex((o) => o.id === id);
-  if (index === -1) {
-    return res.status(404).json({ success: false, message: 'Offer not found' });
+router.patch('/offers/:id', requireMinRole('MARKETING'), async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const list = await loadOffers();
+    const index = list.findIndex((o) => o.id === id);
+    if (index === -1) {
+      return res.status(404).json({ success: false, message: 'Offer not found' });
+    }
+    list[index] = { ...list[index], ...req.body, updatedAt: new Date().toISOString() };
+    await saveOffers(list);
+    void triggerStorefrontRevalidate({ resource: 'offers' });
+    res.json({ success: true, data: list[index] });
+  } catch (err) {
+    next(err);
   }
-  festivalOffers[index] = { ...festivalOffers[index], ...req.body, updatedAt: new Date().toISOString() };
-  res.json({ success: true, data: festivalOffers[index] });
 });
 
-router.delete('/offers/:id', requireMinRole('ADMIN'), (req, res) => {
-  const { id } = req.params;
-  festivalOffers = festivalOffers.filter((o) => o.id !== id);
-  res.json({ success: true, message: 'Offer deleted successfully' });
+router.delete('/offers/:id', requireMinRole('ADMIN'), async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const list = await loadOffers();
+    const nextList = list.filter((o) => o.id !== id);
+    await saveOffers(nextList);
+    void triggerStorefrontRevalidate({ resource: 'offers' });
+    res.json({ success: true, message: 'Offer deleted successfully' });
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default router;

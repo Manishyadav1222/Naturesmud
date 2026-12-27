@@ -2,18 +2,20 @@ import Link from 'next/link';
 import { Handshake, TrendingUp, MapPin, Award, ArrowRight } from 'lucide-react';
 
 export const metadata = {
-  title: 'Become a Retail Distributor in Nepal — Partner with NaturesMud',
+  title: {
+    absolute: 'Become a NatureMud Retail Distributor in Nepal',
+  },
   description:
-    'Join NaturesMud as an official retail distributor or pharmacy/baby-store stockist across Kathmandu, Pokhara, Chitwan, Butwal, Biratnagar, Dharan, Hetauda, Nepalgunj & Surkhet.',
+    'Join NatureMud as a retail distributor or pharmacy stockist in Kathmandu, Pokhara, Chitwan, Butwal, Biratnagar, Hetauda, Nepalgunj & Surkhet.',
   alternates: {
-    canonical: 'https://naturesmud.shop/become-distributor',
+    canonical: 'https://naturesmud.com/become-distributor',
   },
   openGraph: {
     title: 'Become a Retail Distributor in Nepal | NaturesMud',
     description:
       'Partner with NaturesMud to distribute pure Himalayan superfoods, baby weaning powders & dehydrated fruits in your city.',
-    url: 'https://naturesmud.shop/become-distributor',
-    siteName: 'NaturesMud Nepal',
+    url: 'https://naturesmud.com/become-distributor',
+    siteName: 'NatureMud',
     type: 'website',
   },
 };

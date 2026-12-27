@@ -166,21 +166,45 @@ const IMAGE_ALIAS_MAP: Record<string, string> = {
   '/products/chia.jpg': '/products/chia-seeds.jpg',
   '/products/chia-seed.jpg': '/products/chia-seeds.jpg',
   '/products/beetroot.jpg': '/products/beetroot-powder-100g.jpg',
-  '/products/blueberries.jpg': '/products/dried-blueberries-orchard.jpg',
-  '/products/dried-blueberries.jpg': '/products/dried-blueberries-orchard.jpg',
-  '/products/dried-blueberries-100g.jpg': '/products/dried-blueberries-orchard.jpg',
+  '/products/blueberries.jpg': '/products/nm-blueberry-jar-clean.jpg',
+  '/products/dried-blueberries.jpg': '/products/nm-blueberry-jar-clean.jpg',
+  '/products/dried-blueberries-100g.jpg': '/products/nm-blueberry-jar-clean.jpg',
+  '/products/dried-blueberries-orchard.jpg': '/products/nm-blueberry-jar-clean.jpg',
+  '/products/nm-blueberry-jar.jpeg': '/products/nm-blueberry-jar-clean.jpg',
+  '/products/dried-mix-berries.jpg': '/products/dried-mix-berries-clean.jpg',
   '/products/pista.jpg': '/products/pistachios.jpg',
   '/products/coconut-chips.jpg': '/products/dehydrated-coconut-chips.jpg',
   '/products/coconut-chips-100g.jpg': '/products/dehydrated-coconut-chips.jpg',
   '/products/dehydrated-coconut-chips-100g.jpg': '/products/dehydrated-coconut-chips.jpg',
   '/products/coconut-chips-pouch.jpg': '/products/dehydrated-coconut-chips.jpg',
   '/products/coconut-chips-standup-pouch.jpg': '/products/dehydrated-coconut-chips.jpg',
-  '/products/black-salt.jpg': '/products/himalayan-black-salt-digestive.jpg',
-  '/products/black-salt-jar.jpg': '/products/himalayan-black-salt-digestive.jpg',
+  '/products/black-salt.jpg': '/products/black-salt-200g-digestive.jpg',
+  '/products/black-salt-jar.jpg': '/products/black-salt-200g-digestive.jpg',
+  '/products/himalayan-black-salt-digestive.jpg': '/products/black-salt-200g-digestive.jpg',
+  '/products/client-authentic-label-2.jpg': '/products/black-salt-200g-authentic.jpg',
+  '/products/client-authentic-label-1.jpg': '/products/pink-salt-200g-authentic.jpg',
+  '/products/pink-salt-moss.jpg': '/products/pink-salt-moss-200g.jpg',
+  '/products/pink-salt-health-poster.jpg': '/products/pink-salt-health-poster-200g.jpg',
+  '/products/posters/pink-salt-crystals-roses-2k.jpg': '/products/posters/pink-salt-crystals-roses-200g-2k.jpg',
+  '/products/posters/pink-salt-flat-2k.jpg': '/products/posters/pink-salt-wooden-bowl-200g-2k.jpg',
   '/products/carrot.jpg': '/products/carrot-powder-100g.jpg',
   '/products/carrot-powder.jpg': '/products/carrot-powder-100g.jpg',
   '/products/pink-salt-jar.jpg': '/products/pink-salt.jpg',
 };
+
+/**
+ * Products that must NEVER carry "no added sugar" / "0% added sugar" / "sugar-free" / "unsweetened" claims.
+ */
+export const NO_ADDED_SUGAR_RESTRICTED_SLUGS = [
+  'dried-blueberries',
+  'dried-cranberries',
+  'dried-mix-berries',
+] as const;
+
+export function isNoAddedSugarRestricted(slug?: string | null): boolean {
+  if (!slug) return false;
+  return (NO_ADDED_SUGAR_RESTRICTED_SLUGS as readonly string[]).includes(slug.toLowerCase().trim());
+}
 
 export const resolveImageUrl = (
   img?: any,

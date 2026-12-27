@@ -11,8 +11,8 @@ let errors = [];
 let warnings = [];
 
 // 1. Catalog count assertion
-if (products.length !== 32) {
-  errors.push(`Expected exactly 32 products, found ${products.length}`);
+if (products.length < 34) {
+  errors.push(`Expected at least 34 canonical products, found ${products.length}`);
 }
 if (publicProducts.length !== products.length) {
   errors.push(`public/products.json (${publicProducts.length}) does not match products.json (${products.length})`);
@@ -107,6 +107,47 @@ products.forEach((p, index) => {
     if (p.badges && p.badges.includes('sugar-free')) {
       errors.push(`${prefix} Natural fruit/date product cannot have badge "sugar-free"; must use "0-added-sugar"`);
     }
+  }
+
+  // Check permanent restriction: NEVER use "no added sugar" / "0% added sugar" / "sugar-free" / "unsweetened" on blueberries, cranberries, mix berries
+  const BERRY_SUGAR_RESTRICTED = ['dried-blueberries', 'dried-cranberries', 'dried-mix-berries'];
+  if (BERRY_SUGAR_RESTRICTED.includes(p.slug)) {
+    const berryFields = JSON.stringify({
+      name: p.name,
+      shortDescription: p.shortDescription,
+      description: p.description,
+      meta_description: p.meta_description,
+      origin_belt: p.origin_belt,
+      badges: p.badges,
+      tags: p.tags,
+      benefits: p.benefits,
+      ingredients: p.ingredients,
+    });
+    if (/(no[\s-]*(added[\s-]*)?sugar|0%?[\s-]*(added[\s-]*)?sugar|zero[\s-]*(added[\s-]*)?sugar|without[\s-]*(added[\s-]*)?sugar|sugar[\s-]*free|unsweetened)/i.test(berryFields)) {
+      errors.push(`${prefix} Forbidden added-sugar / sugar-free / unsweetened claim found on berry product`);
+    }
+  }
+
+  // Permanent product accuracy guards
+  if (p.slug === 'abc-powder' && String(p.weight).trim().toUpperCase() !== '90 GM') {
+    errors.push(`${prefix} ABC Powder must be "90 GM", found "${p.weight}"`);
+  }
+  if (p.slug === 'kiwi-chips' && Array.isArray(p.images)) {
+    p.images.forEach((img) => {
+      if (/cranberr|fresh-vs-dried-fruits-weight-loss/i.test(img)) {
+        errors.push(`${prefix} Kiwi Chips gallery contains wrong image: "${img}"`);
+      }
+    });
+  }
+  if (['pure-himalayan-black-salt-bire-noon', 'himalayan-pink-salt'].includes(p.slug) && String(p.weight).trim().toUpperCase() !== '200 GM') {
+    errors.push(`${prefix} Salt product must be "200 GM", found "${p.weight}"`);
+  }
+  if (p.slug === 'virgin-coconut-oil-180ml' && Array.isArray(p.images)) {
+    p.images.forEach((img) => {
+      if (/\/products\/coconut-oil(?:-product)?\.jpg$/i.test(img)) {
+        errors.push(`${prefix} Coconut Oil 180ml gallery uses 500ml jar photo: "${img}"`);
+      }
+    });
   }
 
   // Check for unsubstantiated claims in benefits

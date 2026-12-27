@@ -8,7 +8,6 @@ import { useUIStore } from '@/lib/store/ui-store';
 import { useCartStore } from '@/lib/store/cart-store';
 import { useWishlistStore } from '@/lib/store/wishlist-store';
 import { getProductById, getProductBySlug } from '@/lib/data/products';
-import { getDashainDiscountedPrice } from '@/lib/data/dashain-offer';
 import { formatPrice, classNames, resolveImageUrl } from '@/lib/utils';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -28,7 +27,7 @@ export default function QuickViewModal() {
   useEffect(() => {
     if (!quickViewProductId) return;
     let active = true;
-    fetch(`/api/products?limit=100&_t=${Date.now()}`, { cache: 'no-store' })
+    fetch(`/api/products?limit=200&_t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (!active || !json) return;
@@ -42,19 +41,25 @@ export default function QuickViewModal() {
   }, [quickViewProductId]);
 
   const staticMatch = quickViewProductId
-    ? getProductById(quickViewProductId) || getProductBySlug(quickViewProductId)
+    ? getProductBySlug(quickViewProductId) || getProductById(quickViewProductId)
     : null;
   const liveMatch = quickViewProductId
     ? liveProducts.find(
         (p) =>
-          String(p.id) === String(quickViewProductId) ||
-          String(p.dbId) === String(quickViewProductId) ||
           p.slug === String(quickViewProductId) ||
           (staticMatch && p.slug === staticMatch.slug)
+      ) ||
+      liveProducts.find(
+        (p) =>
+          String(p.id) === String(quickViewProductId) ||
+          String(p.dbId) === String(quickViewProductId)
       )
     : null;
 
   const product = liveMatch || staticMatch || null;
+  const isOutOfStock = Boolean(
+    product && (product.inStock === false || (typeof product.stock === 'number' && product.stock <= 0))
+  );
   const inWishlist = product ? isInWishlist(product.id) : false;
   const [selectedImgIndex, setSelectedImgIndex] = useState(0);
 
@@ -123,7 +128,12 @@ export default function QuickViewModal() {
                           />
                           {/* Badges */}
                           <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
-                            {product.badges?.includes('bestseller') && (
+                            {isOutOfStock && (
+                              <span className="bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm uppercase tracking-wide">
+                                Out of Stock
+                              </span>
+                            )}
+                            {product.badges?.includes('bestseller') && !isOutOfStock && (
                               <span className="bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm">
                                 ⭐ Bestseller
                               </span>
@@ -204,12 +214,12 @@ export default function QuickViewModal() {
                             {product.description}
                           </p>
 
-                          {/* Festive Offer Perks Card */}
-                          <div className="mt-4 rounded-xl bg-gradient-to-r from-[#5a0b0b] via-[#7f1d1d] to-[#1a3826] p-3 text-white border border-amber-400/40 shadow-md">
-                            <p className="text-xs font-black uppercase tracking-wider text-amber-300 dashain-glow-text mb-1.5 flex items-center gap-1.5">
-                              <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Tihar &amp; Chhath Festive Blessings (Valid Till Chhath Puja)
+                          {/* Storewide Delivery & Salt Offer Perks Card */}
+                          <div className="mt-4 rounded-xl bg-gradient-to-r from-[#143025] via-[#1f4831] to-[#1a3826] p-3 text-white border border-emerald-400/40 shadow-md">
+                            <p className="text-xs font-black uppercase tracking-wider text-amber-300 mb-1.5 flex items-center gap-1.5">
+                              <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Free Delivery &amp; Pink Salt Offers
                             </p>
-                            <div className="space-y-1 text-xs text-amber-100/95">
+                            <div className="space-y-1 text-xs text-emerald-50">
                               <p className="flex items-center gap-1.5 font-semibold">
                                 <Truck className="w-3.5 h-3.5 text-emerald-300 shrink-0" /> <strong>Free Delivery</strong> on orders over Rs. 3,000
                               </p>
@@ -227,20 +237,33 @@ export default function QuickViewModal() {
 
                            <div className="flex flex-col gap-3">
                              <div className="flex flex-wrap sm:flex-nowrap gap-3">
-                              <button
-                                onClick={() => {
-                                  addItem(product);
-                                  toast.success(`${product.name} added to cart`);
-                                  closeQuickView();
-                                  useCartStore.getState().openDrawer();
-                                }}
-                                className="flex-1 min-w-[140px] flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-bold hover:bg-primary-dark hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-md shadow-primary/20 cursor-pointer text-sm"
-                              >
-                                <ShoppingBag className="w-4 h-4" />
-                                Add to Cart
-                              </button>
+                              {isOutOfStock ? (
+                                <button
+                                  type="button"
+                                  disabled
+                                  aria-disabled="true"
+                                  className="flex-1 min-w-[140px] flex items-center justify-center gap-2 bg-stone-200 text-stone-500 border border-stone-300 px-6 py-3 rounded-full font-bold cursor-not-allowed text-sm"
+                                >
+                                  Out of Stock
+                                </button>
+                              ) : (
+                                <>
+                                  <button
+                                    onClick={() => {
+                                      addItem(product);
+                                      toast.success(`${product.name} added to cart`);
+                                      closeQuickView();
+                                      useCartStore.getState().openDrawer();
+                                    }}
+                                    className="flex-1 min-w-[140px] flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-bold hover:bg-primary-dark hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-md shadow-primary/20 cursor-pointer text-sm"
+                                  >
+                                    <ShoppingBag className="w-4 h-4" />
+                                    Add to Cart
+                                  </button>
 
-                              <BuyNowButton product={product} size="md" variant="gold" label="⚡ Buy Now" className="flex-1 min-w-[140px]" />
+                                  <BuyNowButton product={product} size="md" variant="gold" label="⚡ Buy Now" className="flex-1 min-w-[140px]" />
+                                </>
+                              )}
 
                               <button
                                 onClick={() => toggleItem(product.id)}

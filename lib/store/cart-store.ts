@@ -27,10 +27,9 @@ export function resolveCartProduct(item: CartItem): ResolvedCartProduct {
   const rawSlug = String(item.product?.slug || item.productId || '');
   const rawId = String(item.product?.id || item.productId || '');
 
-  // 1. Check if item is an official Combo / Festival Bundle
+  // 1. Check if item is an official Combo Bundle
   const matchedOffer = findOfferByIdOrSlug(rawId) || findOfferByIdOrSlug(rawSlug);
   if (matchedOffer) {
-    const isFestival = Boolean(matchedOffer.isFestival);
     return {
       id: matchedOffer.id,
       slug: matchedOffer.id,
@@ -38,8 +37,8 @@ export function resolveCartProduct(item: CartItem): ResolvedCartProduct {
       price: matchedOffer.offerPrice,
       compareAtPrice: matchedOffer.originalPrice,
       image: matchedOffer.items[0]?.image || '/products/superfood-mix.jpg',
-      weight: isFestival ? 'Festival Gift Bundle' : '3-Product Combo Box',
-      category: isFestival ? 'Festival Combos' : 'Specialized Combos',
+      weight: '3-Product Combo Box',
+      category: 'Superfood Combos',
       stock: 99,
     };
   }
@@ -161,10 +160,16 @@ export const useCartStore = create<CartState>()(
             ? getProductBySlug(rawSlug) || getProductById(rawId)
             : undefined;
 
-          if (found && (found.inStock === false || (typeof found.stock === 'number' && found.stock <= 0))) {
+          if (
+            productOrId.inStock === false ||
+            (typeof productOrId.stock === 'number' && productOrId.stock <= 0) ||
+            (found && (found.inStock === false || (typeof found.stock === 'number' && found.stock <= 0)))
+          ) {
             return;
           }
-          if (found && typeof found.stock === 'number' && found.stock > 0) {
+          if (typeof productOrId.stock === 'number' && productOrId.stock > 0) {
+            maxStock = Math.min(99, productOrId.stock);
+          } else if (found && typeof found.stock === 'number' && found.stock > 0) {
             maxStock = Math.min(99, found.stock);
           }
 

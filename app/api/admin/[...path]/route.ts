@@ -65,9 +65,13 @@ async function proxyRequest(req: NextRequest, params: { path: string[] }) {
     if (req.method !== 'GET' && req.method !== 'HEAD' && upstream.ok) {
       try {
         revalidatePath('/', 'layout');
-        revalidatePath('/products', 'page');
-        revalidatePath('/catalog', 'page');
-        revalidatePath('/offers', 'page');
+        revalidatePath('/products');
+        revalidatePath('/category');
+        revalidatePath('/catalog');
+        revalidatePath('/offers');
+        revalidatePath('/blog');
+        revalidatePath('/recipes');
+        revalidatePath('/sitemap.xml');
       } catch {
         // Non-fatal if revalidation fails in edge/dev contexts
       }

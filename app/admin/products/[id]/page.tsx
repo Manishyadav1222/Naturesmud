@@ -30,6 +30,7 @@ import {
   Ruler,
   Barcode,
   Truck,
+  ExternalLink,
 } from 'lucide-react';
 
 interface ProductDetail {
@@ -233,7 +234,15 @@ export default function AdminProductDetailPage() {
           </div>
         </div>
         {canManageProducts && (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {product.status === 'ACTIVE' && product.slug && (
+              <a href={`/products/${product.slug}`} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="sm">
+                  <ExternalLink className="h-4 w-4 text-lime-600" />
+                  View Live
+                </Button>
+              </a>
+            )}
             <Link href={`/admin/products/${product.id}/edit`}>
               <Button size="sm">
                 <Pencil className="h-4 w-4" />

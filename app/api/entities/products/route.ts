@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server';
-import { products, PRODUCT_SEARCH_SYNONYMS } from '@/lib/data/products';
+import { fetchLiveProducts } from '@/lib/live-catalog';
+import { PRODUCT_SEARCH_SYNONYMS } from '@/lib/data/products';
 import { siteConfig } from '@/lib/site';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET() {
-  const baseUrl = siteConfig.url || 'https://naturesmud.shop';
-  const activeProducts = products.filter((p) => p.isActive !== false && p.isPublished !== false);
+  const baseUrl = siteConfig.url || 'https://naturesmud.com';
+  const liveProducts = await fetchLiveProducts();
+  const activeProducts = liveProducts.filter((p) => p.isActive !== false && p.isPublished !== false);
 
   const entities = activeProducts.map((p) => {
     const officialName = p.official_label_name || p.name;
@@ -20,8 +25,8 @@ export async function GET() {
       url: `${baseUrl}/products/${p.slug}`,
       category: p.category,
       categorySlug: p.categorySlug,
-      sku: `NM-${p.slug.toUpperCase()}`,
-      mpn: `NM-${p.slug.toUpperCase()}`,
+      sku: p.sku || `NM-${p.slug.toUpperCase()}`,
+      mpn: p.sku || `NM-${p.slug.toUpperCase()}`,
       weight: p.weight,
       packaging: p.packing || 'Airtight Food-Grade Pack',
       price: p.price,
@@ -146,11 +151,19 @@ export async function GET() {
       '@id': `${baseUrl}/#organization`,
       name: siteConfig.name,
       url: baseUrl,
+      founder: {
+        '@type': 'Person',
+        '@id': `${baseUrl}/#founder`,
+        name: siteConfig.founder.name,
+        alternateName: siteConfig.founder.alternateNames,
+        jobTitle: siteConfig.founder.role,
+        url: siteConfig.founder.profileUrl,
+      },
       telephone: siteConfig.phone,
       email: siteConfig.email,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Baneshwor',
+        streetAddress: 'Sitapaila, Nagarjun-4',
         addressLocality: 'Kathmandu',
         addressRegion: 'Bagmati Province',
         postalCode: '44600',
@@ -164,7 +177,7 @@ export async function GET() {
 
   return NextResponse.json(entityGraph, {
     headers: {
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
     },
   });
 }

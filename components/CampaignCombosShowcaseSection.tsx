@@ -121,7 +121,7 @@ export default function CampaignCombosShowcaseSection() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-ink/70 max-w-xl mt-1 leading-relaxed">
-              Curated daily nutrition packs for active lifestyles, morning routines, family wellness, and festive gifting.
+              Curated daily nutrition packs for active lifestyles, morning routines, family wellness, and healthy gifting.
             </p>
           </div>
 
@@ -321,8 +321,8 @@ export default function CampaignCombosShowcaseSection() {
                       SAVE {currentOffer.discountPercentage}%
                     </span>
                   </div>
-                  <p className="text-xs text-amber-900 font-medium mt-0.5 flex items-center gap-1">
-                    🎁 Free Festive Wrapping + Delivery
+                  <p className="text-xs text-emerald-800 font-medium mt-0.5 flex items-center gap-1">
+                    🚚 Free Delivery &gt; Rs. 3,000 · 🧂 Free Pink Salt &gt; Rs. 5,000+
                   </p>
                 </div>
 

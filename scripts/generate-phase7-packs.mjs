@@ -1,7 +1,26 @@
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
 
-const BASE_URL = 'https://naturesmud.shop';
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+
+const BASE_URL = 'https://naturesmud.com';
+
+function loadHybridProfilesByProduct() {
+  const hybridPath = path.join(process.cwd(), 'lib/data/hybrid-recipe-data.ts');
+  const hybridSrc = fs.readFileSync(hybridPath, 'utf8');
+  const transpiled = ts.transpileModule(hybridSrc, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2020,
+      esModuleInterop: true,
+    },
+  }).outputText;
+  const mod = { exports: {} };
+  new Function('exports', 'module', transpiled)(mod.exports, mod);
+  return mod.exports.HYBRID_STUDIO_BY_PRODUCT || {};
+}
 
 function escapeCsv(val) {
   const s = String(val ?? '').replace(/\r?\n/g, ' ');
@@ -59,6 +78,12 @@ const NEPALI_NAMES_MAP = {
   'himalayan-pink-salt': { dev: 'हिमाली गुलाबी नुन (सिधे नुन)', rom: 'Sidhe Noon / Pink Salt' },
   'pure-himalayan-black-salt-bire-noon': { dev: 'हिमाली बिरे नुन', rom: 'Bire Noon / Black Salt' },
   'pure-mountain-himalayan-shilajit-resin': { dev: 'शुद्ध हिमाली शिलाजीत रेजिन', rom: 'Himali Shilajit Resin' },
+  'dried-prunes': { dev: 'सुकेको आलुबखडा / प्रुन्स', rom: 'Dried Prunes / Sukeko Alubukhara' },
+  'amla-powder': { dev: 'अमला पाउडर / अमलाको धुलो', rom: 'Amla Powder / Amala ko Dhulo' },
+  'kiwi-chips': { dev: 'किवि चिप्स', rom: 'Kiwi Chips / Sukako Kiwi' },
+  'pumpkin-powder': { dev: 'फर्सी पाउडर', rom: 'Pharsi ko Dhulo / Pumpkin Powder' },
+  'abc-powder': { dev: 'एबिसी पाउडर', rom: 'ABC Powder (Apple Beetroot Carrot)' },
+  'dried-mix-berries': { dev: 'सुकाएको मिक्स बेरी', rom: 'Dried Mix Berries (5-Berry Blend)' },
 };
 
 const BABY_WEANING_SLUGS = new Set([
@@ -66,6 +91,7 @@ const BABY_WEANING_SLUGS = new Set([
   'dates-powder',
   'banana-powder',
   'carrot-powder',
+  'pumpkin-powder',
 ]);
 
 function buildGbpPack(activeProducts) {
@@ -81,7 +107,7 @@ function buildGbpPack(activeProducts) {
       currency: 'NPR',
       description: `${officialName} (${nep.dev} / ${nep.rom}) — ${p.weight} packed in ${
         p.packing || 'Airtight Food-Grade Container'
-      }. ${p.shortDescription || p.description} Order online at naturesmud.shop with 24h Kathmandu Valley delivery & All-Nepal COD.`,
+      }. ${p.shortDescription || p.description} Order online at naturesmud.com with 24h Kathmandu Valley delivery & All-Nepal COD.`,
       landingPageUrl: `${BASE_URL}/products/${p.slug}?utm_source=google&utm_medium=gbp&utm_campaign=gbp_product_catalog`,
       imageUrl: primaryImage,
     };
@@ -99,19 +125,19 @@ function buildGbpPack(activeProducts) {
         'Dry Fruit Store',
       ],
       address: {
-        streetAddress: 'Baneshwor',
+        streetAddress: 'Sitapaila, Nagarjun-4',
         addressLocality: 'Kathmandu',
         addressRegion: 'Bagmati Province',
         postalCode: '44600',
         addressCountry: 'NP',
       },
       geo: {
-        latitude: 27.6915,
-        longitude: 85.342,
+        latitude: 27.7182,
+        longitude: 85.2734,
       },
       phone: '+977-9713888002',
       whatsappUrl: 'https://wa.me/9779713888002',
-      email: 'info@naturesmud.shop',
+      email: 'info@naturesmud.com',
       websiteUrl: `${BASE_URL}/?utm_source=google&utm_medium=gbp&utm_campaign=gbp_profile`,
       locationsPageUrl: `${BASE_URL}/locations?utm_source=google&utm_medium=gbp&utm_campaign=gbp_locations`,
       openingHours: {
@@ -137,7 +163,7 @@ function buildGbpPack(activeProducts) {
         'Nepalgunj, Nepal',
       ],
       businessDescription750Chars:
-        'NaturesMud Nepal (Baneshwor, Kathmandu 44600) is a single-ingredient natural foods brand offering 32 whole-food products across Nepal: Fruit & Vegetable Powders (Beetroot, Dates, Moringa, Carrot, Sweet Potato, Banana, Freeze-Dried Avocado & Strawberry), Dehydrated Fruits (Mango, Pineapple, Apple, Dragon Fruit, Sweet Papaya, Coconut Chips, Blueberries, Cranberries, Dry Figs & Dates), Mountain Nuts (Almonds, Cashewnuts, Pistachios, Macadamia & Mix Dry Nuts), Superfood Seeds (Chia, Pumpkin, Flax & Makhana), Cold-Pressed Coconut Oils (500 ML & 180 ML), Rosemary Leaves, Himalayan Salts & Pure Mountain Himalayan Shilajit Resin. 0% added sugar, 0% preservatives. 24-hour Kathmandu Valley delivery & nationwide COD.',
+        `NaturesMud Nepal (Sitapaila, Nagarjun-4, Kathmandu 44600) is a single-ingredient natural foods brand offering ${activeProducts.length} whole-food products across Nepal: Fruit & Vegetable Powders (Beetroot, Dates, Moringa, Carrot, Sweet Potato, Banana, Amla, Freeze-Dried Avocado & Strawberry), Dehydrated Fruits (Prunes, Mango, Pineapple, Apple, Dragon Fruit, Sweet Papaya, Coconut Chips, Blueberries, Cranberries, Dry Figs & Dates), Mountain Nuts, Superfood Seeds, Cold-Pressed Coconut Oils, Himalayan Salts & Pure Mountain Himalayan Shilajit Resin. 0% added sugar, 0% preservatives. 24-hour Kathmandu Valley delivery & nationwide COD.`,
       attributes: [
         'Delivery available (Same/Next-day inside Kathmandu Valley)',
         'Nationwide Courier Delivery across all 77 Districts of Nepal',
@@ -150,7 +176,7 @@ function buildGbpPack(activeProducts) {
       {
         question: 'Where is NaturesMud located in Kathmandu and how fast is delivery?',
         answer:
-          'Our main quality inspection and dispatch hub is in Baneshwor, Kathmandu 44600, Nepal (+977-9713888002). Orders inside Kathmandu, Lalitpur, and Bhaktapur are delivered within 24 hours (Rs. 100 delivery fee, FREE on orders Rs. 2,000+).',
+          'Our main quality inspection and dispatch hub is in Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal (+977-9713888002). Orders inside Kathmandu, Lalitpur, and Bhaktapur are delivered within 24 hours (Rs. 100 delivery fee, FREE on orders Rs. 3,000+).',
       },
       {
         question: 'Which NaturesMud powders are suitable for babies starting solid food (lito / porridge)?',
@@ -160,7 +186,7 @@ function buildGbpPack(activeProducts) {
       {
         question: 'Can I buy NaturesMud products in retail stores in Kathmandu, Pokhara, or Surkhet?',
         answer:
-          'Yes! Selected NaturesMud products are stocked at Kids Kottage (Gongabu, Kupondol, Kapan, Pokhara & Surkhet), Zero to Ten (Chabahil), and Baby Love (Hetauda). For all 32 products and fresh batch dispatch, order at naturesmud.shop.',
+          'Yes! Selected NaturesMud products are stocked at Kids Kottage (Gongabu, Kupondol, Kapan, Pokhara & Surkhet), Zero to Ten (Chabahil), and Baby Love (Hetauda). For all ${activeProducts.length} products and fresh batch dispatch, order at naturesmud.com.',
       },
       {
         question: 'Do your Dehydrated Mango, Pineapple, and Apple slices have added sugar?',
@@ -175,12 +201,12 @@ function buildGbpPack(activeProducts) {
       {
         question: 'How do I verify my NaturesMud order or leave a product review?',
         answer:
-          'Every review on naturesmud.shop requires a real NaturesMud Order Number (e.g., NM-420417) from your delivery invoice or WhatsApp confirmation. We never publish unverified or synthetic ratings.',
+          'Every review on naturesmud.com requires a real NaturesMud Order Number (e.g., NM-420417) from your delivery invoice or WhatsApp confirmation. We never publish unverified or synthetic ratings.',
       },
       {
         question: 'Do you deliver to Pokhara, Chitwan, Butwal, Biratnagar, and Dharan with Cash on Delivery?',
         answer:
-          'Yes, we deliver to all 7 provinces and 77 districts of Nepal within 2–5 business days with Cash on Delivery (COD), FonePay QR, eSewa, and Khalti. Outside Valley courier fee is Rs. 150 (FREE on orders Rs. 2,000+).',
+          'Yes, we deliver to all 7 provinces and 77 districts of Nepal within 2–5 business days with Cash on Delivery (COD), FonePay QR, eSewa, and Khalti. Outside Valley courier fee is Rs. 150 (FREE on orders Rs. 3,000+).',
       },
       {
         question: 'What is your return or replacement policy if a jar is damaged in transit?',
@@ -213,7 +239,7 @@ function buildGbpPack(activeProducts) {
       {
         week: 4,
         type: 'CATEGORY_SPOTLIGHT',
-        title: 'Zero-Added-Sugar Dehydrated Fruits for School Tiffins & Office Snacking',
+        title: 'Dehydrated Fruits for School Tiffins & Office Snacking',
         body: 'Swap fried chips and sugary candy for NaturesMud Dehydrated Mango, Pineapple, Himalayan Apple, Dragon Fruit, and Sweet Papaya. 100% real fruit, gently dehydrated in small batches.',
         ctaUrl: `${BASE_URL}/category/dried-fruits?utm_source=google&utm_medium=gbp&utm_campaign=weekly_post_w4`,
       },
@@ -224,7 +250,9 @@ function buildGbpPack(activeProducts) {
 }
 
 function buildVideoScripts32Skus(activeProducts) {
+  const hybridMap = loadHybridProfilesByProduct();
   return activeProducts.map((p, idx) => {
+    const hybrid = hybridMap[p.slug] || null;
     const officialName = p.official_label_name || p.name;
     const nep = NEPALI_NAMES_MAP[p.slug] || { dev: officialName, rom: officialName };
     const isBabyWeaning = BABY_WEANING_SLUGS.has(p.slug);
@@ -261,7 +289,7 @@ function buildVideoScripts32Skus(activeProducts) {
     const voiceoverScript = `[0–3s Hook] ${hookNepali} (${hookEnglish})
 [3–12s Label & Seal Shot] यो हो NaturesMud को ${officialName} (${p.weight}), जुन ${packing} मा आउँछ। यसमा केवल १००% शुद्ध ${(p.ingredients || [officialName]).join(', ')} मात्र छ — ०% चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम रङ।
 [12–22s Texture & Kitchen Test] हेर्नुहोस् त यसको प्राकृतिक रङ र बनावट! ${p.usage || 'यसलाई दैनिक भान्सामा सजिलै प्रयोग गर्न सकिन्छ।'}${babyNoteClause}
-[22–30s Price & CTA] मूल्य मात्र Rs. ${p.price} (${p.weight})। काठमाडौँ उपत्यकाभित्र २४ घण्टामा होम डेलिभरी र नेपालभरि Cash on Delivery उपलब्ध छ। अर्डर गर्न naturesmud.shop मा जानुहोस् वा बायोको लिङ्क थिच्नुहोस्!`;
+[22–30s Price & CTA] मूल्य मात्र Rs. ${p.price} (${p.weight})। काठमाडौँ उपत्यकाभित्र २४ घण्टामा होम डेलिभरी र नेपालभरि Cash on Delivery उपलब्ध छ। अर्डर गर्न naturesmud.com मा जानुहोस् वा बायोको लिङ्क थिच्नुहोस्!`;
 
     const caption = `${officialName} (${nep.dev} / ${nep.rom}) — ${p.weight} at Rs. ${p.price} 🌿✨
 ✅ Official Label Name: ${officialName} (${p.weight})
@@ -269,7 +297,7 @@ function buildVideoScripts32Skus(activeProducts) {
 ✅ Packaging: ${packing}
 ${isBabyWeaning ? '👶 Baby Weaning Note: Suitable from 6 months, as advised by your pediatrician.\n' : ''}🚚 24-Hour Delivery inside Kathmandu, Lalitpur & Bhaktapur | 2–5 Days All-Nepal Courier (COD / FonePay / eSewa / Khalti)
 🛒 Order Direct: ${BASE_URL}/products/${p.slug}
-📞 WhatsApp Order Desk: +977-9713888002 (Baneshwor, Kathmandu)
+📞 WhatsApp Order Desk: +977-9713888002 (Sitapaila, Nagarjun-4, Kathmandu)
 
 #NaturesMud #NaturesMudNepal #${officialName.replace(/[^a-zA-Z0-9]/g, '')} #HealthyFoodNepal #Kathmandu #NepalSuperfoods #NaturalFoodNepal`;
 
@@ -282,20 +310,27 @@ ${isBabyWeaning ? '👶 Baby Weaning Note: Suitable from 6 months, as advised by
       netWeight: p.weight,
       priceNpr: p.price,
       packingType: packing,
-      durationSeconds: 30,
-      hook0to3sNepali: hookNepali,
+      genre: hybrid?.genre || 'Superfood Kitchen',
+      signatureRatio: hybrid?.signatureRatio || '',
+      durationSeconds: hybrid ? 35 : 30,
+      hook0to3sNepali: hybrid?.refinedVideoScript?.nepaliVoiceover?.split('\n')?.[0] || hookNepali,
       hook0to3sRomanized: hookRomanized,
-      hook0to3sEnglish: hookEnglish,
-      visualShotList3to22s: [
+      hook0to3sEnglish: hybrid?.refinedVideoScript?.hook0to3s || hookEnglish,
+      visualShotList3to22s: hybrid?.refinedVideoScript?.visualShotList || [
         `Shot 1 (0–3s): Front-of-pack close-up showing exact label "${officialName}" (${p.weight}) in natural window light.`,
         `Shot 2 (3–9s): Turn pack to show single-ingredient list (${(p.ingredients || [officialName]).join(', ')}) and break the airtight seal on the ${packing}.`,
         `Shot 3 (9–18s): ${textureTestAction}`,
         `Shot 4 (18–25s): Final plated/prepared serving in a real Nepali kitchen with price overlay "Rs. ${p.price} (${p.weight})".`,
       ],
-      voiceoverScript,
-      cta22to30s: `Rs. ${p.price} (${p.weight}) · 24h Kathmandu Valley Delivery · All-Nepal COD · Order at ${BASE_URL}/products/${p.slug}`,
+      voiceoverScript: hybrid
+        ? `${hybrid.refinedVideoScript.hook0to3s}\n${hybrid.refinedVideoScript.transform3to12s}\n${hybrid.refinedVideoScript.build12to25s}\n${hybrid.refinedVideoScript.cta25to35s}`
+        : voiceoverScript,
+      nepaliVoiceoverScript: hybrid?.refinedVideoScript?.nepaliVoiceover || voiceoverScript,
+      cta22to30s: hybrid?.refinedVideoScript?.cta25to35s || `Rs. ${p.price} (${p.weight}) · 24h Kathmandu Valley Delivery · All-Nepal COD · Order at ${BASE_URL}/products/${p.slug}`,
       captionAndHashtags: caption,
       canonicalProductUrl: `${BASE_URL}/products/${p.slug}`,
+      hybridRecipeUrl: hybrid ? `${BASE_URL}/recipes/${hybrid.recipeSlug}` : `${BASE_URL}/recipes`,
+      vblogUrl: hybrid ? `${BASE_URL}/blog/${hybrid.vblogSlug}` : `${BASE_URL}/vlogs`,
     };
   });
 }
@@ -304,10 +339,11 @@ function buildOffsiteOutreachPack() {
   return {
     brandNapStandard: {
       name: 'NaturesMud Nepal',
-      address: 'Baneshwor, Kathmandu 44600, Nepal',
+      founder: 'Kishor GC (Kishor G.C.)',
+      address: 'Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal',
       phone: '+977-9713888002',
-      email: 'info@naturesmud.shop',
-      website: 'https://naturesmud.shop',
+      email: 'info@naturesmud.com',
+      website: 'https://naturesmud.com',
       hours: 'Sunday – Friday: 9:00 AM – 6:00 PM NPT',
     },
     nepalCitationsAndDirectories: [
@@ -316,15 +352,15 @@ function buildOffsiteOutreachPack() {
         platform: 'Google Business Profile (Google Maps)',
         url: 'https://business.google.com',
         category: 'Natural Goods Store / Health Food Store',
-        napMatchRequired: 'NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002',
-        actionItem: 'Claim/verify Baneshwor pin, upload 32 GBP product cards from /gbp-optimization-pack.json, post 8 Q&A pairs.',
+        napMatchRequired: 'NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002',
+        actionItem: 'Keep Sitapaila, Nagarjun-4 pin active, upload ${activeProducts.length} GBP product cards with ?utm_source=google&utm_medium=gbp URLs from /gbp-optimization-pack.json, post 8 Q&A pairs.',
       },
       {
         priority: 2,
         platform: 'Bing Places for Business',
         url: 'https://www.bingplaces.com',
         category: 'Health Food Store',
-        napMatchRequired: 'NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002',
+        napMatchRequired: 'NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002',
         actionItem: 'Import directly from verified Google Business Profile so ChatGPT Search & Copilot resolve local entity.',
       },
       {
@@ -332,24 +368,24 @@ function buildOffsiteOutreachPack() {
         platform: 'Apple Business Connect (Apple Maps)',
         url: 'https://businessconnect.apple.com',
         category: 'Health Market / Specialty Food',
-        napMatchRequired: 'NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002',
-        actionItem: 'Register Baneshwor location pin for iPhone Siri / Apple Maps local queries in Kathmandu.',
+        napMatchRequired: 'NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002',
+        actionItem: 'Register Sitapaila, Nagarjun-4 location pin for iPhone Siri / Apple Maps local queries in Kathmandu.',
       },
       {
         priority: 4,
         platform: 'NepalYP (Nepal Yellow Pages)',
         url: 'https://www.nepalyp.com',
         category: 'Food Manufacturing & Natural Food Store Kathmandu',
-        napMatchRequired: 'NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002',
-        actionItem: 'Submit business profile with canonical link to https://naturesmud.shop and /locations.',
+        napMatchRequired: 'NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002',
+        actionItem: 'Submit business profile with canonical link to https://naturesmud.com and /locations.',
       },
       {
         priority: 5,
         platform: 'Khojnu.com & Bhetincha.com Nepal Directories',
         url: 'https://khojnu.com',
         category: 'Organic & Health Food Suppliers in Kathmandu',
-        napMatchRequired: 'NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002',
-        actionItem: 'List Baneshwor HQ + 6 category hub descriptions.',
+        napMatchRequired: 'NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002',
+        actionItem: 'List Sitapaila HQ + 6 category hub descriptions.',
       },
       {
         priority: 6,
@@ -366,7 +402,7 @@ function buildOffsiteOutreachPack() {
         targetContent: 'Single-Ingredient Weaning Powders (Dates Powder, Sweet Potato Powder, Carrot Powder, Banana Powder)',
         complianceRule: 'Strictly factual ingredient review only; always include "from 6 months, as advised by your pediatrician"; zero disease/cure claims.',
         messageTemplate:
-          'Namaste [Name] ji, we at NaturesMud Nepal (Baneshwor, Kathmandu) prepare 100% single-ingredient dehydrated fruit and vegetable powders (Dates Powder, Sweet Potato Powder, Carrot Powder, Banana Powder) in glass jars with 0% added sugar, 0% salt, and 0% preservatives. We would love to send you a complimentary tasting & inspection box from our Baneshwor hub so you can examine the ingredient purity and texture firsthand. No scripted claims—just your honest professional feedback.',
+          'Namaste [Name] ji, we at NaturesMud Nepal (Sitapaila, Nagarjun-4, Kathmandu) prepare 100% single-ingredient dehydrated fruit and vegetable powders (Dates Powder, Sweet Potato Powder, Carrot Powder, Banana Powder) in glass jars with 0% added sugar, 0% salt, and 0% preservatives. We would love to send you a complimentary tasting & inspection box from our Sitapaila hub so you can examine the ingredient purity and texture firsthand. No scripted claims—just your honest professional feedback.',
       },
       {
         segment: 'Nepali Mom & Baby Weaning Creators (TikTok / Instagram)',
@@ -380,21 +416,21 @@ function buildOffsiteOutreachPack() {
         targetContent: 'Beetroot Powder Pre-Workout, Chia Seeds, Pumpkin Seeds & Mix Dry Nuts',
         complianceRule: 'Focus on natural whole-food nutrition, dietary nitrates, and plant protein; no medical claims.',
         messageTemplate:
-          'Namaste [Coach Name]! Many runners and lifters in Kathmandu use our 100% pure Beetroot Powder (Rs. 430 / 100 GM glass jar), Chia Seeds, and Pumpkin Seeds as a clean whole-food pre-workout and recovery topping. We would love to send you a complimentary NaturesMud Athlete Pack from our Baneshwor hub to test in your daily shakes.',
+          'Namaste [Coach Name]! Many runners and lifters in Kathmandu use our 100% pure Beetroot Powder (Rs. 430 / 100 GM glass jar), Chia Seeds, and Pumpkin Seeds as a clean whole-food pre-workout and recovery topping. We would love to send you a complimentary NaturesMud Athlete Pack from our Sitapaila hub to test in your daily shakes.',
       },
     ],
     brandSerpOwnershipChecklist: [
       {
-        surface: '1. Official Domain (naturesmud.shop)',
+        surface: '1. Official Domain (naturesmud.com)',
         targetQuery: 'naturesmud / natures mud nepal',
         status: 'LIVE & VERIFIED',
-        url: 'https://naturesmud.shop',
+        url: 'https://naturesmud.com',
       },
       {
         surface: '2. Official Category & Location Sitelinks (/category/*, /locations, /about, /contact)',
         targetQuery: 'naturesmud products / naturesmud kathmandu location',
         status: 'LIVE & VERIFIED',
-        url: 'https://naturesmud.shop/locations',
+        url: 'https://naturesmud.com/locations',
       },
       {
         surface: '3. Official Instagram (@naturesmud.np)',
@@ -442,6 +478,8 @@ const videoCsvHeaders = [
   'Rank',
   'Slug',
   'OfficialLabelName',
+  'Genre',
+  'SignatureRatio',
   'NepaliNameDevanagari',
   'NepaliNameRoman',
   'NetWeight',
@@ -454,12 +492,16 @@ const videoCsvHeaders = [
   'VoiceoverScript',
   'CTA',
   'CanonicalURL',
+  'HybridRecipeURL',
+  'VblogURL',
 ];
 const videoCsvRows = videoScripts.map((v) =>
   [
     escapeCsv(v.rank),
     escapeCsv(v.slug),
     escapeCsv(v.officialLabelName),
+    escapeCsv(v.genre),
+    escapeCsv(v.signatureRatio),
     escapeCsv(v.nepaliNameDevanagari),
     escapeCsv(v.nepaliNameRoman),
     escapeCsv(v.netWeight),
@@ -472,6 +514,8 @@ const videoCsvRows = videoScripts.map((v) =>
     escapeCsv(v.voiceoverScript),
     escapeCsv(v.cta22to30s),
     escapeCsv(v.canonicalProductUrl),
+    escapeCsv(v.hybridRecipeUrl),
+    escapeCsv(v.vblogUrl),
   ].join(',')
 );
 fs.writeFileSync(

@@ -94,7 +94,7 @@ const fitnessArticles = [
     tags: ['healthy trail mix recipe', 'trail mix recipe', 'homemade trail mix', 'hiking snacks', 'nuts and seeds mix nepal'],
     keyTakeaways: [
       'The 50-30-20 Ratio: 50% raw nuts (healthy fats), 30% dried fruits (quick glucose), and 20% seeds (zinc & magnesium) create the ideal energy profile.',
-      'Zero Refined Sugar: Use unsweetened sun-dried mango, dried blueberries, and raw almonds instead of candy-coated commercial trail mixes.',
+      'Zero Refined Sugar: Use sun-dried mango, dried blueberries, and raw almonds instead of candy-coated commercial trail mixes.',
       'Long Shelf-Life: Stays fresh and crunchy in an airtight container for up to 3 months without refrigeration.',
       'Cost-Effective: Making your own trail mix at home in Nepal saves 40% compared to imported pre-packaged trail snacks.'
     ],

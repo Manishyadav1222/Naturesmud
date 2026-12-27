@@ -29,25 +29,25 @@ import { classNames } from '@/lib/utils';
 import { Logo } from './Logo';
 import { OrdersHeaderWidget } from './OrdersHeaderWidget';
 
-import { isDashainOfferActive } from '@/lib/data/dashain-offer';
-
 const MotionLink = motion.create(Link);
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/products', label: 'Shop', hasMegaMenu: true },
+  { href: '/dry-fruits-in-nepal', label: 'Dry Fruits' },
   { href: '/catalog', label: 'Catalog' },
   { href: '/offers', label: 'Offers', isSpecial: true },
+  { href: '/vlogs', label: 'Vlogs' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/recipes', label: 'Recipes' },
   { href: '/about', label: 'About Us', hideOnLg: true },
-  { href: '/blog', label: 'Blog', hideOnLg: true },
-  { href: '/recipes', label: 'Recipes', hideOnLg: true },
   { href: '/faq', label: 'FAQ', hideOnLg: true },
 ];
 
 const featuredCategories = [
-  { name: 'Organic Powders', slug: 'powders', image: '/products/banana-powder.jpg', count: '8 items' },
-  { name: 'Dried Fruits & Figs', slug: 'dried-fruits', image: '/products/dry-figs-anjeer.jpg', count: '9 items' },
-  { name: 'Mountain Nuts', slug: 'nuts', image: '/products/authentic-almonds.jpg', count: '7 items' },
+  { name: 'Dry Fruits & Figs', slug: 'dried-fruits', image: '/products/dry-figs-anjeer.jpg', count: '11 items' },
+  { name: 'Organic Powders', slug: 'powders', image: '/products/banana-powder.jpg', count: '11 items' },
+  { name: 'Mountain Nuts & Cashews', slug: 'nuts', image: '/products/authentic-almonds.jpg', count: '7 items' },
   { name: 'Seeds & Salts', slug: 'seeds', image: '/products/pumpkin-seeds.jpg', count: '4 items' },
 ];
 
@@ -60,7 +60,6 @@ export default function Header() {
   const cartTotal = useCartStore((s) => s.getItemCount());
   const wishlistCount = useWishlistStore((s) => s.items.length);
   const openSearch = useUIStore((s) => s.openSearch);
-  const openDashainModal = useUIStore((s) => s.openDashainModal);
 
   useEffect(() => {
     setMounted(true);
@@ -89,101 +88,39 @@ export default function Header() {
 
   return (
     <>
-      {/* ── Top Announcement Bar (Dynamic Festival Auto-Expiry) ── */}
-      {isDashainOfferActive() ? (
-        <div className="relative z-50 bg-gradient-to-r from-[#5a0b0b] via-[#8b1515] to-[#1a3826] text-white border-b border-amber-400/30 overflow-hidden">
-          <div className="mx-auto max-w-7xl px-3 sm:px-6 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400 text-[#4a0808] font-black text-[10px] uppercase tracking-wider shadow-sm animate-pulse">
-                🪔 Tihar &amp; Chhath Festive Offer
-              </span>
-              <span className="font-extrabold text-amber-200 dashain-glow-text">
-                🚚 Free Delivery Over Rs. 3,000
-              </span>
-              <span className="hidden md:inline text-white/40">|</span>
-              <span className="hidden md:inline font-bold text-rose-200 dashain-glow-text">
-                🎁 Free Delivery + Free Pink Salt Over Rs. 5,000+
-              </span>
-            </div>
-            <div className="flex items-center gap-2 ml-auto">
-              <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-amber-300/90 bg-black/25 px-2 py-0.5 rounded-full border border-amber-400/30">
-                Valid Till Chhath Puja (Late Nov)
-              </span>
-              <button
-                type="button"
-                onClick={openDashainModal}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 text-[#4a0808] font-black text-[10px] uppercase tracking-wider hover:brightness-110 transition-all shadow-sm cursor-pointer"
-              >
-                View Offer Poster ✨
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="relative z-50 bg-gradient-to-r from-[#1A3826] via-[#234832] to-[#142D1E] text-white border-b border-emerald-400/30 overflow-hidden">
-          <div className="mx-auto max-w-7xl px-3 sm:px-6 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400 text-[#0d2818] font-black text-[10px] uppercase tracking-wider shadow-sm">
-                🚚 Nepal Delivery
-              </span>
-              <span className="font-extrabold text-amber-200">
-                Free Delivery Across Nepal Over Rs. 3,000
-              </span>
-              <span className="hidden md:inline text-white/40">|</span>
-              <span className="hidden md:inline font-bold text-emerald-100">
-                🏔️ 100% Single-Origin Superfoods &amp; Dehydrated Fruits
-              </span>
-            </div>
-            <div className="flex items-center gap-2 ml-auto">
-              <Link
-                href="/offers"
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 text-[#4a0808] font-black text-[10px] uppercase tracking-wider hover:brightness-110 transition-all shadow-sm cursor-pointer"
-              >
-                View Offers ✨
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
       <header
         className={classNames(
-          'sticky top-0 z-50 w-full max-w-full transition-all duration-300 pointer-events-auto',
+          'sticky top-0 z-50 w-full max-w-full px-3 sm:px-4 md:px-8 lg:px-12 transition-all duration-300 pointer-events-auto',
           isScrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-ink/8 shadow-xs py-2 sm:py-2.5'
             : 'bg-white/90 backdrop-blur-md border-b border-ink/5 shadow-2xs py-2 sm:py-2.5'
         )}
       >
-        <div className="mx-auto max-w-7xl w-full px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
-          {/* ── Left Zone: Brand Logo Capsule ── */}
+        <div className="mx-auto max-w-7xl w-full flex items-center justify-between gap-2 sm:gap-3">
+          {/* ── Left Zone: Brand Logo aligned cleanly with Hero left grid edge ── */}
           <MotionLink
             href="/"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className={classNames(
-              'flex items-center gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full border transition-all duration-300 shrink-0',
-              isScrolled
-                ? 'bg-transparent border-transparent hover:bg-black/5'
-                : 'bg-white/95 border-white/80 hover:bg-white shadow-xs'
-            )}
+            className="flex items-center gap-2 pl-0 pr-2 py-1 rounded-full border border-transparent hover:bg-black/[0.03] transition-all duration-300 shrink-0"
           >
             <Logo asLink={false} />
-            <span className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-gold/15 text-gold-800 rounded-full border border-gold/30">
+            <span className="hidden 2xl:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-gold/15 text-gold-800 rounded-full border border-gold/30 whitespace-nowrap">
               <Leaf className="w-2.5 h-2.5 text-primary" /> 0% Preservatives
             </span>
           </MotionLink>
 
-          {/* ── Center Zone: Navigation Links & Actions Capsule ── */}
+          {/* ── Center/Right Zone: Navigation Links & Actions Capsule ── */}
           <div
             className={classNames(
-              'flex items-center justify-between px-3 sm:px-6 py-1.5 sm:py-2 rounded-full border transition-all duration-300',
+              'flex items-center justify-between px-2.5 sm:px-4 xl:px-5 py-1.5 rounded-full border transition-all duration-300 min-w-0',
               isScrolled
                 ? 'bg-cream-50/80 border-ink/5'
                 : 'bg-white/95 border-white/80 hover:bg-white shadow-soft'
             )}
           >
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2 mr-4" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 mr-2 xl:mr-3 whitespace-nowrap" aria-label="Main navigation">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 if (link.hasMegaMenu) {
@@ -197,7 +134,7 @@ export default function Header() {
                       <Link
                         href={link.href}
                         className={classNames(
-                          'relative px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 flex items-center gap-1 group',
+                          'relative px-2 xl:px-2.5 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold uppercase tracking-wide whitespace-nowrap shrink-0 transition-all duration-200 flex items-center gap-1 group',
                           isActive
                             ? 'text-primary bg-primary/10 font-bold'
                             : 'text-ink/80 hover:text-primary hover:bg-black/5'
@@ -242,6 +179,7 @@ export default function Header() {
                                 <Link
                                   key={cat.slug}
                                   href={`/category/${cat.slug}`}
+                                  prefetch={false}
                                   className="flex items-center gap-3 p-2.5 rounded-2xl bg-cream-50 hover:bg-cream-100 transition-all group"
                                 >
                                   <div className="w-12 h-12 rounded-xl overflow-hidden relative shrink-0 bg-cream-100">
@@ -261,6 +199,21 @@ export default function Header() {
                                   </div>
                                 </Link>
                               ))}
+                            </div>
+
+                            <div className="mb-3 pt-2.5 pb-2 border-t border-ink/5">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-ink/40 mb-1.5">Nepal Buying Guides &amp; Rates</p>
+                              <div className="flex flex-wrap gap-1.5 text-[11px]">
+                                <Link href="/dry-fruits-in-nepal" prefetch={false} className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100 transition-colors">
+                                  Dry Fruits in Nepal
+                                </Link>
+                                <Link href="/dry-fruits-price-in-nepal" prefetch={false} className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-semibold hover:bg-amber-100 transition-colors">
+                                  2026 Price List
+                                </Link>
+                                <Link href="/dry-fruits-in-kathmandu" prefetch={false} className="px-2.5 py-1 rounded-lg bg-cream-100 text-ink/80 font-semibold hover:bg-cream-200 transition-colors">
+                                  Kathmandu Showrooms
+                                </Link>
+                              </div>
                             </div>
 
                             <div className="pt-3 border-t border-ink/5 flex items-center justify-between text-[11px] text-ink/60 bg-cream-50/50 -mx-5 -mb-5 px-5 py-3">
@@ -288,7 +241,7 @@ export default function Header() {
                     key={link.href}
                     href={link.href}
                     className={classNames(
-                      'px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 items-center gap-1.5',
+                      'px-2 xl:px-2.5 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold uppercase tracking-wide whitespace-nowrap shrink-0 transition-all duration-200 items-center gap-1',
                       (link as any).hideOnLg ? 'hidden xl:flex' : 'flex',
                       isActive
                         ? 'text-primary bg-primary/10 font-bold'
@@ -376,9 +329,6 @@ export default function Header() {
               </motion.button>
             </div>
           </div>
-
-          {/* ── Right Zone: Spacer for balance ── */}
-          <div className="hidden lg:flex w-[140px] shrink-0 z-20"></div>
         </div>
 
         {/* Mobile Menu Drawer */}

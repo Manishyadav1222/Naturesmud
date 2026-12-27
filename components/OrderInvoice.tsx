@@ -115,7 +115,7 @@ export default function OrderInvoice({ order, onClose, isModal = false }: OrderI
       ``,
       `━━━━━━━━━━━━━━━━━━━━`,
       `💰 *Subtotal:* Rs. ${Number(order.subtotal || order.total).toLocaleString()}`,
-      order.discount && order.discount > 0 ? `🏷️ *Festival Discount:* - Rs. ${Number(order.discount).toLocaleString()}` : null,
+      order.discount && order.discount > 0 ? `🏷️ *Promo Discount:* - Rs. ${Number(order.discount).toLocaleString()}` : null,
       `🚚 *Delivery Fee:* ${order.shippingFee === 0 ? 'FREE (Order > Rs. 3,000)' : `Rs. ${Number(order.shippingFee).toLocaleString()}`}`,
       `💵 *GRAND TOTAL:* *Rs. ${Number(order.total).toLocaleString()}*`,
       `💳 *Payment Method:* ${order.paymentMethod === 'fonepay' ? 'FonePay QR Advance' : 'Cash On Delivery (COD)'}`,
@@ -350,7 +350,7 @@ export default function OrderInvoice({ order, onClose, isModal = false }: OrderI
 
             {Boolean(order.discount && order.discount > 0) && (
               <div className="flex justify-between text-emerald-700 font-bold">
-                <span>Festival / Promo Discount:</span>
+                <span>Promo Discount:</span>
                 <span className="font-mono">- {formatPrice(order.discount || 0)}</span>
               </div>
             )}

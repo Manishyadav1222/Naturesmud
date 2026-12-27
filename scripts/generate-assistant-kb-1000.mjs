@@ -68,8 +68,20 @@ const dimensions = [
     dim: 'ingredients-purity',
     qEn: (p) => `What ingredients are in ${p.name}? Are there any preservatives or additives?`,
     qNp: (p) => `${p.name} मा कुन कुन सामग्री छन्? के कुनै प्रिजर्भेटिभ वा केमिकल मिसाइएको छ?`,
-    answerEn: (p) => `${p.name} contains: ${(p.ingredients || ['100% pure single ingredient']).join(', ')}. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.`,
-    answerNp: (p) => `${p.name} मा प्रयोग भएका सामग्री: ${(p.ingredients || ['१००% शुद्ध सामग्री']).join(', ')}। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।`,
+    answerEn: (p) => {
+      const noSugarClaimSlugs = ['dried-blueberries', 'dried-cranberries', 'dried-mix-berries', 'superfood-trail-mix'];
+      if (noSugarClaimSlugs.includes(p.slug)) {
+        return `${p.name} contains: ${(p.ingredients || ['100% pure single ingredient']).join(', ')}. It contains 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.`;
+      }
+      return `${p.name} contains: ${(p.ingredients || ['100% pure single ingredient']).join(', ')}. It contains 0% added sugar, 0% preservatives, 0% artificial flavors, and 0% sulfur dioxide.`;
+    },
+    answerNp: (p) => {
+      const noSugarClaimSlugs = ['dried-blueberries', 'dried-cranberries', 'dried-mix-berries', 'superfood-trail-mix'];
+      if (noSugarClaimSlugs.includes(p.slug)) {
+        return `${p.name} मा प्रयोग भएका सामग्री: ${(p.ingredients || ['१००% शुद्ध सामग्री']).join(', ')}। यसमा ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।`;
+      }
+      return `${p.name} मा प्रयोग भएका सामग्री: ${(p.ingredients || ['१००% शुद्ध सामग्री']).join(', ')}। यसमा ०% थप चिनी, ०% प्रिजर्भेटिभ र ०% कृत्रिम केमिकल छ।`;
+    },
     cat: 'product'
   },
   {
@@ -114,10 +126,32 @@ const dimensions = [
   },
   {
     dim: 'sugar-clarity',
-    qEn: (p) => `Does ${p.name} contain any added sugar? Is it sugar-free?`,
-    qNp: (p) => `के ${p.name} मा चिनी मिसाइएको छ?`,
-    answerEn: (p) => `${p.name} has 0% added sugar and 0% refined syrups. Any sweetness comes strictly from naturally occurring whole-fruit fructose/glucose bound within plant cellular fiber.`,
-    answerNp: (p) => `${p.name} मा ०% थप चिनी (0% Added Sugar) छ। यसको मिठास फलफूलमा प्राकृतिक रूपमा पाइने सुक्रोज/ग्लुकोजबाट मात्र प्राप्त हुन्छ।`,
+    qEn: (p) => {
+      const noSugarClaimSlugs = ['dried-blueberries', 'dried-cranberries', 'dried-mix-berries', 'superfood-trail-mix'];
+      return noSugarClaimSlugs.includes(p.slug)
+        ? `What should I know about the ingredients and taste of ${p.name}?`
+        : `Does ${p.name} contain any added sugar? Is it sugar-free?`;
+    },
+    qNp: (p) => {
+      const noSugarClaimSlugs = ['dried-blueberries', 'dried-cranberries', 'dried-mix-berries', 'superfood-trail-mix'];
+      return noSugarClaimSlugs.includes(p.slug)
+        ? `${p.name} का सामग्री र स्वाद कस्तो छ?`
+        : `के ${p.name} मा चिनी मिसाइएको छ?`;
+    },
+    answerEn: (p) => {
+      const noSugarClaimSlugs = ['dried-blueberries', 'dried-cranberries', 'dried-mix-berries', 'superfood-trail-mix'];
+      if (noSugarClaimSlugs.includes(p.slug)) {
+        return `Please check the product pack label or message us on WhatsApp (+977-9713888002) for full batch ingredient details on ${p.name}.`;
+      }
+      return `${p.name} has 0% added sugar and 0% refined syrups. Any sweetness comes strictly from naturally occurring whole-fruit fructose/glucose bound within plant cellular fiber.`;
+    },
+    answerNp: (p) => {
+      const noSugarClaimSlugs = ['dried-blueberries', 'dried-cranberries', 'dried-mix-berries', 'superfood-trail-mix'];
+      if (noSugarClaimSlugs.includes(p.slug)) {
+        return `${p.name} को सामग्री र ब्याच विवरणका लागि प्याकको लेबल हेर्नुहोस् वा व्हाट्सएप (+977-9713888002) मा सोध्नुहोस्।`;
+      }
+      return `${p.name} मा ०% थप चिनी (0% Added Sugar) छ। यसको मिठास फलफूलमा प्राकृतिक रूपमा पाइने सुक्रोज/ग्लुकोजबाट मात्र प्राप्त हुन्छ।`;
+    },
     cat: 'product'
   },
   {

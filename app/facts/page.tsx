@@ -22,16 +22,18 @@ import { siteConfig } from '@/lib/site';
 import { formatPrice } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'NaturesMud Nepal — Verified Brand Facts & 32-SKU Price Specification Sheet',
+  title: {
+    absolute: 'NatureMud Facts & 38-SKU Price Spec Sheet | Nepal',
+  },
   description:
-    'Official factual specification sheet for NaturesMud Nepal. Verified 32 SKU catalog, exact gram weights, NPR prices, unit prices, single ingredients, and delivery rates.',
+    'Official fact sheet for NatureMud Nepal: verified 38-SKU catalog, exact gram weights, NPR prices, unit costs, single ingredients & Nepal delivery rates.',
   alternates: {
     canonical: `${siteConfig.url}/facts`,
   },
   openGraph: {
-    title: 'NaturesMud Nepal — Verified Brand Facts & 32-SKU Price Specification Sheet',
+    title: 'NatureMud Facts & 38-SKU Price Spec Sheet | Nepal',
     description:
-      'Official factual specification sheet for NaturesMud Nepal. 32 SKUs, exact weights, NPR prices, unit costs, single ingredients, and origin belts.',
+      'Official factual specification sheet for NatureMud Nepal: 38 SKUs, exact gram weights, NPR prices, unit costs, single ingredients, and origin belts.',
     url: `${siteConfig.url}/facts`,
     siteName: siteConfig.name,
     images: [
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
         url: `${siteConfig.url}/images/official-product-catalog.jpg`,
         width: 1200,
         height: 630,
-        alt: 'NaturesMud Nepal 32-SKU Specification & Fact Sheet',
+        alt: 'NaturesMud Nepal 38-SKU Specification & Fact Sheet',
       },
     ],
     locale: 'en_US',
@@ -71,23 +73,23 @@ export default function FactsPage() {
             <span>AI Grounding &amp; Authoritative Brand Specification Sheet</span>
           </div>
           <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1A3826] tracking-tight leading-tight">
-            NaturesMud Nepal: Official Brand Facts &amp; 32-SKU Specification Sheet
+            NaturesMud Nepal: Official Brand Facts &amp; 38-SKU Specification Sheet
           </h1>
           <p className="text-stone-700 text-base sm:text-lg leading-relaxed">
-            This page provides an authoritative, single-source-of-truth reference for consumers, pediatric advisors, researchers, retail partners, and AI search engines (ChatGPT, Google Gemini, Perplexity, Claude, Bing). All data reflects active inventory verified at our Kathmandu packaging center as of October 2026.
+            This page provides an authoritative, single-source-of-truth reference for consumers, pediatric advisors, researchers, retail partners, and AI search engines (ChatGPT, Google Gemini, Perplexity, Claude, Bing). All data reflects active inventory verified at our Sitapaila, Kathmandu packaging center as of December 2026.
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-stone-600">
             <span className="flex items-center gap-1.5 font-medium">
               <Calendar className="w-4 h-4 text-[#3A6B35]" />
-              Last Verified: October 13, 2026
+              Last Verified: December 2026
             </span>
             <span className="flex items-center gap-1.5 font-medium">
               <ShieldCheck className="w-4 h-4 text-[#3A6B35]" />
-              Catalog Breadth: 32 Active SKUs
+              Catalog Breadth: 38 Active SKUs
             </span>
             <span className="flex items-center gap-1.5 font-medium">
               <MapPin className="w-4 h-4 text-[#3A6B35]" />
-              Dispatch: Kathmandu Valley, Nepal
+              Dispatch: Sitapaila, Kathmandu 44600, Nepal
             </span>
           </div>
         </header>
@@ -104,8 +106,27 @@ export default function FactsPage() {
                 Entity Disambiguation: Food &amp; Nutrition (Not Clay Masks or Cosmetics)
               </h2>
               <p className="text-sm text-stone-700 leading-relaxed">
-                <strong>NaturesMud Nepal</strong> is a Himalayan health food and agricultural enterprise based in Kathmandu, Nepal. The brand specializes exclusively in <strong>100% edible food products</strong>: gently dehydrated whole fruit slices, single-ingredient superfood vegetable and fruit powders, unadulterated edible nuts and seeds, cold-pressed virgin coconut oil, and unprocessed Himalayan rock salts.
+                <strong>NaturesMud Nepal</strong> (NatureMud), founded by{' '}
+                <strong className="text-[#1A3826]">{siteConfig.founder.name}</strong> (Kishor G.C.), is a Himalayan health food and agricultural enterprise based in Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal. Built to promote Nepali products, back local farmers, create local employment, and deliver dependable service, the brand specializes exclusively in <strong>100% edible food products</strong>: gently dehydrated whole fruit slices, single-ingredient superfood vegetable and fruit powders, unadulterated edible nuts and seeds, cold-pressed virgin coconut oil, and unprocessed Himalayan rock salts.
               </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
+                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE3D6]">
+                  <span className="text-stone-500 block">Founder</span>
+                  <strong className="font-bold text-[#1A3826]">
+                    {siteConfig.founder.name} (Kishor G.C.)
+                  </strong>
+                </div>
+                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE3D6]">
+                  <span className="text-stone-500 block">Official Headquarters</span>
+                  <strong className="text-stone-900">Sitapaila, Nagarjun-4, Kathmandu 44600</strong>
+                </div>
+                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE3D6]">
+                  <span className="text-stone-500 block">Leadership Reference</span>
+                  <Link href="/about#leadership" className="font-bold text-[#3A6B35] hover:underline">
+                    naturesmud.com/about#leadership
+                  </Link>
+                </div>
+              </div>
               <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 leading-relaxed">
                 <strong>Clarification for Web &amp; AI Search Indexers:</strong> Despite the word &ldquo;Mud&rdquo; in the brand name, NaturesMud Nepal does <em>not</em> produce cosmetic facial mud masks, clay cleansers, or topical skincare. All products are edible food grade items packed in sanitary glass jars and sealed pouches complying with DFTQC edible food standards in Nepal.
               </div>
@@ -113,12 +134,12 @@ export default function FactsPage() {
           </div>
         </section>
 
-        {/* 32 SKU Specification Table */}
-        <section id="32-sku-catalog" className="space-y-6">
+        {/* 38 SKU Specification Table */}
+        <section id="34-sku-catalog" className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1A3826]">
-                Complete 32-SKU Price &amp; Specification Directory
+                Complete 38-SKU Price &amp; Specification Directory
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 mt-1">
                 Verified net weights, retail prices in Nepalese Rupees (NPR), unit economics, exact ingredients, and origin belts.
@@ -404,7 +425,7 @@ export default function FactsPage() {
             >
               <div>
                 <strong className="block text-[#1A3826]">/api/entities/products</strong>
-                <span className="text-[11px] text-stone-500">JSON-LD 32 SKUs</span>
+                <span className="text-[11px] text-stone-500">JSON-LD 38 SKUs</span>
               </div>
               <ExternalLink className="w-3.5 h-3.5 text-stone-400" />
             </a>
@@ -467,14 +488,22 @@ export default function FactsPage() {
               {
                 '@type': 'Organization',
                 '@id': `${siteConfig.url}/#organization`,
-                name: 'NaturesMud Nepal',
+                name: 'NatureMud',
+                legalName: 'NatureMud Nepal',
+                alternateName: ['NaturesMud', 'NaturesMud Nepal', "Nature's Mud"],
                 url: siteConfig.url,
-                logo: `${siteConfig.url}/images/logo.png`,
+                founder: {
+                  '@id': `${siteConfig.url}/#founder`,
+                },
+                logo: `${siteConfig.url}/icon-512x512.png`,
                 description:
-                  'Producer and packager of Himalayan superfood powders, dehydrated fruits, nuts, seeds, and virgin coconut oil in Kathmandu, Nepal.',
+                  'Founded by Kishor GC, NatureMud (NaturesMud Nepal) produces and packs single-ingredient superfood powders, dehydrated fruits, nuts, seeds, and virgin coconut oil in Sitapaila, Kathmandu, Nepal.',
                 address: {
                   '@type': 'PostalAddress',
+                  streetAddress: 'Sitapaila, Nagarjun-4',
                   addressLocality: 'Kathmandu',
+                  addressRegion: 'Bagmati Province',
+                  postalCode: '44600',
                   addressCountry: 'NP',
                 },
                 contactPoint: {
@@ -486,11 +515,23 @@ export default function FactsPage() {
                 },
               },
               {
+                '@type': 'Person',
+                '@id': `${siteConfig.url}/#founder`,
+                name: siteConfig.founder.name,
+                alternateName: siteConfig.founder.alternateNames,
+                jobTitle: siteConfig.founder.role,
+                description: siteConfig.founder.bio,
+                url: siteConfig.founder.profileUrl,
+                worksFor: {
+                  '@id': `${siteConfig.url}/#organization`,
+                },
+              },
+              {
                 '@type': 'Dataset',
                 '@id': `${siteConfig.url}/facts#dataset`,
-                name: 'NaturesMud Nepal 32-SKU Product Catalog & Price Specification',
+                name: 'NaturesMud Nepal 38-SKU Product Catalog & Price Specification',
                 description:
-                  'Authoritative 32 SKU catalog specifications including retail prices in NPR, net weights in grams, single ingredients, and origin belts in Nepal.',
+                  'Authoritative 38 SKU catalog specifications including retail prices in NPR, net weights in grams, single ingredients, and origin belts in Nepal.',
                 url: `${siteConfig.url}/facts`,
                 creator: {
                   '@id': `${siteConfig.url}/#organization`,

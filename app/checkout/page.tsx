@@ -37,6 +37,11 @@ import { formatPrice } from '@/lib/utils';
 import { ordersApi, resolveBackendProductId } from '@/lib/orders-api';
 import { validateCouponCode } from '@/lib/coupons';
 import { trackEcommerceEvent } from '@/lib/analytics';
+import {
+  buildOrderAttributionData,
+  SELF_REPORTED_SOURCES,
+  setSelfReportedSource,
+} from '@/lib/attribution';
 import OrderInvoice from '@/components/OrderInvoice';
 
 const VALLEY_CITIES = [
@@ -126,6 +131,7 @@ export default function CheckoutPage() {
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [showInvoiceModal, setShowInvoiceModal] = useState(false);
   const [savedOrderedItems, setSavedOrderedItems] = useState<any[]>([]);
+  const [selfReportedSource, setSelfReportedSourceState] = useState<string>('');
 
   const [mounted, setMounted] = useState(false);
 
@@ -384,9 +390,10 @@ export default function CheckoutPage() {
 
       if (resolvedItems.length === 0) throw new Error('Your cart is empty.');
 
-      const dashainGiftNote = unlockedFreePinkSalt
-        ? ' [DASHAIN GIFT: FREE Himalayan Pink Salt (200 GM) Included]'
+      const freeSaltGiftNote = unlockedFreePinkSalt
+        ? ' [FREE SALT OFFER: FREE Himalayan Pink Salt (200 GM) Included]'
         : '';
+      const attr = buildOrderAttributionData(selfReportedSource);
 
       const orderPayload = {
         items: resolvedItems,
@@ -401,7 +408,15 @@ export default function CheckoutPage() {
         receipt_image: receiptUrl || undefined,
         payment_reference: paymentReference || undefined,
         is_valley: isValley,
-        notes: `${form.note || ''}${dashainGiftNote}`.trim(),
+        notes: `${form.note || ''}${freeSaltGiftNote} ${attr.noteTag}`.trim(),
+        traffic_channel: attr.traffic_channel,
+        first_touch_channel: attr.first_touch_channel,
+        utm_source: attr.utm_source,
+        utm_medium: attr.utm_medium,
+        utm_campaign: attr.utm_campaign,
+        referrer_host: attr.referrer_host,
+        landing_page: attr.landing_page,
+        self_reported_source: attr.self_reported_source,
       };
 
       const order = await ordersApi.create(orderPayload);
@@ -422,7 +437,7 @@ export default function CheckoutPage() {
 
       if (unlockedFreePinkSalt) {
         orderItems.push({
-          name: '🎁 FREE Himalayan Pink Salt (Dashain Gift)',
+          name: '🧂 FREE Himalayan Pink Salt (Free Salt Offer)',
           quantity: 1,
           price: 0,
           image: '/products/pink-salt.jpg',
@@ -453,7 +468,7 @@ export default function CheckoutPage() {
       const isOrderReady = Boolean(receiptUrl || paymentMethod === 'fonepay');
       const cleanOrderNumber = order.order_number.replace(/[^a-zA-Z0-9_-]/g, '');
       const invoiceNumber = `INV-${cleanOrderNumber}`;
-      const invoiceDownloadUrl = `https://naturesmud.shop/api/orders/${encodeURIComponent(cleanOrderNumber)}/invoice`;
+      const invoiceDownloadUrl = `https://naturesmud.com/api/orders/${encodeURIComponent(cleanOrderNumber)}/invoice`;
 
       const itemsListText = orderItems
         .map((it, i) => {
@@ -480,7 +495,7 @@ export default function CheckoutPage() {
         itemsListText ? `🛒 *Items Ordered:*\n${itemsListText}\n` : null,
         `━━━━━━━━━━━━━━━━━━━━`,
         `💰 *Subtotal:* Rs. ${Number(subtotal).toLocaleString()}`,
-        discount > 0 ? `🏷️ *Festival Discount:* - Rs. ${Number(discount).toLocaleString()}` : null,
+        discount > 0 ? `🏷️ *Promo Discount:* - Rs. ${Number(discount).toLocaleString()}` : null,
         `🚚 *Delivery Fee:* ${shipping === 0 ? 'FREE (Order > Rs. 3,000)' : `Rs. ${shipping}`}`,
         `💵 *GRAND TOTAL:* *Rs. ${Number(finalRecordedTotal).toLocaleString()}*`,
         `💳 *Payment Method:* ${paymentMethod === 'fonepay' ? 'FonePay QR Advance' : 'Cash on Delivery (COD)'}`,
@@ -520,6 +535,13 @@ export default function CheckoutPage() {
             hasReceipt: Boolean(receiptUrl),
             receiptUrl,
             paymentReference,
+            trafficChannel: attr.traffic_channel,
+            firstTouchChannel: attr.first_touch_channel,
+            utmSource: attr.utm_source,
+            utmMedium: attr.utm_medium,
+            utmCampaign: attr.utm_campaign,
+            landingPage: attr.landing_page,
+            selfReportedSource: attr.self_reported_source,
           }),
         });
         const notifyData = await notifyRes.json();
@@ -537,6 +559,11 @@ export default function CheckoutPage() {
         discount,
         coupon: appliedCoupon?.code || undefined,
         payment_type: paymentMethod,
+        traffic_channel: attr.traffic_channel,
+        first_touch_channel: attr.first_touch_channel,
+        utm_source: attr.utm_source,
+        utm_medium: attr.utm_medium,
+        utm_campaign: attr.utm_campaign,
         items: orderItems.map((it) => ({
           item_id: it.name,
           item_name: it.name,
@@ -564,7 +591,7 @@ export default function CheckoutPage() {
 
     const cleanOrderNumber = placedOrder.order_number.replace(/[^a-zA-Z0-9_-]/g, '');
     const invoiceNumber = `INV-${cleanOrderNumber}`;
-    const invoiceDownloadUrl = `https://naturesmud.shop/api/orders/${encodeURIComponent(cleanOrderNumber)}/invoice`;
+    const invoiceDownloadUrl = `https://naturesmud.com/api/orders/${encodeURIComponent(cleanOrderNumber)}/invoice`;
 
     const successItemsText = (savedOrderedItems.length > 0 ? savedOrderedItems : [
       { name: 'NaturesMud Himalayan Superfoods Package', weight: '100 GM', quantity: 1, price: total }
@@ -593,7 +620,7 @@ export default function CheckoutPage() {
       successItemsText ? `🛒 *Items Ordered:*\n${successItemsText}\n` : null,
       `━━━━━━━━━━━━━━━━━━━━`,
       `💰 *Subtotal:* Rs. ${Number(subtotal).toLocaleString()}`,
-      discount > 0 ? `🏷️ *Festival Discount:* - Rs. ${Number(discount).toLocaleString()}` : null,
+      discount > 0 ? `🏷️ *Promo Discount:* - Rs. ${Number(discount).toLocaleString()}` : null,
       `🚚 *Delivery Fee:* ${shipping === 0 ? 'FREE (Order > Rs. 3,000)' : `Rs. ${shipping}`}`,
       `💵 *GRAND TOTAL:* *Rs. ${Number(finalAmount).toLocaleString()}*`,
       `💳 *Payment Method:* ${paymentMethod === 'fonepay' ? 'FonePay QR Advance' : 'Cash on Delivery (COD)'}`,
@@ -1180,6 +1207,35 @@ export default function CheckoutPage() {
                     placeholder="e.g. Please call before arriving or deliver between 2pm-5pm."
                   />
                 </div>
+
+                <div className="sm:col-span-2 pt-1">
+                  <p className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                    How did you find NatureMud today? (Optional)
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {SELF_REPORTED_SOURCES.map((sourceOption) => {
+                      const active = selfReportedSource === sourceOption;
+                      return (
+                        <button
+                          key={sourceOption}
+                          type="button"
+                          onClick={() => {
+                            const nextVal = active ? '' : sourceOption;
+                            setSelfReportedSourceState(nextVal);
+                            setSelfReportedSource(nextVal);
+                          }}
+                          className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#2D5A27] text-white border-[#2D5A27]'
+                              : 'bg-[#FAF7F2] text-gray-700 border-gray-200 hover:border-[#2D5A27]/60'
+                          }`}
+                        >
+                          {sourceOption}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1390,16 +1446,16 @@ export default function CheckoutPage() {
 
           {/* Right 5 Cols: Order Summary, Coupon & Action */}
           <div className="lg:col-span-5 space-y-6 sticky top-24">
-            <div className="bg-white rounded-3xl p-6 border-2 border-amber-300/80 shadow-sm space-y-6">
+            <div className="bg-white rounded-3xl p-6 border-2 border-emerald-500/30 shadow-sm space-y-6">
               <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-[#4a0808] text-[10px] font-black uppercase tracking-wider mb-1">
-                  🎉 Dashain Offer Active · Valid Till Dashain End
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider mb-1">
+                  🚚 Free Delivery &amp; Salt Offer Active
                 </span>
-                <h2 className="font-heading font-black text-xl text-gray-900">Dashain Order Summary</h2>
+                <h2 className="font-heading font-black text-xl text-gray-900">Order Summary</h2>
               </div>
 
-              {/* Dashain Status Box */}
-              <div className="rounded-2xl bg-gradient-to-r from-[#5a0b0b] via-[#7f1d1d] to-[#1a3826] p-3.5 text-white text-xs space-y-1.5 border border-amber-400/50">
+              {/* Free Delivery & Free Salt Offer Status Box */}
+              <div className="rounded-2xl bg-gradient-to-r from-[#143025] via-[#1f4831] to-[#1a3826] p-3.5 text-white text-xs space-y-1.5 border border-emerald-400/40">
                 <p className="text-emerald-200 font-semibold">
                   {unlockedFreeShipping
                     ? '✓ FREE Delivery Unlocked (Order Over Rs. 3,000)!'
@@ -1407,8 +1463,8 @@ export default function CheckoutPage() {
                 </p>
                 <p className="text-rose-200 font-semibold">
                   {unlockedFreePinkSalt
-                    ? '🎁 FREE Himalayan Pink Salt (200 GM) Gift Unlocked!'
-                    : `🎁 Add ${formatPrice(freePinkSaltThreshold - subtotal)} more for FREE Pink Salt (200g)!`}
+                    ? '🧂 FREE Himalayan Pink Salt (200 GM) Gift Unlocked!'
+                    : `🧂 Add ${formatPrice(freePinkSaltThreshold - subtotal)} more for FREE Pink Salt (200g)!`}
                 </p>
               </div>
 
@@ -1451,7 +1507,7 @@ export default function CheckoutPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <span className="text-[9px] font-black uppercase tracking-wider bg-rose-600 text-white px-1.5 py-0.5 rounded-full">
-                        🎁 Free Dashain Gift
+                        🧂 Free Salt Offer
                       </span>
                       <p className="text-xs font-bold text-gray-900 truncate mt-0.5">
                         Himalayan Pink Salt (200 GM)

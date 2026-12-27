@@ -1,7 +1,7 @@
 {
-  "name": "naturesmud.com · naturesmud.shop",
-  "short_name": "naturesmud.com",
-  "description": "naturesmud.com & naturesmud.shop — Pure Himalayan organic superfoods, naturally dehydrated fruit powders, wild honey and mountain nuts.",
+  "name": "NatureMud",
+  "short_name": "NatureMud",
+  "description": "NatureMud Nepal — Pure Himalayan organic superfoods, naturally dehydrated fruit powders, wild honey and mountain nuts.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF7F2",

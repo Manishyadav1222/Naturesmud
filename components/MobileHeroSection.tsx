@@ -28,7 +28,6 @@ import { useCartStore } from '@/lib/store/cart-store';
 import { useUIStore } from '@/lib/store/ui-store';
 import { formatPrice } from '@/lib/utils';
 import { products, getProductBySlug } from '@/lib/data/products';
-import { isDashainOfferActive } from '@/lib/data/dashain-offer';
 
 export interface MobileHeroPoster {
   id: string;
@@ -50,21 +49,106 @@ export interface MobileHeroPoster {
 
 const RAW_MOBILE_POSTERS: MobileHeroPoster[] = [
   {
-    id: 'dashain-offer-2026',
-    name: 'Dashain, Tihar & Chhath Festive Offer',
-    subname: 'Tihar Bhai Masala & Chhath Puja Gifts · Free Delivery Over Rs. 3,000 · Free Pink Salt Over Rs. 5,000+',
-    slug: 'dashain-offer',
-    image: '/images/posters/dashain-offer-poster.jpg',
-    price: 3000,
-    originalPrice: 3500,
-    weight: 'All 32 Products',
-    badge: '🎉 Dashain, Tihar & Chhath Offer',
-    primary: '#7F1D1D',
-    secondary: '#5A0B0B',
-    accent: '#FDE047',
-    bgTint: 'rgba(127, 29, 29, 0.10)',
-    overlayFrom: 'rgba(127,29,29,0.35)',
-    overlayTo: 'rgba(40,5,5,0.88)',
+    id: '198',
+    name: 'Roasted Makhana Powder 200gm',
+    subname: 'Pure Gently Roasted Mithila Fox Nuts (Lotus Seeds) – Porridge, Smoothie, Kheer & Pancake',
+    slug: 'roasted-makhana-powder-200gm',
+    image: '/products/roasted-makhana-powder.jpg',
+    price: 950,
+    originalPrice: 950,
+    weight: '200 GM',
+    badge: '🌿 200gm Jar · No Added Sugar',
+    primary: '#1E6B1E',
+    secondary: '#14532D',
+    accent: '#84CC16',
+    bgTint: 'rgba(30, 107, 30, 0.08)',
+    overlayFrom: 'rgba(30,107,30,0.30)',
+    overlayTo: 'rgba(10,38,14,0.88)',
+  },
+  {
+    id: '199',
+    name: 'Nuts & Seeds Powder',
+    subname: '8 Nutritious Ingredients – Kajoo, Badam, Makhana, Pista, Pumpkin, Sunflower, Chia & Flax Seeds',
+    slug: 'nuts-and-seeds-powder',
+    image: '/products/nuts-and-seeds-powder.jpg',
+    price: 650,
+    originalPrice: 650,
+    weight: '100 GM',
+    badge: '✨ 8 Nutritious Ingredients',
+    primary: '#6D1432',
+    secondary: '#4A0D22',
+    accent: '#D4AF37',
+    bgTint: 'rgba(109, 20, 50, 0.08)',
+    overlayFrom: 'rgba(109,20,50,0.32)',
+    overlayTo: 'rgba(36,6,18,0.90)',
+  },
+  {
+    id: '191',
+    name: 'Dried Mix Berries',
+    subname: 'A Premium Blend of Gently Dried Berries – Strawberries, Blueberries, Raspberries, Blackberries & Cranberries',
+    slug: 'dried-mix-berries',
+    image: '/products/dried-mix-berries-clean.jpg',
+    price: 650,
+    originalPrice: 750,
+    weight: '100 GM',
+    badge: '🫐 5-Berry Antioxidant Blend',
+    primary: '#7E1D4F',
+    secondary: '#581236',
+    accent: '#F472B6',
+    bgTint: 'rgba(126, 29, 79, 0.08)',
+    overlayFrom: 'rgba(126,29,79,0.32)',
+    overlayTo: 'rgba(40,5,24,0.88)',
+  },
+  {
+    id: '190',
+    name: 'ABC Powder',
+    subname: 'Himalayan Apple, Beetroot & Carrot – 15-Second Morning Glow & Gym Stamina Elixir',
+    slug: 'abc-powder',
+    image: '/products/abc-powder.jpg',
+    price: 795,
+    originalPrice: 895,
+    weight: '90 GM',
+    badge: '🍎 Morning & Gym Elixir',
+    primary: '#B91C1C',
+    secondary: '#7F1D1D',
+    accent: '#FB7185',
+    bgTint: 'rgba(185, 28, 28, 0.08)',
+    overlayFrom: 'rgba(185,28,28,0.32)',
+    overlayTo: 'rgba(50,5,12,0.88)',
+  },
+  {
+    id: '188',
+    name: 'Kiwi Chips',
+    subname: 'Crispy Air-Dehydrated Nepali Kiwifruit Slices – 0% Added Sugar & 0% Neon Dye',
+    slug: 'kiwi-chips',
+    image: '/products/posters/kiwi-chips-mountain-snack-2k.jpg',
+    price: 550,
+    originalPrice: 650,
+    weight: '100 GM',
+    badge: '🥝 Vitamin C Crunch · 0% Sugar',
+    primary: '#4D7C0F',
+    secondary: '#365314',
+    accent: '#A3E635',
+    bgTint: 'rgba(77, 124, 15, 0.08)',
+    overlayFrom: 'rgba(77,124,15,0.32)',
+    overlayTo: 'rgba(20,35,5,0.88)',
+  },
+  {
+    id: '189',
+    name: 'Pumpkin Powder',
+    subname: '100% Pure Dehydrated Nepali Pharsi – Baby Weaning (6M+), Mothers Soup & Pancakes',
+    slug: 'pumpkin-powder',
+    image: '/products/posters/pumpkin-powder-baby-kitchen-2k.jpg',
+    price: 450,
+    originalPrice: 550,
+    weight: '100 GM',
+    badge: '🎃 Pure Pharsi · Baby & Mothers',
+    primary: '#C2410C',
+    secondary: '#9A3412',
+    accent: '#FB923C',
+    bgTint: 'rgba(194, 65, 12, 0.08)',
+    overlayFrom: 'rgba(194,65,12,0.32)',
+    overlayTo: 'rgba(50,18,5,0.88)',
   },
   {
     id: '2',
@@ -476,15 +560,7 @@ const RAW_MOBILE_POSTERS: MobileHeroPoster[] = [
   },
 ];
 
-export const MOBILE_POSTERS: MobileHeroPoster[] = RAW_MOBILE_POSTERS.filter((poster) => {
-  if (poster.id === 'dashain-offer-2026' || poster.slug === 'dashain-offer') {
-    return isDashainOfferActive();
-  }
-  return true;
-}).map((poster) => {
-  if (poster.id === 'dashain-offer-2026' || poster.slug === 'dashain-offer') {
-    return poster;
-  }
+export const MOBILE_POSTERS: MobileHeroPoster[] = RAW_MOBILE_POSTERS.map((poster) => {
   const canonical = getProductBySlug(poster.slug);
   if (!canonical) return poster;
   return {
@@ -561,7 +637,9 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
   const posters = React.useMemo(() => {
     if (!liveProducts || liveProducts.length === 0) return MOBILE_POSTERS;
     return MOBILE_POSTERS.map((poster) => {
-      const live = liveProducts.find((p) => p.slug === poster.slug || String(p.id) === poster.id);
+      const live =
+        liveProducts.find((p) => p.slug === poster.slug) ||
+        liveProducts.find((p) => !p.slug && String(p.id) === poster.id);
       if (!live) return poster;
       return {
         ...poster,
@@ -581,11 +659,10 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
   const currentPoster = posters[activeIdx] || MOBILE_POSTERS[0];
   const currentStatement = ANIMATED_STATEMENTS[statementIdx];
 
-  const matchedCatalogProduct = liveProducts.find(
-    (p) => p.slug === currentPoster.slug || String(p.id) === currentPoster.id
-  ) || products.find(
-    (p) => p.slug === currentPoster.slug || p.id === currentPoster.id
-  );
+  const matchedCatalogProduct =
+    liveProducts.find((p) => p.slug === currentPoster.slug) ||
+    liveProducts.find((p) => !p.slug && String(p.id) === currentPoster.id) ||
+    products.find((p) => p.slug === currentPoster.slug || p.id === currentPoster.id);
 
   // 4.5-second auto-transition across laptop, tablet & mobile viewports
   useEffect(() => {
@@ -737,7 +814,7 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
             </div>
 
             <div className="relative min-h-[72px] lg:min-h-[78px] flex flex-col justify-center">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`statement-tab-${statementIdx}`}
                   initial={{ opacity: 0, y: 10, filter: 'blur(4px)' }}
@@ -813,7 +890,7 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
                 <span className="text-xs font-heading font-extrabold text-[#242220]">100% Pure</span>
                 <span className="inline-flex items-center gap-1 text-[11px] text-[#242220]/75 font-semibold font-sans">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                  32 Whole-Food SKUs
+                  {liveProducts.length || 39} Whole-Food SKUs
                 </span>
               </div>
             </div>
@@ -843,7 +920,7 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 lg:gap-3 pt-1 w-full max-w-xl">
             {[
-              { value: '32 SKUs', label: 'Whole-Food Range', highlight: true, icon: Users },
+              { value: `${liveProducts.length || 39} SKUs`, label: 'Whole-Food Range', highlight: true, icon: Users },
               { value: '0%', label: 'Additives & Sugar', highlight: false, icon: Sparkles },
               { value: '3 Belts', label: 'Terai · Hills · Peaks', highlight: false, icon: Sprout },
               { value: '77 Districts', label: 'Nepal Delivery', highlight: true, icon: Award },
@@ -871,7 +948,7 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
             onTouchEnd={handleTouchEnd}
           >
             {/* Card Showcase Frame */}
-            <div className="relative w-full aspect-[4/5] md:aspect-[3/4.2] md:min-h-[530px] lg:min-h-0 lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/90 bg-stone-900 group">
+            <div className="relative w-full aspect-[4/5] md:aspect-[3/4.2] md:min-h-[530px] lg:min-h-0 lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/90 bg-[#FAF7F2] group">
               {posters.map((poster, idx) => {
                 const isCurrent = activeIdx === idx;
                 const shouldRenderImage =
@@ -883,23 +960,11 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
                     className={`absolute inset-0 transition-opacity duration-700 ease-in-out cursor-pointer ${
                       isCurrent ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
                     }`}
-                    onClick={() => {
-                      if (poster.id === 'dashain-offer-2026' || poster.slug === 'dashain-offer') {
-                        const el = document.getElementById('dashain-mega-offer');
-                        if (el) el.scrollIntoView({ behavior: 'smooth' });
-                        else window.location.href = '/offers';
-                      } else {
-                        openQuickView(matchedCatalogProduct?.id || poster.slug);
-                      }
-                    }}
+                    onClick={() => openQuickView(matchedCatalogProduct?.id || poster.slug)}
                   >
                     <Image
                       src={poster.image}
-                      alt={
-                        poster.id === 'dashain-offer-2026' || poster.slug === 'dashain-offer'
-                          ? 'NaturesMud Dashain Blessings & Health Festival Offer Poster - Free Delivery & Gift'
-                          : `${poster.name} - 100% Pure NaturesMud Nepal`
-                      }
+                      alt={`${poster.name} - 100% Pure NaturesMud Nepal`}
                       fill
                       priority={idx === 0}
                       sizes="(max-width: 1024px) 50vw, 450px"
@@ -968,19 +1033,9 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
 
                       {/* Action Row */}
                       <div className="flex items-center gap-2 pt-0.5">
-                        {poster.id === 'dashain-offer-2026' || poster.slug === 'dashain-offer' ? (
-                          <Link
-                            href="/offers"
-                            className="flex-1 py-2 px-3.5 rounded-xl font-heading font-bold text-xs text-[#4a0808] shadow-lg active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer relative overflow-hidden bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-110"
-                          >
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>Explore Festival Offers &rarr;</span>
-                          </Link>
-                        ) : (
-                          <>
-                            <button
-                              type="button"
-                              onClick={handleQuickAdd}
+                        <button
+                            type="button"
+                            onClick={handleQuickAdd}
                               className="flex-1 py-2 px-3.5 rounded-xl font-heading font-bold text-xs text-white shadow-lg active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer relative overflow-hidden group/dbtn"
                               style={{
                                 background: `linear-gradient(135deg, ${poster.primary} 0%, ${poster.secondary} 100%)`,
@@ -1008,8 +1063,6 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
                               <span>Buy</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
-                          </>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -1123,7 +1176,7 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
-          <div className="relative w-full aspect-[4/5] xs:aspect-[1/1.18] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80 bg-stone-900 group">
+          <div className="relative w-full aspect-[4/5] xs:aspect-[1/1.18] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80 bg-[#FAF7F2] group">
             {posters.map((poster, idx) => {
               const isCurrent = activeIdx === idx;
               const shouldRenderImage =
@@ -1135,15 +1188,7 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
                   className={`absolute inset-0 transition-opacity duration-700 ease-in-out cursor-pointer ${
                     isCurrent ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
                   }`}
-                  onClick={() => {
-                    if (poster.id === 'dashain-offer-2026' || poster.slug === 'dashain-offer') {
-                      const el = document.getElementById('dashain-mega-offer');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                      else window.location.href = '/offers';
-                    } else {
-                      openQuickView(matchedCatalogProduct?.id || poster.slug);
-                    }
-                  }}
+                  onClick={() => openQuickView(matchedCatalogProduct?.id || poster.slug)}
                 >
                   <Image
                     src={poster.image}
@@ -1212,46 +1257,34 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
                     </div>
 
                     <div className="flex items-center gap-2 pt-0.5">
-                      {poster.id === 'dashain-offer-2026' || poster.slug === 'dashain-offer' ? (
-                        <Link
-                          href="/offers"
-                          className="flex-1 py-2 px-3.5 rounded-xl font-heading font-bold text-xs text-[#4a0808] shadow-lg active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer relative overflow-hidden bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-110"
+                        <button
+                          type="button"
+                          onClick={handleQuickAdd}
+                          className="flex-1 py-2 px-3.5 rounded-xl font-heading font-bold text-xs text-white shadow-lg active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                          style={{
+                            background: `linear-gradient(135deg, ${poster.primary} 0%, ${poster.secondary} 100%)`,
+                          }}
                         >
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span>Explore Festival Offers &rarr;</span>
-                        </Link>
-                      ) : (
-                        <>
-                          <button
-                            type="button"
-                            onClick={handleQuickAdd}
-                            className="flex-1 py-2 px-3.5 rounded-xl font-heading font-bold text-xs text-white shadow-lg active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                            style={{
-                              background: `linear-gradient(135deg, ${poster.primary} 0%, ${poster.secondary} 100%)`,
-                            }}
-                          >
-                            {addedItem === poster.id ? (
-                              <>
-                                <Check className="w-4 h-4 animate-bounce" />
-                                <span>Added to Cart!</span>
-                              </>
-                            ) : (
-                              <>
-                                <ShoppingBag className="w-3.5 h-3.5" />
-                                <span>Quick Add · <strong className="font-black text-amber-200">Rs. {poster.price}</strong></span>
-                              </>
-                            )}
-                          </button>
+                          {addedItem === poster.id ? (
+                            <>
+                              <Check className="w-4 h-4 animate-bounce" />
+                              <span>Added to Cart!</span>
+                            </>
+                          ) : (
+                            <>
+                              <ShoppingBag className="w-3.5 h-3.5" />
+                              <span>Quick Add · <strong className="font-black text-amber-200">Rs. {poster.price}</strong></span>
+                            </>
+                          )}
+                        </button>
 
-                          <Link
-                            href={`/products/${poster.slug}`}
-                            className="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white backdrop-blur-xs border border-white/30 active:scale-95 transition-all flex items-center justify-center"
-                            aria-label="View Details"
-                          >
-                            <ArrowRight className="w-4 h-4" />
-                          </Link>
-                        </>
-                      )}
+                        <Link
+                          href={`/products/${poster.slug}`}
+                          className="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white backdrop-blur-xs border border-white/30 active:scale-95 transition-all flex items-center justify-center"
+                          aria-label="View Details"
+                        >
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
                     </div>
                   </div>
                 </div>
@@ -1308,7 +1341,7 @@ export default function MobileHeroSection({ dynamicProducts }: { dynamicProducts
             </div>
 
             <div className="relative min-h-[108px] flex flex-col items-center justify-center">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`statement-${statementIdx}`}
                   initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}

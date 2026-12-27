@@ -3,10 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Calendar, Clock, Search, ArrowRight, Sparkles, BookOpen } from 'lucide-react';
+import { Calendar, Clock, Search, ArrowRight, Sparkles, BookOpen, Video } from 'lucide-react';
 import BlogLanguageSwitcher from '@/components/BlogLanguageSwitcher';
+import LandingBenefitsRecipesShowcase from '@/components/LandingBenefitsRecipesShowcase';
 import { blogTranslations, blogUiStrings } from '@/lib/data/blog-translations';
 import { BlogPost } from '@/lib/types';
+
+const getBlogNumericId = (id: unknown): number => {
+  const m = String(id ?? '').match(/(\d+)/);
+  return m ? Number(m[1]) : 0;
+};
 
 interface BlogListClientProps {
   initialPosts: BlogPost[];
@@ -32,30 +38,51 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
 
   const ui = blogUiStrings[lang];
 
-  // Map posts according to current language
+  // Map posts according to current language while preserving original ISO rawDate for sorting
   const localizedPosts = initialPosts.map((post) => {
     const tr = blogTranslations[post.slug];
-    if (lang === 'np' && tr) {
+    const ext = post as any;
+    const rawDate = ext.rawDate || post.date;
+    if (lang === 'np' && (tr || ext.titleNp)) {
       return {
         ...post,
-        title: tr.titleNp || post.title,
-        excerpt: tr.excerptNp || post.excerpt,
-        category: tr.categoryNp || post.category,
-        author: tr.authorNp || post.author,
-        date: tr.dateNp || post.date,
-        tags: tr.tagsNp || post.tags,
+        rawDate,
+        title: tr?.titleNp || ext.titleNp || post.title,
+        excerpt: tr?.excerptNp || ext.excerptNp || post.excerpt,
+        category: tr?.categoryNp || ext.categoryNp || post.category,
+        author: tr?.authorNp || ext.authorNp || post.author,
+        date: tr?.dateNp || ext.dateNp || post.date,
+        tags: tr?.tagsNp || ext.tagsNp || post.tags,
       };
     }
-    return post;
+    return { ...post, rawDate };
   });
 
-  // Extract unique categories
-  const categories = ['ALL', ...Array.from(new Set(localizedPosts.map((p) => p.category))).filter(Boolean)];
+  // Extract unique categories, keeping Mother Care right after ALL
+  const uniqueCats = Array.from(new Set(localizedPosts.map((p) => p.category))).filter(Boolean);
+  uniqueCats.sort((a, b) => {
+    const aMc = a.toLowerCase().includes('mother care') || a.includes('मातृ स्याहार');
+    const bMc = b.toLowerCase().includes('mother care') || b.includes('मातृ स्याहार');
+    if (aMc && !bMc) return -1;
+    if (!aMc && bMc) return 1;
+    return 0;
+  });
+  const categories = ['ALL', ...uniqueCats];
 
-  // Filter posts
+  // Filter posts (tolerant across EN/NP Mother Care toggle & Video Blogs showcase)
   const filteredPosts = localizedPosts
     .filter((post) => {
-      const matchesCat = selectedCategory === 'ALL' || post.category === selectedCategory;
+      const selIsMc = selectedCategory.toLowerCase().includes('mother care') || selectedCategory.includes('मातृ स्याहार');
+      const postIsMc = (post.category || '').toLowerCase().includes('mother care') || (post.category || '').includes('मातृ स्याहार');
+      const isVblogPost =
+        String(post.id || '').startsWith('vblog-') ||
+        (post.category || '').startsWith('Vblog') ||
+        (post.category || '').startsWith('भ्लग');
+      const matchesCat =
+        selectedCategory === 'ALL' ||
+        (selectedCategory === 'ALL_VBLOGS' && isVblogPost) ||
+        post.category === selectedCategory ||
+        (selIsMc && postIsMc);
       const matchesSearch =
         searchTerm.trim() === '' ||
         post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -64,10 +91,10 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
       return matchesCat && matchesSearch;
     })
     .sort((a, b) => {
-      const timeA = new Date(a.date || 0).getTime();
-      const timeB = new Date(b.date || 0).getTime();
+      const timeA = new Date((a as any).rawDate || a.date || 0).getTime() || 0;
+      const timeB = new Date((b as any).rawDate || b.date || 0).getTime() || 0;
       if (timeB !== timeA) return timeB - timeA;
-      return Number(b.id || 0) - Number(a.id || 0);
+      return getBlogNumericId(b.id) - getBlogNumericId(a.id);
     });
 
   const featured = filteredPosts[0];
@@ -113,6 +140,21 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
             <p className="text-white/80 text-sm sm:text-base mt-3 leading-relaxed font-body">
               {ui.pageSubtitle}
             </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                href="/vlogs"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#C9982A] px-4 py-2 text-xs font-extrabold text-[#1E3A18] hover:bg-[#e1b145] transition-colors shadow-md"
+              >
+                <Video className="w-3.5 h-3.5" />
+                {lang === 'en' ? 'Open 38 Product Video Blogs Hub (/vlogs)' : 'सबै ३८ भिडियो ब्लग हब खोल्नुहोस् (/vlogs)'}
+              </Link>
+              <Link
+                href="/recipes/5-minute-pumpkin-powder-puree-skillet-flatbread"
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/25 px-4 py-2 text-xs font-bold text-white hover:bg-white/20 transition-colors"
+              >
+                {lang === 'en' ? 'Featured: Pumpkin Video Analysis (0:45)' : 'विशेष: फर्सी धुलो भिडियो विश्लेषण (0:45)'}
+              </Link>
+            </div>
           </div>
 
           {/* Search bar inside hero */}
@@ -150,22 +192,42 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
       <section className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs w-full max-w-full overflow-hidden">
         <div className="container-nm px-4 py-3 max-w-6xl mx-auto flex items-center justify-between gap-4 w-full max-w-full overflow-hidden">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full max-w-full">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => {
-                  setSelectedCategory(cat);
-                  setVisibleCount(12);
-                }}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-[#2D5A27] text-white shadow-sm'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
-                }`}
-              >
-                {cat === 'ALL' ? ui.filterAll : cat}
-              </button>
-            ))}
+            <button
+              onClick={() => {
+                setSelectedCategory('ALL_VBLOGS');
+                setVisibleCount(12);
+              }}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                selectedCategory === 'ALL_VBLOGS'
+                  ? 'bg-[#C9982A] text-[#1E3A18] shadow-sm'
+                  : 'bg-amber-50 text-amber-900 border border-amber-300/70 hover:bg-amber-100'
+              }`}
+            >
+              <Video className="w-3.5 h-3.5" />
+              {lang === 'en' ? 'Video Blogs (38)' : 'भिडियो ब्लग (३८)'}
+            </button>
+            {categories.map((cat) => {
+              const isMotherCare = cat.toLowerCase().includes('mother care') || cat.includes('मातृ स्याहार');
+              return (
+                <button
+                  key={cat}
+                  onClick={() => {
+                    setSelectedCategory(cat);
+                    setVisibleCount(12);
+                  }}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                    selectedCategory === cat
+                      ? 'bg-[#2D5A27] text-white shadow-sm'
+                      : isMotherCare
+                      ? 'bg-emerald-50 text-[#2D5A27] border border-[#2D5A27]/30 hover:bg-[#2D5A27]/15'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
+                  }`}
+                >
+                  {isMotherCare && <span className="w-2 h-2 rounded-full bg-[#C9982A]" />}
+                  {cat === 'ALL' ? ui.filterAll : cat}
+                </button>
+              );
+            })}
           </div>
 
           <div className="shrink-0 hidden md:block">
@@ -176,7 +238,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
         </div>
       </section>
 
-      {/* Articles Feed */}
+      {/* Articles Feed — newest blogs appear immediately at the top */}
       <main className="container-nm px-4 py-10 sm:py-14 max-w-6xl mx-auto w-full max-w-full overflow-hidden">
         {filteredPosts.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-3xl border border-gray-200 p-8 shadow-xs">
@@ -199,6 +261,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
             {featured && (
               <Link
                 href={`/blog/${featured.slug}`}
+                prefetch={false}
                 className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-gray-100 min-h-[260px]">
@@ -261,6 +324,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                   <Link
                     key={post.id}
                     href={`/blog/${post.slug}`}
+                    prefetch={false}
                     className="group bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
@@ -323,6 +387,65 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
           </div>
         )}
       </main>
+
+      {/* Benefits & Recipes One-by-One · Nepal Launch Spotlight (moved from Home to Blog) */}
+      <LandingBenefitsRecipesShowcase />
+
+      {/* Mother Care Dedicated Hub Strip */}
+      {(() => {
+        const motherCareCat = categories.find(
+          (c) => c.toLowerCase().includes('mother care') || c.includes('मातृ स्याहार')
+        );
+        const motherCareCount = localizedPosts.filter(
+          (p) => (p.category || '').toLowerCase().includes('mother care') || (p.category || '').includes('मातृ स्याहार')
+        ).length;
+        if (!motherCareCat || motherCareCount === 0) return null;
+        const isViewingMotherCare = selectedCategory === motherCareCat;
+        return (
+          <section className="container-nm px-4 pb-12 max-w-6xl mx-auto">
+            <div className="rounded-3xl bg-gradient-to-r from-[#2D5A27] via-[#23471e] to-[#1a3816] text-white p-6 sm:p-8 shadow-lg border border-[#C9982A]/30 flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C9982A]/25 text-[#FDE68A] border border-[#C9982A]/40 text-[11px] font-black uppercase tracking-wider">
+                  <span>● {lang === 'en' ? 'Dedicated Section' : 'विशेष खण्ड'}</span>
+                  <span>•</span>
+                  <span>{motherCareCount} {lang === 'en' ? 'Bilingual Illustrated Guides' : 'सचित्र द्विभाषी गाइडहरू'}</span>
+                </div>
+                <h2 className="font-heading font-black text-xl sm:text-2xl text-white">
+                  {lang === 'en'
+                    ? 'Mother Care Library: Pregnancy, Safe Birth, Postpartum & Newborn Guides'
+                    : 'मातृ तथा नवजात शिशु स्याहार पुस्तकालय (गर्भावस्था देखि २ वर्षसम्म)'}
+                </h2>
+                <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
+                  {lang === 'en'
+                    ? 'Evidence-based articles adapted for Nepali mothers and families from JHPIEGO/ACCESS Skilled Maternal & Newborn Care & Nepal MOH216, with visual infographics and 4-5 clinical illustrations in English & Nepali.'
+                    : 'नेपालको स्वास्थ्य मन्त्रालय (MOH216) र JHPIEGO मातृ-शिशु स्याहार गाइडमा आधारित ५६ विस्तृत सचित्र र इन्फोग्राफिकसहितका नेपाली तथा अंग्रेजी लेखहरू।'}
+                </p>
+              </div>
+              <div className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(isViewingMotherCare ? 'ALL' : motherCareCat);
+                    setVisibleCount(18);
+                  }}
+                  className="px-5 py-3 rounded-2xl bg-[#C9982A] hover:bg-[#b58722] text-white font-heading font-black text-xs sm:text-sm shadow-md transition-all cursor-pointer flex items-center gap-2"
+                >
+                  <span>
+                    {isViewingMotherCare
+                      ? lang === 'en'
+                        ? 'Show All Categories'
+                        : 'सबै विषय हेर्नुहोस्'
+                      : lang === 'en'
+                      ? `Explore Mother Care (${motherCareCount})`
+                      : `मातृ स्याहार खण्ड हेर्नुहोस् (${motherCareCount})`}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
     </div>
   );
 }

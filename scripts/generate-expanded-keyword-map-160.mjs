@@ -44,6 +44,10 @@ const NEPALI_PRODUCT_NAMES = {
   'pure-mountain-himalayan-shilajit-resin': { dev: 'शुद्ध हिमाली शिलाजित', rom: 'Pure Himalayan Shilajit Resin' },
   'flax-seeds': { dev: 'आलसको दाना', rom: 'Alash ko Dana / Flax Seeds' },
   'premium-pistachio-roasted-salted': { dev: 'भुटेको नुनिलो पिस्ता', rom: 'Bhuteko Pista / Roasted Pistachio' },
+  'dried-mix-berries': { dev: 'सुकाएको मिक्स बेरी', rom: 'Dried Mix Berries / Mixed Berries Nepal' },
+  'abc-powder': { dev: 'एबीसी पाउडर (स्याउ चुकन्दर गाजर)', rom: 'ABC Powder Apple Beetroot Carrot Nepal' },
+  'kiwi-chips': { dev: 'सुकाएको किवी चिप्स', rom: 'Dried Kiwi Chips Nepal' },
+  'pumpkin-powder': { dev: 'फर्सीको धुलो', rom: 'Pharsi ko Dhulo / Pumpkin Powder' },
 };
 
 const keywordEntries = [];

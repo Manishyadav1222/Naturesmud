@@ -56,7 +56,7 @@ const navItems: NavItem[] = [
     icon: <Megaphone className="h-4 w-4" />,
     permission: PERMISSIONS.MANAGE_CAMPAIGNS,
     children: [
-      { label: 'Festival Offers & Combos', href: '/admin/marketing/offers', icon: <Circle className="h-3 w-3" /> },
+      { label: 'Offers & Combos', href: '/admin/marketing/offers', icon: <Circle className="h-3 w-3" /> },
       { label: 'Campaigns', href: '/admin/marketing/campaigns', icon: <Circle className="h-3 w-3" /> },
       { label: 'Coupons & Deals', href: '/admin/marketing/coupons', icon: <Circle className="h-3 w-3" /> },
       { label: 'Social Media', href: '/admin/marketing/social', icon: <Circle className="h-3 w-3" /> },
@@ -76,6 +76,7 @@ const navItems: NavItem[] = [
   { label: 'Messages', href: '/admin/messages', icon: <MessageCircle className="h-4 w-4" />, permission: PERMISSIONS.MANAGE_MESSAGES },
   { label: 'Analytics', href: '/admin/analytics', icon: <BarChart3 className="h-4 w-4" />, permission: PERMISSIONS.VIEW_ANALYTICS },
   { label: 'SEO & GEO Centre', href: '/admin/seo', icon: <Globe className="h-4 w-4" />, permission: PERMISSIONS.VIEW_DASHBOARD },
+  { label: 'Daraz Nepal Hub', href: '/admin/daraz', icon: <Store className="h-4 w-4" />, permission: PERMISSIONS.VIEW_PRODUCTS },
   { label: 'Reports', href: '/admin/reports', icon: <FileBarChart className="h-4 w-4" />, permission: PERMISSIONS.VIEW_REPORTS },
   { label: 'Users & Roles', href: '/admin/users', icon: <UsersIcon className="h-4 w-4" />, permission: PERMISSIONS.MANAGE_USERS },
   { label: 'Notifications', href: '/admin/notifications', icon: <Bell className="h-4 w-4" />, permission: PERMISSIONS.MANAGE_NOTIFICATIONS },

@@ -56,6 +56,8 @@ interface AnalyticsPayload {
   salesByRegion: Array<{ region: string; orders: number; revenue: number }>;
   categoryBreakdown: Array<{ category: string; productCount: number; totalSold: number | string; revenue: number | string }>;
   ordersByStatus: Record<string, number>;
+  channelBreakdown?: Array<{ channel: string; orders: number; revenue: number; tracked: boolean }>;
+  attributionCoverage?: { trackedOrders: number; untrackedOrders: number };
 }
 
 const PIE_COLORS = ['#2D5A27', '#C9982A', '#3B82F6', '#8B5CF6', '#EC4899', '#10B981', '#F59E0B'];
@@ -178,6 +180,8 @@ export default function AdminAnalyticsPage() {
   const topProducts = data?.topProducts || [];
   const categoryBreakdown = data?.categoryBreakdown || [];
   const salesByRegion = data?.salesByRegion || [];
+  const channelBreakdown = data?.channelBreakdown || [];
+  const attributionCoverage = data?.attributionCoverage;
   const hasOrders = summary.totalOrders > 0;
 
   return (
@@ -498,6 +502,53 @@ export default function AdminAnalyticsPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Customer Acquisition Channels (Attribution) */}
+      <Card className="rounded-2xl shadow-xs border-gray-200">
+        <CardHeader>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <CardTitle className="text-base font-bold text-gray-900 flex items-center gap-2">
+                <Users className="w-4 h-4 text-emerald-600" /> Customer Acquisition Channels (How Customers Reach Checkout)
+              </CardTitle>
+              <p className="text-xs text-gray-500 mt-0.5">
+                First-party UTM, Google Business Profile (GBP), Google Search, AI Search & Social referral attribution captured per order
+              </p>
+            </div>
+            {attributionCoverage && (
+              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                {attributionCoverage.trackedOrders} Tracked · {attributionCoverage.untrackedOrders} Pre-Attribution
+              </span>
+            )}
+          </div>
+        </CardHeader>
+        <CardContent>
+          {channelBreakdown.length > 0 ? (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {channelBreakdown.map((ch) => (
+                <div
+                  key={ch.channel}
+                  className="p-3.5 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-gray-900 truncate">{ch.channel}</p>
+                    <p className="text-[11px] text-gray-500 mt-0.5">
+                      {ch.orders} order{ch.orders === 1 ? '' : 's'} · {ch.tracked ? 'Live UTM/Referrer' : 'Legacy Order'}
+                    </p>
+                  </div>
+                  <span className="text-xs font-black text-[#2D5A27] shrink-0">
+                    Rs. {formatNumber(ch.revenue)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-gray-500">
+              Channel attribution breakdown will populate automatically as new orders arrive with UTM, Google Business Profile, or referrer tags.
+            </p>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

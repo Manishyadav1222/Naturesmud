@@ -63,6 +63,14 @@ export interface CreateOrderPayload {
   coupon_code?: string;
   gift_note?: string;
   notes?: string;
+  traffic_channel?: string;
+  first_touch_channel?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  referrer_host?: string;
+  landing_page?: string;
+  self_reported_source?: string;
 }
 
 interface BackendProduct { id: number; name: string; slug: string; }

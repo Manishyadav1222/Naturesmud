@@ -1,11 +1,13 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Shipping & Delivery Policy in Nepal | NaturesMud',
+  title: {
+    absolute: 'Shipping & Delivery Policy in Nepal | NatureMud',
+  },
   description:
     'NaturesMud Nepal shipping policy: 24-48h Kathmandu delivery (Rs. 100), 2-5 days across all 77 districts (Rs. 150). Free delivery on orders over Rs. 3,000.',
   alternates: {
-    canonical: 'https://naturesmud.shop/shipping-policy',
+    canonical: 'https://naturesmud.com/shipping-policy',
   },
 };
 

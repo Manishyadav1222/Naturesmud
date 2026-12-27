@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, Truck, Leaf, ShieldCheck, ArrowRight, Sparkles, Send } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, Truck, Leaf, ShieldCheck, ArrowRight, Sparkles, Send, ShoppingBag } from 'lucide-react';
 import { footerLinks, siteConfig } from '@/lib/site';
 import Logo from './Logo';
 
@@ -115,6 +115,16 @@ export default function Footer() {
                   <social.icon className="w-3.5 h-3.5" />
                 </a>
               ))}
+              <a
+                href={siteConfig.social.daraz}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Official Daraz Store"
+                className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg bg-orange-500/15 border border-orange-400/30 hover:bg-orange-500/30 transition-all text-[11px] font-bold text-orange-200 hover:text-white"
+              >
+                <ShoppingBag className="w-3 h-3 text-orange-300" />
+                <span>Daraz Store</span>
+              </a>
             </div>
           </div>
 
@@ -143,6 +153,58 @@ export default function Footer() {
                 </ul>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Popular Dry Fruits & Powders Nepal SEO Hub Bar */}
+        <div className="mt-8 pt-6 border-t border-white/10">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-primary-300 mb-2.5">
+            Popular Dry Fruits &amp; Superfood Locations in Nepal:
+          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-white/60">
+            <Link href="/dry-fruits-in-nepal" className="hover:text-gold transition-colors font-medium">Dry Fruits in Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/dry-fruits-price-in-nepal" className="hover:text-gold transition-colors font-medium">Dry Fruits Price in Nepal 2026</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/dry-fruits-in-kathmandu" className="hover:text-gold transition-colors font-medium">Dry Fruits in Kathmandu</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/dry-fruits-near-me-kathmandu" className="hover:text-gold transition-colors font-medium">Dry Fruits Near Me Kathmandu</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/dry-fruits-in-pokhara" className="hover:text-gold transition-colors font-medium">Dry Fruits in Pokhara</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/dehydrated-fruits-in-kathmandu" className="hover:text-gold transition-colors font-medium">Dehydrated Fruits Kathmandu</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/powders-in-nepal" className="hover:text-gold transition-colors font-medium">Superfood Powders Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/powders-in-kathmandu" className="hover:text-gold transition-colors font-medium">Powders in Kathmandu</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/locations" className="hover:text-gold transition-colors font-medium">Nepal Store Locations</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/products/premium-cashewnuts" className="hover:text-gold transition-colors">Kaju (Cashews) Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/products/raw-himalayan-almonds" className="hover:text-gold transition-colors">Badam (Almonds) Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/products/dry-figs-anjeer" className="hover:text-gold transition-colors">Anjeer (Dry Figs) Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/products/premium-pistachio-roasted-salted" className="hover:text-gold transition-colors">Pista (Pistachios) Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/products/makhana-fox-nuts" className="hover:text-gold transition-colors">Himalayan Makhana</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/dried-mix-berries-price-in-nepal" className="hover:text-gold transition-colors font-medium">Dried Mix Berries Price Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/dried-mix-berries-in-kathmandu" className="hover:text-gold transition-colors">Dried Mix Berries Kathmandu</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/abc-powder-price-in-nepal" className="hover:text-gold transition-colors font-medium">ABC Powder Price Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/abc-powder-in-kathmandu" className="hover:text-gold transition-colors">ABC Powder Kathmandu</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/kiwi-chips-price-in-nepal" className="hover:text-gold transition-colors font-medium">Kiwi Chips Price Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/kiwi-chips-in-kathmandu" className="hover:text-gold transition-colors">Kiwi Chips Kathmandu</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/pumpkin-powder-price-in-nepal" className="hover:text-gold transition-colors font-medium">Pumpkin Powder Price Nepal</Link>
+            <span className="text-white/20">•</span>
+            <Link href="/pumpkin-powder-near-me-kathmandu" className="hover:text-gold transition-colors">Pumpkin Powder Near Me</Link>
           </div>
         </div>
 
@@ -188,7 +250,14 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="relative border-t border-white/10 bg-black/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-xs text-white/50">
-          <p>© {new Date().getFullYear()} NaturesMud Nepal. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} NaturesMud Nepal. All rights reserved.{' '}
+            <span className="text-white/30 mx-1">·</span>{' '}
+            Founded by{' '}
+            <Link href="/about#leadership" className="text-white/75 hover:text-gold transition-colors font-medium">
+              {siteConfig.founder.name}
+            </Link>
+          </p>
           <div className="flex flex-wrap justify-center gap-3 sm:gap-5">
             {[
               { label: 'Privacy', href: '/privacy-policy' },

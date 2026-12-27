@@ -56,39 +56,39 @@ interface CatalogProduct {
 
 const FESTIVE_PRESETS = [
   {
-    name: '🇳🇵 Dashain Maha Utsav',
-    title: 'Dashain Maha Utsav Family Celebration Combo',
+    name: '🌿 Himalayan Superfood Trio',
+    title: 'Himalayan Superfood Family Celebration Combo',
     subtitle: 'Mustang Forest Honey, Crunchy Himalayan Walnuts & Roasted Almonds',
-    festivalName: '🇳🇵 Dashain Maha Dhamaka Offer',
-    badge: '5% OFF · Festive Special',
-    categoryIcon: '🇳🇵',
-    categoryLabel: 'Festival Dhamaka',
+    festivalName: '🌿 Storewide Value Bundle',
+    badge: '5% OFF · Storewide Combo',
+    categoryIcon: '🌿',
+    categoryLabel: 'Value Bundle',
     discountPercentage: 5,
     couponCode: 'STORE5',
-    tag: 'Limited Festive Stock',
+    tag: 'Customer Favorite',
     themeColor: 'gold' as const,
     highlights: [
-      'Free Express Delivery Across Nepal',
-      'Special Festive Wooden Gift Box',
+      'Counts Toward Free Delivery Over Rs. 3,000',
+      'Free Pink Salt (200 GM) Over Rs. 5,000+',
       '100% Pure Himalayan Natural',
     ],
   },
   {
-    name: '✨ Tihar Bhaitika Box',
-    title: 'Tihar Special Bhaitika Himalayan Gift Box',
-    subtitle: 'Raw Mountain Honey + Organic Walnuts + Roasted Almonds in Deluxe Gift Box',
-    festivalName: '✨ Tihar Bhaitika Gift Box Campaign',
+    name: '🎁 Family Dry Fruit Box',
+    title: 'Himalayan Premium Dry Fruit Gift Box',
+    subtitle: 'Raw Mountain Honey + Organic Walnuts + Roasted Almonds in Glass Jars',
+    festivalName: '🎁 Family Gift Box Campaign',
     badge: '5% OFF · Premium Gift Edition',
     categoryIcon: '🎁',
-    categoryLabel: 'Tihar Gift Box',
+    categoryLabel: 'Gift Box',
     discountPercentage: 5,
     couponCode: 'STORE5',
-    tag: 'Bhai Tihar Bestseller',
+    tag: 'Bestseller Pack',
     themeColor: 'amber' as const,
     highlights: [
-      'Traditional Festive Gift Packaging',
-      'Handwritten Personalized Blessing Card',
-      'Doorstep Delivery Before Bhaitika',
+      'Airtight Reusable Glass Jars',
+      'Handwritten Personalized Gift Note',
+      'Doorstep Delivery Across All 77 Districts',
     ],
   },
   {
@@ -581,26 +581,26 @@ function OfferEditorModal({
   const [form, setForm] = useState({
     title: '',
     subtitle: '',
-    festivalName: '🇳🇵 Dashain & Tihar Maha Utsav Offer',
-    badge: '5% OFF · Festival Dhamaka',
-    categoryIcon: '🇳🇵',
-    categoryLabel: 'Festival Dhamaka',
+    festivalName: '🌿 Storewide Value Bundle',
+    badge: '5% OFF · Storewide Combo',
+    categoryIcon: '🌿',
+    categoryLabel: 'Value Bundle',
     discountPercentage: '5',
     originalPrice: '0',
     offerPrice: '0',
     couponCode: 'STORE5',
-    startDate: '2026-09-01',
-    endDate: '2026-09-30',
-    tag: 'Limited Festive Stock',
+    startDate: '2026-01-01',
+    endDate: '2027-12-31',
+    tag: 'Customer Favorite',
     themeColor: 'gold' as FestivalOffer['themeColor'],
-    isFestival: true,
+    isFestival: false,
     isActive: true,
   });
 
   const [selectedItems, setSelectedItems] = useState<OfferItem[]>([]);
   const [highlights, setHighlights] = useState<string[]>([
-    'Free Express Doorstep Delivery Across Nepal',
-    'Special Festive Wooden Gift Box Packaging',
+    'Counts Toward Free Delivery Over Rs. 3,000',
+    'Free Pink Salt (200 GM) Over Rs. 5,000+',
     '0 Additives · 0 Preservatives · 100% Pure',
   ]);
   const [newHighlight, setNewHighlight] = useState('');
@@ -615,19 +615,19 @@ function OfferEditorModal({
         setForm({
           title: offer.title || '',
           subtitle: offer.subtitle || '',
-          festivalName: offer.festivalName || '🇳🇵 Dashain & Tihar Maha Utsav Offer',
+          festivalName: offer.festivalName || '🌿 Storewide Value Bundle',
           badge: offer.badge || '5% OFF · Special Offer',
-          categoryIcon: offer.categoryIcon || '🇳🇵',
-          categoryLabel: offer.categoryLabel || 'Festival Dhamaka',
+          categoryIcon: offer.categoryIcon || '🌿',
+          categoryLabel: offer.categoryLabel || 'Value Bundle',
           discountPercentage: String(offer.discountPercentage || 5),
           originalPrice: String(offer.originalPrice || 0),
           offerPrice: String(offer.offerPrice || 0),
           couponCode: offer.couponCode || 'STORE5',
-          startDate: offer.startDate || '2026-09-01',
-          endDate: offer.endDate || '2026-09-30',
+          startDate: offer.startDate || '2026-01-01',
+          endDate: offer.endDate || '2027-12-31',
           tag: offer.tag || 'Bestseller Combo',
           themeColor: offer.themeColor || 'gold',
-          isFestival: offer.isFestival !== false,
+          isFestival: Boolean(offer.isFestival),
           isActive: offer.isActive !== false,
         });
         setSelectedItems(offer.items || []);
@@ -635,8 +635,8 @@ function OfferEditorModal({
           offer.highlights && offer.highlights.length > 0
             ? offer.highlights
             : [
-                'Free Express Delivery Across Nepal',
-                'Special Festive Gift Packaging',
+                'Counts Toward Free Delivery Over Rs. 3,000',
+                'Free Pink Salt (200 GM) Over Rs. 5,000+',
                 '100% Pure Himalayan Natural',
               ]
         );
@@ -655,12 +655,12 @@ function OfferEditorModal({
         const offerTotal = Math.round(originalTotal * (1 - discountPct / 100));
 
         setForm({
-          title: 'Dashain & Tihar Maha Utsav Himalayan Combo',
+          title: 'Himalayan Superfood Value Combo',
           subtitle: 'Pure Himalayan Superfood Bundle with Honey, Walnuts & Roasted Almonds',
-          festivalName: '🇳🇵 Dashain & Tihar Maha Dhamaka Offer',
-          badge: '5% OFF · Festive Dhamaka',
-          categoryIcon: '🇳🇵',
-          categoryLabel: 'Festival Dhamaka',
+          festivalName: '🌿 Storewide Value Bundle',
+          badge: '5% OFF · Storewide Combo',
+          categoryIcon: '🌿',
+          categoryLabel: 'Value Bundle',
           discountPercentage: String(discountPct),
           originalPrice: String(originalTotal),
           offerPrice: String(offerTotal),
@@ -945,7 +945,7 @@ function OfferEditorModal({
                     />
                     <Input
                       required
-                      placeholder="e.g. Festival Dhamaka"
+                      placeholder="e.g. Value Bundle"
                       value={form.categoryLabel}
                       onChange={(e) => setForm({ ...form, categoryLabel: e.target.value })}
                     />
@@ -955,7 +955,7 @@ function OfferEditorModal({
                 <div>
                   <label className="mb-1 block text-xs font-bold text-gray-700">Ribbon Tag / Badge</label>
                   <Input
-                    placeholder="e.g. Limited Festive Stock"
+                    placeholder="e.g. Limited Offer"
                     value={form.tag}
                     onChange={(e) => setForm({ ...form, tag: e.target.value })}
                   />

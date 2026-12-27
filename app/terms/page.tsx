@@ -1,16 +1,18 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Terms & Conditions | NaturesMud Nepal',
+  title: {
+    absolute: 'Terms & Conditions | NatureMud Nepal',
+  },
   description:
     'Review terms and conditions for ordering pure dehydrated fruits, superfood powders and nuts from NaturesMud Nepal. Fair pricing, COD, and dispute terms.',
   alternates: {
-    canonical: 'https://naturesmud.shop/terms',
+    canonical: 'https://naturesmud.com/terms',
   },
 };
 
 const sections = [
-  { title: '1. Acceptance of Terms', content: 'By accessing and using the NaturesMud website (https://naturesmud.shop), you accept and agree to be bound by these Terms and Conditions. If you do not agree, please do not use our services.' },
+  { title: '1. Acceptance of Terms', content: 'By accessing and using the NaturesMud website (https://naturesmud.com), you accept and agree to be bound by these Terms and Conditions. If you do not agree, please do not use our services.' },
   { title: '2. Products & Pricing', content: 'All product descriptions, images, and pricing are subject to change without notice. We reserve the right to modify or discontinue products at any time. Prices are listed in Nepalese Rupees (NPR) and include applicable taxes unless stated otherwise.' },
   { title: '3. Orders & Payment', content: 'All orders are subject to acceptance and availability. We reserve the right to refuse or cancel any order. We accept eSewa, Khalti, FonePay QR, and Cash on Delivery (COD).' },
   { title: '4. Shipping & Delivery', content: 'We aim to deliver within 1-2 business days within Kathmandu Valley and 2-5 business days for other regions in Nepal. Delivery times are estimates and not guaranteed. Risk of loss passes to you upon delivery.' },

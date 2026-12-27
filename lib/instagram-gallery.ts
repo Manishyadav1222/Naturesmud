@@ -45,7 +45,7 @@ export const defaultInstagramSettings: InstagramSettings = {
 export const defaultInstagramGalleryPosts: InstagramGalleryPost[] = [
   {
     id: 'insta_nm_refreshing_trio',
-    caption: 'Stay Refreshed Naturally 🏔️ Pure Himalayan Dried Blueberries, Dates Powder & Beetroot Powder — 100% real whole foods sealed in reusable glass jars with 0 additives and 0 added sugar. #NaturesMud #NepalSuperfoods #PureFoodRealNature',
+    caption: 'Stay Refreshed Naturally 🏔️ Pure Himalayan Dried Blueberries, Dates Powder & Beetroot Powder — 100% real whole foods sealed in reusable glass jars with 0 artificial preservatives. #NaturesMud #NepalSuperfoods #PureFoodRealNature',
     media_type: 'IMAGE',
     media_url: '/images/lifestyle/naturesmud-refreshing-trio-jars.jpg',
     permalink: 'https://www.instagram.com/naturesmud_official/',
@@ -195,7 +195,7 @@ export const defaultInstagramGalleryPosts: InstagramGalleryPost[] = [
   },
   {
     id: 'insta_nm_pistachios_holding',
-    caption: 'Naturally Split Pistachio Roasted & Salted (200 GM) 💚 Crisp, savory, and lightly seasoned with Himalayan Pink Salt — ideal for evening tea and festive Bhai Masala gifting. #PistachioNepal #PistaNepal #NaturesMud',
+    caption: 'Naturally Split Pistachio Roasted & Salted (200 GM) 💚 Crisp, savory, and lightly seasoned with Himalayan Pink Salt — ideal for evening tea and clean healthy gifting. #PistachioNepal #PistaNepal #NaturesMud',
     media_type: 'IMAGE',
     media_url: '/images/lifestyle/pistachios-holding-jar-1.jpg',
     permalink: 'https://www.instagram.com/naturesmud_official/',

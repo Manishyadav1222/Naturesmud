@@ -20,6 +20,13 @@ export async function POST(req: NextRequest) {
       hasReceipt,
       receiptUrl,
       paymentReference,
+      trafficChannel,
+      firstTouchChannel,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      landingPage,
+      selfReportedSource,
     } = body;
 
     const formattedPayment = paymentMethod ? String(paymentMethod).toUpperCase() : 'COD';
@@ -31,6 +38,9 @@ export async function POST(req: NextRequest) {
     console.log(`👤 Customer: ${customerName} (${customerPhone})`);
     console.log(`📍 Delivery: ${destination} — ${fullAddress}`);
     console.log(`💳 Payment: ${formattedPayment} | Total: Rs. ${total}`);
+    if (trafficChannel) {
+      console.log(`📣 Source: ${trafficChannel} (Landing: ${landingPage || '/'})`);
+    }
     if (hasReceipt && receiptUrl) {
       console.log(`🧾 Payment Receipt: ${receiptUrl}`);
     }
@@ -74,9 +84,12 @@ export async function POST(req: NextRequest) {
       `💳 *Payment Method:* ${formattedPayment}`,
       hasReceipt ? `🧾 *Payment Receipt Slip:* ${receiptUrl || 'Attached'}` : null,
       paymentReference ? `🔢 *Reference ID:* ${paymentReference}` : null,
+      trafficChannel ? `📣 *Traffic Source:* ${trafficChannel}${utmCampaign ? ` (${utmCampaign})` : ''}` : null,
+      landingPage ? `🔗 *Entry Page:* ${landingPage}` : null,
+      selfReportedSource ? `💬 *Customer Said:* ${selfReportedSource}` : null,
       `━━━━━━━━━━━━━━━━━━━━`,
-      `📄 *Download Official PDF Invoice:* https://naturesmud.shop/api/orders/${encodeURIComponent(cleanOrderNumber)}/invoice`,
-      `🚚 *Track Order Live:* https://naturesmud.shop/track-order?number=${encodeURIComponent(cleanOrderNumber)}`,
+      `📄 *Download Official PDF Invoice:* https://naturesmud.com/api/orders/${encodeURIComponent(cleanOrderNumber)}/invoice`,
+      `🚚 *Track Order Live:* https://naturesmud.com/track-order?number=${encodeURIComponent(cleanOrderNumber)}`,
       `━━━━━━━━━━━━━━━━━━━━`,
       `Please confirm my order and share the dispatch tracking details. Dhanyabad! 🙏`,
     ]

@@ -83,15 +83,24 @@ export default function AdminProductEditPage() {
     categoryId: '',
     brandId: '',
     status: 'DRAFT',
-    unit: 'PC',
+    unit: 'G',
     weight: '',
     length: '',
     width: '',
     height: '',
     isFeatured: false,
+    isBestSeller: false,
+    isNew: false,
     isPublished: false,
     isActive: true,
     barcode: '',
+    metaTitle: '',
+    metaDescription: '',
+    metaKeywords: '',
+    ingredients: '',
+    benefits: '',
+    usageInstructions: '',
+    storageInstructions: '',
   });
 
   const [selectedRatio, setSelectedRatio] = useState<AspectRatioType>('1:1');
@@ -106,7 +115,6 @@ export default function AdminProductEditPage() {
               ...img,
               file: new File([blob], `product-${selectedRatio.replace(':', '-')}-${Date.now()}.jpg`, { type: 'image/jpeg' }),
               preview: croppedUrl,
-              url: croppedUrl,
             }
           : img
       )
@@ -165,9 +173,18 @@ export default function AdminProductEditPage() {
         width: p.width != null ? String(p.width) : '',
         height: p.height != null ? String(p.height) : '',
         isFeatured: isFeat,
+        isBestSeller: Boolean(p.isBestSeller || p.is_best_seller),
+        isNew: Boolean(p.isNew || p.is_new),
         isPublished: isPub,
         isActive: isAct,
         barcode: p.barcode || '',
+        metaTitle: p.metaTitle || '',
+        metaDescription: p.metaDescription || '',
+        metaKeywords: p.metaKeywords || '',
+        ingredients: Array.isArray(p.ingredients) ? p.ingredients.join('\n') : (p.ingredients || ''),
+        benefits: Array.isArray(p.benefits) ? p.benefits.join('\n') : (p.benefits || ''),
+        usageInstructions: p.usageInstructions || '',
+        storageInstructions: p.storageInstructions || '',
       });
 
       let rawImgs: any[] = [];
@@ -246,7 +263,15 @@ export default function AdminProductEditPage() {
         return next;
       });
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+      setFormData(prev => {
+        const next = { ...prev, [name]: value };
+        if (name === 'status') {
+          const isAct = value === 'ACTIVE';
+          next.isActive = isAct;
+          next.isPublished = isAct;
+        }
+        return next;
+      });
     }
   };
 
@@ -336,9 +361,18 @@ export default function AdminProductEditPage() {
           height: formData.height ? parseFloat(formData.height) : null,
         },
         isFeatured: Boolean(formData.isFeatured),
+        isBestSeller: Boolean(formData.isBestSeller),
+        isNew: Boolean(formData.isNew),
         isPublished: Boolean(formData.isPublished),
         isActive: isEffectiveActive,
         barcode: formData.barcode || null,
+        metaTitle: formData.metaTitle.trim() || null,
+        metaDescription: formData.metaDescription.trim() || null,
+        metaKeywords: formData.metaKeywords.trim() || null,
+        ingredients: formData.ingredients.trim() ? formData.ingredients.split(/\r?\n/).map((v) => v.trim()).filter(Boolean) : [],
+        benefits: formData.benefits.trim() ? formData.benefits.split(/\r?\n/).map((v) => v.trim()).filter(Boolean) : [],
+        usageInstructions: formData.usageInstructions.trim() || null,
+        storageInstructions: formData.storageInstructions.trim() || null,
         images: uploadedImages,
       };
 
@@ -735,6 +769,84 @@ export default function AdminProductEditPage() {
             onCropComplete={handleCropComplete}
           />
         )}
+
+        <Card>
+          <CardHeader>
+            <CardTitle>SEO & Product Details (Instant Google / AI Search Sync)</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="md:col-span-2">
+                <Input
+                  label="SEO Title (optional, max 60 chars)"
+                  name="metaTitle"
+                  value={formData.metaTitle}
+                  onChange={handleInputChange}
+                  placeholder="e.g. Flax Seeds 350gm Price in Nepal | Omega-3 | NaturesMud"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Textarea
+                  label="Meta Description (optional, max 155 chars)"
+                  name="metaDescription"
+                  value={formData.metaDescription}
+                  onChange={handleInputChange}
+                  rows={2}
+                  placeholder="Price, weight, purity claim, and fast Nepal delivery..."
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Input
+                  label="SEO Keywords / Nepali Names (comma-separated)"
+                  name="metaKeywords"
+                  value={formData.metaKeywords}
+                  onChange={handleInputChange}
+                  placeholder="e.g. flax seeds, alash, alsi, आलसको बिया, omega-3 nepal"
+                />
+              </div>
+              <div>
+                <Textarea
+                  label="Ingredients (one per line)"
+                  name="ingredients"
+                  value={formData.ingredients}
+                  onChange={handleInputChange}
+                  rows={3}
+                  placeholder="100% Pure Whole Flax Seeds"
+                />
+              </div>
+              <div>
+                <Textarea
+                  label="Key Benefits (one per line)"
+                  name="benefits"
+                  value={formData.benefits}
+                  onChange={handleInputChange}
+                  rows={3}
+                  placeholder="Supports heart health"
+                />
+              </div>
+              <div>
+                <Textarea
+                  label="Usage Instructions"
+                  name="usageInstructions"
+                  value={formData.usageInstructions}
+                  onChange={handleInputChange}
+                  rows={2}
+                  placeholder="How to use this product daily..."
+                />
+              </div>
+              <div>
+                <Textarea
+                  label="Storage Instructions"
+                  name="storageInstructions"
+                  value={formData.storageInstructions}
+                  onChange={handleInputChange}
+                  rows={2}
+                  placeholder="Store tightly sealed in a cool, dry place."
+                />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>

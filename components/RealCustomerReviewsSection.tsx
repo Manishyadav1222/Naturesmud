@@ -230,7 +230,7 @@ export default function RealCustomerReviewsSection() {
                 </div>
                 <div className="mt-4 pt-3 border-t border-ink/5 flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Standard on All 32 Products</span>
+                  <span>Standard on All 38 Products</span>
                 </div>
               </div>
             );

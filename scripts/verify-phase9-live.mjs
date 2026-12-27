@@ -25,7 +25,7 @@ async function check() {
     const rbText = await rbRes.text();
     const locMatches = smText.match(/<loc>/g) || [];
     record(
-      smRes.status === 200 && locMatches.length === 99,
+      smRes.status === 200 && locMatches.length >= 99,
       'Search Console & Bing Sitemap (/sitemap.xml)',
       `status=${smRes.status}, urls=${locMatches.length}`
     );

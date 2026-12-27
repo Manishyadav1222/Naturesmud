@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../middlewares/auth';
 import { requireMinRole } from '../middlewares/rbac';
 import { PrismaClient } from '@prisma/client';
+import { triggerStorefrontRevalidate } from '../services/revalidate.service';
 
 const router = Router();
 const prisma = new PrismaClient();
@@ -118,6 +119,7 @@ router.patch('/:id', requireMinRole('CONTENT_MANAGER'), async (req, res, next) =
       data
     });
 
+    void triggerStorefrontRevalidate({ resource: 'reviews', slug: review.productId });
     res.json({ data: review });
   } catch (err: any) {
     if (err.code === 'P2025') {
@@ -133,6 +135,7 @@ router.delete('/:id', requireMinRole('ADMIN'), async (req, res, next) => {
     await prisma.review.delete({
       where: { id: req.params.id as string }
     });
+    void triggerStorefrontRevalidate({ resource: 'reviews' });
     res.json({ data: { success: true } });
   } catch (err: any) {
     if (err.code === 'P2025') {

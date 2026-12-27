@@ -8,8 +8,8 @@ import { Megaphone, TicketPercent, Share2, ChevronRight, Sparkles } from 'lucide
 export default function AdminMarketingPage() {
   const sections = [
     {
-      title: 'Festival Offers & Combos',
-      description: 'Launch and manage festival promotions, combo packs, and discount deals shown on the homepage.',
+      title: 'Offers & Combos',
+      description: 'Launch and manage storewide promotions, combo packs, and discount deals shown on the homepage.',
       href: '/admin/marketing/offers',
       icon: <Sparkles className="h-8 w-8 text-gold-600" />,
       color: 'bg-gold-50',

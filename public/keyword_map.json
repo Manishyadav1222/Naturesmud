@@ -1345,6 +1345,258 @@
   },
   {
     "keyword_id": "KW-097",
+    "search_query": "dried prunes price in nepal",
+    "query_language": "English",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "dried-prunes",
+    "canonical_target_url": "https://naturesmud.shop/products/dried-prunes",
+    "serp_title_hook": "Dried Prunes Price in Nepal | 100 GM — NaturesMud",
+    "serp_meta_description": "Buy pure Dried Prunes (100 GM) for Rs. 495 in Nepal. 100% natural, 0% added sugar in sanitary glass jar. Express Kathmandu delivery.",
+    "cannibalization_prevention_rule": "Only https://naturesmud.shop/products/dried-prunes targets exact SKU price intent; blogs link to it with exact anchor.",
+    "competitor_landscape": "Daraz unverified sellers, Bhatbhateni imported dry items",
+    "naturesmud_moat_and_differentiator": "100% pure, single ingredient, sanitary glass jar, exact 100 GM for Rs. 495."
+  },
+  {
+    "keyword_id": "KW-098",
+    "search_query": "Dried Prunes मूल्य नेपाल",
+    "query_language": "Nepali (Devanagari)",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "dried-prunes",
+    "canonical_target_url": "https://naturesmud.shop/products/dried-prunes",
+    "serp_title_hook": "Dried Prunes मूल्य नेपाल | NaturesMud Kathmandu",
+    "serp_meta_description": "नेपालमा शुद्ध Dried Prunes (100 GM) मूल्य Rs. 495। १००% शुद्ध, कुनै मिसावट नभएको। काठमाडौं उपत्यका र ७७ जिल्लामै डेलिभरी।",
+    "cannibalization_prevention_rule": "Targeted via Devanagari on-page schema and dual-language headings on https://naturesmud.shop/products/dried-prunes.",
+    "competitor_landscape": "Local Asan/Indrachowk grocery shops, untracked social sellers",
+    "naturesmud_moat_and_differentiator": "DFTQC compliance, sealed tamper-proof packaging, doorstep delivery."
+  },
+  {
+    "keyword_id": "KW-099",
+    "search_query": "dried prunes kathmandu online",
+    "query_language": "Romanized Nepali",
+    "tier": "Tier 2 (Mid-Tail Product Consideration)",
+    "search_intent": "Commercial Investigation",
+    "target_sku_or_entity": "dried-prunes",
+    "canonical_target_url": "https://naturesmud.shop/products/dried-prunes",
+    "serp_title_hook": "Buy Dried Prunes Online Kathmandu | COD Delivery",
+    "serp_meta_description": "Order Dried Prunes (100 GM) online in Kathmandu at Rs. 495. Cash on delivery (COD) available across Nepal. Free delivery over Rs. 3,000.",
+    "cannibalization_prevention_rule": "Mapped directly to https://naturesmud.shop/products/dried-prunes as the primary conversion landing page.",
+    "competitor_landscape": "Daraz marketplace listings with high return rates",
+    "naturesmud_moat_and_differentiator": "Fast 24h Valley dispatch directly from Baneshwor fulfillment hub."
+  },
+  {
+    "keyword_id": "KW-100",
+    "search_query": "amla powder price in nepal",
+    "query_language": "English",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "amla-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/amla-powder",
+    "serp_title_hook": "Amla Powder Price in Nepal | 100 GM — NaturesMud",
+    "serp_meta_description": "Buy pure Amla Powder (100 GM) for Rs. 495 in Nepal. 100% natural, 0% added sugar in sanitary glass jar. Express Kathmandu delivery.",
+    "cannibalization_prevention_rule": "Only https://naturesmud.shop/products/amla-powder targets exact SKU price intent; blogs link to it with exact anchor.",
+    "competitor_landscape": "Daraz unverified sellers, Bhatbhateni imported dry items",
+    "naturesmud_moat_and_differentiator": "100% pure, single ingredient, sanitary glass jar, exact 100 GM for Rs. 495."
+  },
+  {
+    "keyword_id": "KW-101",
+    "search_query": "Amla Powder मूल्य नेपाल",
+    "query_language": "Nepali (Devanagari)",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "amla-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/amla-powder",
+    "serp_title_hook": "Amla Powder मूल्य नेपाल | NaturesMud Kathmandu",
+    "serp_meta_description": "नेपालमा शुद्ध Amla Powder (100 GM) मूल्य Rs. 495। १००% शुद्ध, कुनै मिसावट नभएको। काठमाडौं उपत्यका र ७७ जिल्लामै डेलिभरी।",
+    "cannibalization_prevention_rule": "Targeted via Devanagari on-page schema and dual-language headings on https://naturesmud.shop/products/amla-powder.",
+    "competitor_landscape": "Local Asan/Indrachowk grocery shops, untracked social sellers",
+    "naturesmud_moat_and_differentiator": "DFTQC compliance, sealed tamper-proof packaging, doorstep delivery."
+  },
+  {
+    "keyword_id": "KW-102",
+    "search_query": "amla powder kathmandu online",
+    "query_language": "Romanized Nepali",
+    "tier": "Tier 2 (Mid-Tail Product Consideration)",
+    "search_intent": "Commercial Investigation",
+    "target_sku_or_entity": "amla-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/amla-powder",
+    "serp_title_hook": "Buy Amla Powder Online Kathmandu | COD Delivery",
+    "serp_meta_description": "Order Amla Powder (100 GM) online in Kathmandu at Rs. 495. Cash on delivery (COD) available across Nepal. Free delivery over Rs. 3,000.",
+    "cannibalization_prevention_rule": "Mapped directly to https://naturesmud.shop/products/amla-powder as the primary conversion landing page.",
+    "competitor_landscape": "Daraz marketplace listings with high return rates",
+    "naturesmud_moat_and_differentiator": "Fast 24h Valley dispatch directly from Baneshwor fulfillment hub."
+  },
+  {
+    "keyword_id": "KW-103",
+    "search_query": "kiwi chips price in nepal",
+    "query_language": "English",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "kiwi-chips",
+    "canonical_target_url": "https://naturesmud.shop/products/kiwi-chips",
+    "serp_title_hook": "Kiwi Chips Price in Nepal | 100 GM — NaturesMud",
+    "serp_meta_description": "Buy pure Kiwi Chips (100 GM) for Rs. 550 in Nepal. 100% natural, 0% added sugar in sanitary glass jar. Express Kathmandu delivery.",
+    "cannibalization_prevention_rule": "Only https://naturesmud.shop/products/kiwi-chips targets exact SKU price intent; blogs link to it with exact anchor.",
+    "competitor_landscape": "Daraz unverified sellers, Bhatbhateni imported dry items",
+    "naturesmud_moat_and_differentiator": "100% pure, single ingredient, sanitary glass jar, exact 100 GM for Rs. 550."
+  },
+  {
+    "keyword_id": "KW-104",
+    "search_query": "सुकाएको किवी चिप्स मूल्य नेपाल",
+    "query_language": "Nepali (Devanagari)",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "kiwi-chips",
+    "canonical_target_url": "https://naturesmud.shop/products/kiwi-chips",
+    "serp_title_hook": "सुकाएको किवी चिप्स मूल्य नेपाल | NaturesMud Kathmandu",
+    "serp_meta_description": "नेपालमा शुद्ध सुकाएको किवी चिप्स (100 GM) मूल्य Rs. 550। १००% शुद्ध, कुनै मिसावट नभएको। काठमाडौं उपत्यका र ७७ जिल्लामै डेलिभरी।",
+    "cannibalization_prevention_rule": "Targeted via Devanagari on-page schema and dual-language headings on https://naturesmud.shop/products/kiwi-chips.",
+    "competitor_landscape": "Local Asan/Indrachowk grocery shops, untracked social sellers",
+    "naturesmud_moat_and_differentiator": "DFTQC compliance, sealed tamper-proof packaging, doorstep delivery."
+  },
+  {
+    "keyword_id": "KW-105",
+    "search_query": "dried kiwi chips nepal kathmandu online",
+    "query_language": "Romanized Nepali",
+    "tier": "Tier 2 (Mid-Tail Product Consideration)",
+    "search_intent": "Commercial Investigation",
+    "target_sku_or_entity": "kiwi-chips",
+    "canonical_target_url": "https://naturesmud.shop/products/kiwi-chips",
+    "serp_title_hook": "Buy Kiwi Chips Online Kathmandu | COD Delivery",
+    "serp_meta_description": "Order Kiwi Chips (100 GM) online in Kathmandu at Rs. 550. Cash on delivery (COD) available across Nepal. Free delivery over Rs. 3,000.",
+    "cannibalization_prevention_rule": "Mapped directly to https://naturesmud.shop/products/kiwi-chips as the primary conversion landing page.",
+    "competitor_landscape": "Daraz marketplace listings with high return rates",
+    "naturesmud_moat_and_differentiator": "Fast 24h Valley dispatch directly from Baneshwor fulfillment hub."
+  },
+  {
+    "keyword_id": "KW-106",
+    "search_query": "pumpkin powder price in nepal",
+    "query_language": "English",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "pumpkin-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/pumpkin-powder",
+    "serp_title_hook": "Pumpkin Powder Price in Nepal | 100 GM — NaturesMud",
+    "serp_meta_description": "Buy pure Pumpkin Powder (100 GM) for Rs. 450 in Nepal. 100% natural, 0% added sugar in sanitary glass jar. Express Kathmandu delivery.",
+    "cannibalization_prevention_rule": "Only https://naturesmud.shop/products/pumpkin-powder targets exact SKU price intent; blogs link to it with exact anchor.",
+    "competitor_landscape": "Daraz unverified sellers, Bhatbhateni imported dry items",
+    "naturesmud_moat_and_differentiator": "100% pure, single ingredient, sanitary glass jar, exact 100 GM for Rs. 450."
+  },
+  {
+    "keyword_id": "KW-107",
+    "search_query": "फर्सीको धुलो मूल्य नेपाल",
+    "query_language": "Nepali (Devanagari)",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "pumpkin-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/pumpkin-powder",
+    "serp_title_hook": "फर्सीको धुलो मूल्य नेपाल | NaturesMud Kathmandu",
+    "serp_meta_description": "नेपालमा शुद्ध फर्सीको धुलो (100 GM) मूल्य Rs. 450। १००% शुद्ध, कुनै मिसावट नभएको। काठमाडौं उपत्यका र ७७ जिल्लामै डेलिभरी।",
+    "cannibalization_prevention_rule": "Targeted via Devanagari on-page schema and dual-language headings on https://naturesmud.shop/products/pumpkin-powder.",
+    "competitor_landscape": "Local Asan/Indrachowk grocery shops, untracked social sellers",
+    "naturesmud_moat_and_differentiator": "DFTQC compliance, sealed tamper-proof packaging, doorstep delivery."
+  },
+  {
+    "keyword_id": "KW-108",
+    "search_query": "pharsi ko dhulo / pumpkin powder kathmandu online",
+    "query_language": "Romanized Nepali",
+    "tier": "Tier 2 (Mid-Tail Product Consideration)",
+    "search_intent": "Commercial Investigation",
+    "target_sku_or_entity": "pumpkin-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/pumpkin-powder",
+    "serp_title_hook": "Buy Pumpkin Powder Online Kathmandu | COD Delivery",
+    "serp_meta_description": "Order Pumpkin Powder (100 GM) online in Kathmandu at Rs. 450. Cash on delivery (COD) available across Nepal. Free delivery over Rs. 3,000.",
+    "cannibalization_prevention_rule": "Mapped directly to https://naturesmud.shop/products/pumpkin-powder as the primary conversion landing page.",
+    "competitor_landscape": "Daraz marketplace listings with high return rates",
+    "naturesmud_moat_and_differentiator": "Fast 24h Valley dispatch directly from Baneshwor fulfillment hub."
+  },
+  {
+    "keyword_id": "KW-109",
+    "search_query": "abc powder price in nepal",
+    "query_language": "English",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "abc-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/abc-powder",
+    "serp_title_hook": "ABC Powder Price in Nepal | 100 GM — NaturesMud",
+    "serp_meta_description": "Buy pure ABC Powder (100 GM) for Rs. 795 in Nepal. 100% natural, 0% added sugar in sanitary glass jar. Express Kathmandu delivery.",
+    "cannibalization_prevention_rule": "Only https://naturesmud.shop/products/abc-powder targets exact SKU price intent; blogs link to it with exact anchor.",
+    "competitor_landscape": "Daraz unverified sellers, Bhatbhateni imported dry items",
+    "naturesmud_moat_and_differentiator": "100% pure, single ingredient, sanitary glass jar, exact 100 GM for Rs. 795."
+  },
+  {
+    "keyword_id": "KW-110",
+    "search_query": "एबीसी पाउडर (स्याउ चुकन्दर गाजर) मूल्य नेपाल",
+    "query_language": "Nepali (Devanagari)",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "abc-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/abc-powder",
+    "serp_title_hook": "एबीसी पाउडर (स्याउ चुकन्दर गाजर) मूल्य नेपाल | NaturesMud Kathmandu",
+    "serp_meta_description": "नेपालमा शुद्ध एबीसी पाउडर (स्याउ चुकन्दर गाजर) (100 GM) मूल्य Rs. 795। १००% शुद्ध, कुनै मिसावट नभएको। काठमाडौं उपत्यका र ७७ जिल्लामै डेलिभरी।",
+    "cannibalization_prevention_rule": "Targeted via Devanagari on-page schema and dual-language headings on https://naturesmud.shop/products/abc-powder.",
+    "competitor_landscape": "Local Asan/Indrachowk grocery shops, untracked social sellers",
+    "naturesmud_moat_and_differentiator": "DFTQC compliance, sealed tamper-proof packaging, doorstep delivery."
+  },
+  {
+    "keyword_id": "KW-111",
+    "search_query": "abc powder apple beetroot carrot nepal kathmandu online",
+    "query_language": "Romanized Nepali",
+    "tier": "Tier 2 (Mid-Tail Product Consideration)",
+    "search_intent": "Commercial Investigation",
+    "target_sku_or_entity": "abc-powder",
+    "canonical_target_url": "https://naturesmud.shop/products/abc-powder",
+    "serp_title_hook": "Buy ABC Powder Online Kathmandu | COD Delivery",
+    "serp_meta_description": "Order ABC Powder (100 GM) online in Kathmandu at Rs. 795. Cash on delivery (COD) available across Nepal. Free delivery over Rs. 3,000.",
+    "cannibalization_prevention_rule": "Mapped directly to https://naturesmud.shop/products/abc-powder as the primary conversion landing page.",
+    "competitor_landscape": "Daraz marketplace listings with high return rates",
+    "naturesmud_moat_and_differentiator": "Fast 24h Valley dispatch directly from Baneshwor fulfillment hub."
+  },
+  {
+    "keyword_id": "KW-112",
+    "search_query": "dried mix berries price in nepal",
+    "query_language": "English",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "dried-mix-berries",
+    "canonical_target_url": "https://naturesmud.shop/products/dried-mix-berries",
+    "serp_title_hook": "Dried Mix Berries Price in Nepal | 100 GM — NaturesMud",
+    "serp_meta_description": "Buy pure Dried Mix Berries (100 GM) for Rs. 650 in Nepal. 100% natural, 0% added sugar in sanitary glass jar. Express Kathmandu delivery.",
+    "cannibalization_prevention_rule": "Only https://naturesmud.shop/products/dried-mix-berries targets exact SKU price intent; blogs link to it with exact anchor.",
+    "competitor_landscape": "Daraz unverified sellers, Bhatbhateni imported dry items",
+    "naturesmud_moat_and_differentiator": "100% pure, single ingredient, sanitary glass jar, exact 100 GM for Rs. 650."
+  },
+  {
+    "keyword_id": "KW-113",
+    "search_query": "सुकाएको मिक्स बेरी मूल्य नेपाल",
+    "query_language": "Nepali (Devanagari)",
+    "tier": "Tier 1 (High-Intent Transactional)",
+    "search_intent": "Transactional",
+    "target_sku_or_entity": "dried-mix-berries",
+    "canonical_target_url": "https://naturesmud.shop/products/dried-mix-berries",
+    "serp_title_hook": "सुकाएको मिक्स बेरी मूल्य नेपाल | NaturesMud Kathmandu",
+    "serp_meta_description": "नेपालमा शुद्ध सुकाएको मिक्स बेरी (100 GM) मूल्य Rs. 650। १००% शुद्ध, कुनै मिसावट नभएको। काठमाडौं उपत्यका र ७७ जिल्लामै डेलिभरी।",
+    "cannibalization_prevention_rule": "Targeted via Devanagari on-page schema and dual-language headings on https://naturesmud.shop/products/dried-mix-berries.",
+    "competitor_landscape": "Local Asan/Indrachowk grocery shops, untracked social sellers",
+    "naturesmud_moat_and_differentiator": "DFTQC compliance, sealed tamper-proof packaging, doorstep delivery."
+  },
+  {
+    "keyword_id": "KW-114",
+    "search_query": "dried mix berries / mixed berries nepal kathmandu online",
+    "query_language": "Romanized Nepali",
+    "tier": "Tier 2 (Mid-Tail Product Consideration)",
+    "search_intent": "Commercial Investigation",
+    "target_sku_or_entity": "dried-mix-berries",
+    "canonical_target_url": "https://naturesmud.shop/products/dried-mix-berries",
+    "serp_title_hook": "Buy Dried Mix Berries Online Kathmandu | COD Delivery",
+    "serp_meta_description": "Order Dried Mix Berries (100 GM) online in Kathmandu at Rs. 650. Cash on delivery (COD) available across Nepal. Free delivery over Rs. 3,000.",
+    "cannibalization_prevention_rule": "Mapped directly to https://naturesmud.shop/products/dried-mix-berries as the primary conversion landing page.",
+    "competitor_landscape": "Daraz marketplace listings with high return rates",
+    "naturesmud_moat_and_differentiator": "Fast 24h Valley dispatch directly from Baneshwor fulfillment hub."
+  },
+  {
+    "keyword_id": "KW-115",
     "search_query": "superfood powders in nepal",
     "query_language": "English",
     "tier": "Tier 3 (Category Head)",
@@ -1358,7 +1610,7 @@
     "naturesmud_moat_and_differentiator": "Specialized single-ingredient focus with transparent origin belts."
   },
   {
-    "keyword_id": "KW-098",
+    "keyword_id": "KW-116",
     "search_query": "सुपरफुड धुलो नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 3 (Category Head)",
@@ -1372,7 +1624,7 @@
     "naturesmud_moat_and_differentiator": "Standardized hygienic food-grade packaging and verified weights."
   },
   {
-    "keyword_id": "KW-099",
+    "keyword_id": "KW-117",
     "search_query": "baby food powders kathmandu",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail Product Consideration)",
@@ -1386,7 +1638,7 @@
     "naturesmud_moat_and_differentiator": "Consistent single-brand quality assurance with 7-day return guarantee."
   },
   {
-    "keyword_id": "KW-100",
+    "keyword_id": "KW-118",
     "search_query": "dehydrated fruits in nepal",
     "query_language": "English",
     "tier": "Tier 3 (Category Head)",
@@ -1400,7 +1652,7 @@
     "naturesmud_moat_and_differentiator": "Specialized single-ingredient focus with transparent origin belts."
   },
   {
-    "keyword_id": "KW-101",
+    "keyword_id": "KW-119",
     "search_query": "सुकाएको फलफूल नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 3 (Category Head)",
@@ -1414,7 +1666,7 @@
     "naturesmud_moat_and_differentiator": "Standardized hygienic food-grade packaging and verified weights."
   },
   {
-    "keyword_id": "KW-102",
+    "keyword_id": "KW-120",
     "search_query": "dried fruits no sugar nepal",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail Product Consideration)",
@@ -1428,7 +1680,7 @@
     "naturesmud_moat_and_differentiator": "Consistent single-brand quality assurance with 7-day return guarantee."
   },
   {
-    "keyword_id": "KW-103",
+    "keyword_id": "KW-121",
     "search_query": "dry fruits and nuts price in nepal",
     "query_language": "English",
     "tier": "Tier 3 (Category Head)",
@@ -1442,7 +1694,7 @@
     "naturesmud_moat_and_differentiator": "Specialized single-ingredient focus with transparent origin belts."
   },
   {
-    "keyword_id": "KW-104",
+    "keyword_id": "KW-122",
     "search_query": "काजु बदाम मूल्य नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 3 (Category Head)",
@@ -1456,7 +1708,7 @@
     "naturesmud_moat_and_differentiator": "Standardized hygienic food-grade packaging and verified weights."
   },
   {
-    "keyword_id": "KW-105",
+    "keyword_id": "KW-123",
     "search_query": "kaju badam pista online nepal",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail Product Consideration)",
@@ -1470,7 +1722,7 @@
     "naturesmud_moat_and_differentiator": "Consistent single-brand quality assurance with 7-day return guarantee."
   },
   {
-    "keyword_id": "KW-106",
+    "keyword_id": "KW-124",
     "search_query": "chia seeds pumpkin seeds makhana nepal",
     "query_language": "English",
     "tier": "Tier 3 (Category Head)",
@@ -1484,7 +1736,7 @@
     "naturesmud_moat_and_differentiator": "Specialized single-ingredient focus with transparent origin belts."
   },
   {
-    "keyword_id": "KW-107",
+    "keyword_id": "KW-125",
     "search_query": "चिया सिड्स फर्सीको बिया मखाना नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 3 (Category Head)",
@@ -1498,7 +1750,7 @@
     "naturesmud_moat_and_differentiator": "Standardized hygienic food-grade packaging and verified weights."
   },
   {
-    "keyword_id": "KW-108",
+    "keyword_id": "KW-126",
     "search_query": "healthy seeds online delivery nepal",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail Product Consideration)",
@@ -1512,7 +1764,7 @@
     "naturesmud_moat_and_differentiator": "Consistent single-brand quality assurance with 7-day return guarantee."
   },
   {
-    "keyword_id": "KW-109",
+    "keyword_id": "KW-127",
     "search_query": "extra virgin coconut oil price in nepal",
     "query_language": "English",
     "tier": "Tier 3 (Category Head)",
@@ -1526,7 +1778,7 @@
     "naturesmud_moat_and_differentiator": "Specialized single-ingredient focus with transparent origin belts."
   },
   {
-    "keyword_id": "KW-110",
+    "keyword_id": "KW-128",
     "search_query": "भर्जिन नरिवलको तेल नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 3 (Category Head)",
@@ -1540,7 +1792,7 @@
     "naturesmud_moat_and_differentiator": "Standardized hygienic food-grade packaging and verified weights."
   },
   {
-    "keyword_id": "KW-111",
+    "keyword_id": "KW-129",
     "search_query": "cold pressed coconut oil kathmandu",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail Product Consideration)",
@@ -1554,7 +1806,7 @@
     "naturesmud_moat_and_differentiator": "Consistent single-brand quality assurance with 7-day return guarantee."
   },
   {
-    "keyword_id": "KW-112",
+    "keyword_id": "KW-130",
     "search_query": "pure himalayan rock salt and shilajit nepal",
     "query_language": "English",
     "tier": "Tier 3 (Category Head)",
@@ -1568,7 +1820,7 @@
     "naturesmud_moat_and_differentiator": "Specialized single-ingredient focus with transparent origin belts."
   },
   {
-    "keyword_id": "KW-113",
+    "keyword_id": "KW-131",
     "search_query": "हिमाली बिरे नुन सिधे नुन शिलाजित",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 3 (Category Head)",
@@ -1582,7 +1834,7 @@
     "naturesmud_moat_and_differentiator": "Standardized hygienic food-grade packaging and verified weights."
   },
   {
-    "keyword_id": "KW-114",
+    "keyword_id": "KW-132",
     "search_query": "bire noon sendha namak shilajit nepal",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail Product Consideration)",
@@ -1596,7 +1848,7 @@
     "naturesmud_moat_and_differentiator": "Consistent single-brand quality assurance with 7-day return guarantee."
   },
   {
-    "keyword_id": "KW-115",
+    "keyword_id": "KW-133",
     "search_query": "send gifts to nepal from australia",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1610,7 +1862,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-116",
+    "keyword_id": "KW-134",
     "search_query": "send dry fruits gifts to parents in nepal from usa",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1624,7 +1876,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-117",
+    "keyword_id": "KW-135",
     "search_query": "nepal ma gift pathaune online australia bata",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail)",
@@ -1638,7 +1890,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-118",
+    "keyword_id": "KW-136",
     "search_query": "विदेशबाट नेपालमा उपहार पठाउने अनलाइन",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail)",
@@ -1652,7 +1904,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-119",
+    "keyword_id": "KW-137",
     "search_query": "baby weaning food chart 6 months nepal",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1666,7 +1918,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-120",
+    "keyword_id": "KW-138",
     "search_query": "best baby lito powder in kathmandu no sugar",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1680,7 +1932,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-121",
+    "keyword_id": "KW-139",
     "search_query": "६ महिनाको बच्चाको खाना लिटो जाउलो पाउडर",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1694,7 +1946,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-122",
+    "keyword_id": "KW-140",
     "search_query": "bacha ko lito powder kathmandu price",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail)",
@@ -1708,7 +1960,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-123",
+    "keyword_id": "KW-141",
     "search_query": "natural gym supplements in nepal no chemicals",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1722,7 +1974,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-124",
+    "keyword_id": "KW-142",
     "search_query": "beetroot powder shilajit for gym workout nepal",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1736,7 +1988,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-125",
+    "keyword_id": "KW-143",
     "search_query": "जिम र फिटनेसको लागि प्राकृतिक खाना नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail)",
@@ -1750,7 +2002,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-126",
+    "keyword_id": "KW-144",
     "search_query": "pre workout natural foods kathmandu price",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail)",
@@ -1764,7 +2016,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-127",
+    "keyword_id": "KW-145",
     "search_query": "sugar free alternatives in nepal for diabetics",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1778,7 +2030,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-128",
+    "keyword_id": "KW-146",
     "search_query": "dates powder as sugar substitute nepal",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1792,7 +2044,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-129",
+    "keyword_id": "KW-147",
     "search_query": "चिनीको सट्टा प्रयोग गरिने प्राकृतिक खजुरको धुलो",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1806,7 +2058,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-130",
+    "keyword_id": "KW-148",
     "search_query": "chini ko bikalpa natural sweetener kathmandu",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail)",
@@ -1820,7 +2072,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-131",
+    "keyword_id": "KW-149",
     "search_query": "vrat snacks in nepal ekadashi teej fast",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1834,7 +2086,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-132",
+    "keyword_id": "KW-150",
     "search_query": "sendha namak makhana for fasting kathmandu",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1848,7 +2100,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-133",
+    "keyword_id": "KW-151",
     "search_query": "व्रत र उपवासमा खाने शुद्ध सात्विक खाजा र सिधे नुन",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -1862,7 +2114,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-134",
+    "keyword_id": "KW-152",
     "search_query": "ekadashi ma khane upahar makhana sendha noon nepal",
     "query_language": "Romanized Nepali",
     "tier": "Tier 2 (Mid-Tail)",
@@ -1876,7 +2128,7 @@
     "naturesmud_moat_and_differentiator": "Curated whole-food bundles, explicit nutritional advice, and overseas gifting workflow."
   },
   {
-    "keyword_id": "KW-135",
+    "keyword_id": "KW-153",
     "search_query": "baby food chart 6 months nepal lito jaulo",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -1890,7 +2142,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-136",
+    "keyword_id": "KW-154",
     "search_query": "६ महिनाको बच्चाको खाना तालिका नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -1904,7 +2156,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-137",
+    "keyword_id": "KW-155",
     "search_query": "dates powder price in nepal benefits and uses",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -1918,7 +2170,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-138",
+    "keyword_id": "KW-156",
     "search_query": "खजुरको धुलो मूल्य र फाइदा नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -1932,7 +2184,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-139",
+    "keyword_id": "KW-157",
     "search_query": "beetroot powder in nepal benefits uses and price",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -1946,7 +2198,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-140",
+    "keyword_id": "KW-158",
     "search_query": "चुकन्दर पाउडर नेपाल फाइदा र प्रयोग",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -1960,7 +2212,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-141",
+    "keyword_id": "KW-159",
     "search_query": "moringa powder benefits nepal how to use daily",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -1974,7 +2226,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-142",
+    "keyword_id": "KW-160",
     "search_query": "शीतलचिनी सजिवन धुलो फाइदा र खाने तरिका नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -1988,7 +2240,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-143",
+    "keyword_id": "KW-161",
     "search_query": "freeze dried vs dehydrated fruits nutrition nepal",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2002,7 +2254,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-144",
+    "keyword_id": "KW-162",
     "search_query": "फ्रिज ड्राइ र डिहाइड्रेटेड फलफूल भिन्नता नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2016,7 +2268,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-145",
+    "keyword_id": "KW-163",
     "search_query": "dry fruits price in nepal 2026 per kg comparison",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2030,7 +2282,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-146",
+    "keyword_id": "KW-164",
     "search_query": "काजु बदाम पिस्ता अन्जीर मूल्य नेपाल २०२६",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2044,7 +2296,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-147",
+    "keyword_id": "KW-165",
     "search_query": "chia seeds price in nepal weight loss benefits",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2058,7 +2310,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-148",
+    "keyword_id": "KW-166",
     "search_query": "चिया सिड्स मूल्य र तौल घटाउने तरिका नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2072,7 +2324,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-149",
+    "keyword_id": "KW-167",
     "search_query": "extra virgin coconut oil price in nepal cooking and hair",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2086,7 +2338,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-150",
+    "keyword_id": "KW-168",
     "search_query": "नरिवलको तेल मूल्य र प्रयोग नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2100,7 +2352,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-151",
+    "keyword_id": "KW-169",
     "search_query": "himalayan black salt bire noon benefits digestion nepal",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2114,7 +2366,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-152",
+    "keyword_id": "KW-170",
     "search_query": "हिमाली बिरे नुन र गुलाबी नुन फाइदा नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2128,7 +2380,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-153",
+    "keyword_id": "KW-171",
     "search_query": "how to test pure shilajit resin at home nepal",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2142,7 +2394,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-154",
+    "keyword_id": "KW-172",
     "search_query": "घरमै शुद्ध शिलाजित परीक्षण गर्ने तरिका नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2156,7 +2408,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-155",
+    "keyword_id": "KW-173",
     "search_query": "best trekking snacks nepal ebc annapurna trail food",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2170,7 +2422,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-156",
+    "keyword_id": "KW-174",
     "search_query": "ट्रेकिङको लागि हलुका र पोसिलो खाजा नेपाल",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2184,7 +2436,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-157",
+    "keyword_id": "KW-175",
     "search_query": "banana price movements nepal banana powder economics",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2198,7 +2450,7 @@
     "naturesmud_moat_and_differentiator": "Locally grounded citations (Kalimati, DFTQC, Nepal pediatric customs) with shoppable links."
   },
   {
-    "keyword_id": "KW-158",
+    "keyword_id": "KW-176",
     "search_query": "केराको मूल्य नेपाल र केरा पाउडरको फाइदा",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Educational/Pillar)",
@@ -2212,7 +2464,7 @@
     "naturesmud_moat_and_differentiator": "Scientific backing, pediatrician advisories, and step-by-step preparation."
   },
   {
-    "keyword_id": "KW-159",
+    "keyword_id": "KW-177",
     "search_query": "how to make sweet potato dates baby porridge nepal",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2226,7 +2478,7 @@
     "naturesmud_moat_and_differentiator": "Grounded in Nepali metric gram measurements and instant 1-click ingredient purchasing."
   },
   {
-    "keyword_id": "KW-160",
+    "keyword_id": "KW-178",
     "search_query": "सखरखण्ड र खजुरको लिटो बनाउने तरिका",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2240,7 +2492,7 @@
     "naturesmud_moat_and_differentiator": "Directly linked to exact glass-jar ingredients in Nepal."
   },
   {
-    "keyword_id": "KW-161",
+    "keyword_id": "KW-179",
     "search_query": "chia seed pudding recipe with coconut milk nepal",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2254,7 +2506,7 @@
     "naturesmud_moat_and_differentiator": "Grounded in Nepali metric gram measurements and instant 1-click ingredient purchasing."
   },
   {
-    "keyword_id": "KW-162",
+    "keyword_id": "KW-180",
     "search_query": "चिया सिड्स पुडिङ बनाउने विधि",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2268,7 +2520,7 @@
     "naturesmud_moat_and_differentiator": "Directly linked to exact glass-jar ingredients in Nepal."
   },
   {
-    "keyword_id": "KW-163",
+    "keyword_id": "KW-181",
     "search_query": "beetroot powder pre workout smoothie recipe",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2282,7 +2534,7 @@
     "naturesmud_moat_and_differentiator": "Grounded in Nepali metric gram measurements and instant 1-click ingredient purchasing."
   },
   {
-    "keyword_id": "KW-164",
+    "keyword_id": "KW-182",
     "search_query": "चुकन्दर पाउडर स्मूदी रेसिपी",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2296,7 +2548,7 @@
     "naturesmud_moat_and_differentiator": "Directly linked to exact glass-jar ingredients in Nepal."
   },
   {
-    "keyword_id": "KW-165",
+    "keyword_id": "KW-183",
     "search_query": "sugar free makhana kheer recipe with dates powder",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2310,7 +2562,7 @@
     "naturesmud_moat_and_differentiator": "Grounded in Nepali metric gram measurements and instant 1-click ingredient purchasing."
   },
   {
-    "keyword_id": "KW-166",
+    "keyword_id": "KW-184",
     "search_query": "मखाना खिर रेसिपी चिनी बिना खजुरको धुलो",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2324,7 +2576,7 @@
     "naturesmud_moat_and_differentiator": "Directly linked to exact glass-jar ingredients in Nepal."
   },
   {
-    "keyword_id": "KW-167",
+    "keyword_id": "KW-185",
     "search_query": "diy healthy trail mix recipe for trekking nepal",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2338,7 +2590,7 @@
     "naturesmud_moat_and_differentiator": "Grounded in Nepali metric gram measurements and instant 1-click ingredient purchasing."
   },
   {
-    "keyword_id": "KW-168",
+    "keyword_id": "KW-186",
     "search_query": "ट्रेकिङको लागि मिक्स नट्स खाजा रेसिपी",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2352,7 +2604,7 @@
     "naturesmud_moat_and_differentiator": "Directly linked to exact glass-jar ingredients in Nepal."
   },
   {
-    "keyword_id": "KW-169",
+    "keyword_id": "KW-187",
     "search_query": "sweet potato puree recipe for 6 month baby nepal",
     "query_language": "English",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2366,7 +2618,7 @@
     "naturesmud_moat_and_differentiator": "Grounded in Nepali metric gram measurements and instant 1-click ingredient purchasing."
   },
   {
-    "keyword_id": "KW-170",
+    "keyword_id": "KW-188",
     "search_query": "सखरखण्ड प्युरी बच्चाको लागि बनाउने तरिका",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 2 (Mid-Tail Recipe/How-To)",
@@ -2380,7 +2632,7 @@
     "naturesmud_moat_and_differentiator": "Directly linked to exact glass-jar ingredients in Nepal."
   },
   {
-    "keyword_id": "KW-171",
+    "keyword_id": "KW-189",
     "search_query": "naturesmud nepal official website kathmandu",
     "query_language": "English",
     "tier": "Tier 1 (Brand Navigational)",
@@ -2394,7 +2646,7 @@
     "naturesmud_moat_and_differentiator": "Verified first-party domain with SSL and official WhatsApp desk."
   },
   {
-    "keyword_id": "KW-172",
+    "keyword_id": "KW-190",
     "search_query": "naturesmud nepal verified 32 sku price and fact sheet",
     "query_language": "English",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -2408,7 +2660,7 @@
     "naturesmud_moat_and_differentiator": "Verified first-party domain with SSL and official WhatsApp desk."
   },
   {
-    "keyword_id": "KW-173",
+    "keyword_id": "KW-191",
     "search_query": "dry fruits delivery in pokhara chitwan butwal nepal",
     "query_language": "English",
     "tier": "Tier 2 (Location Commercial)",
@@ -2422,7 +2674,7 @@
     "naturesmud_moat_and_differentiator": "Verified first-party domain with SSL and official WhatsApp desk."
   },
   {
-    "keyword_id": "KW-174",
+    "keyword_id": "KW-192",
     "search_query": "नेपालमा शुद्ध ड्राई फ्रुट्स अनलाइन डेलिभरी",
     "query_language": "Nepali (Devanagari)",
     "tier": "Tier 1 (High-Intent Transactional)",
@@ -2436,7 +2688,7 @@
     "naturesmud_moat_and_differentiator": "Verified first-party domain with SSL and official WhatsApp desk."
   },
   {
-    "keyword_id": "KW-175",
+    "keyword_id": "KW-193",
     "search_query": "naturesmud kathmandu delivery contact number",
     "query_language": "English",
     "tier": "Tier 1 (Brand Navigational)",
@@ -2450,7 +2702,7 @@
     "naturesmud_moat_and_differentiator": "Verified first-party domain with SSL and official WhatsApp desk."
   },
   {
-    "keyword_id": "KW-176",
+    "keyword_id": "KW-194",
     "search_query": "naturesmud nepali quality testing and dftqc compliance",
     "query_language": "English",
     "tier": "Tier 2 (Trust & Verification)",

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Heart, ShoppingBag, Eye, Star, Leaf, BadgeCheck, Zap, Check, Sparkles, Gift, Truck } from 'lucide-react';
 import { Product } from '@/lib/types';
-import { formatPrice, calculateDiscount, resolveImageUrl, formatProductWeight, classNames } from '@/lib/utils';
+import { formatPrice, calculateDiscount, resolveImageUrl, formatProductWeight, classNames, isNoAddedSugarRestricted } from '@/lib/utils';
 import { useCartStore } from '@/lib/store/cart-store';
 import { useWishlistStore } from '@/lib/store/wishlist-store';
 import { useUIStore } from '@/lib/store/ui-store';
@@ -24,6 +24,8 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const inWishlist = isInWishlist(product.id);
   const discount = calculateDiscount(product.price, product.compareAtPrice);
   const badges = Array.isArray(product.badges) ? product.badges : [];
+  const isOutOfStock = product.inStock === false || (typeof product.stock === 'number' && product.stock <= 0);
+  const restrictSugarClaim = isNoAddedSugarRestricted(product.slug);
   const frontImg = resolveImageUrl(product.image);
   const initialSecondaryImg = Array.isArray(product.images) && product.images.length > 1 && product.images[1] !== product.image
     ? resolveImageUrl(product.images[1])
@@ -54,6 +56,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (isOutOfStock) return;
     addItem(product);
     setJustAdded(true);
     toast.success(`${product.name} added to cart`, {
@@ -65,6 +68,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const handleBuyNow = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (isOutOfStock) return;
     addItem(product);
     useCartStore.getState().closeDrawer();
     router.push('/checkout');
@@ -80,7 +84,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           {/* Primary Product Photo */}
           <Image
             src={imgSrc}
-            alt={product.name}
+            alt={`${product.name} (${displayWeight}) — NatureMud Nepal`}
             fill
             unoptimized
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -104,7 +108,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           {secondaryImg && (
             <Image
               src={secondaryImg}
-              alt={`${product.name} alternate view`}
+              alt={`${product.name} packaging & ingredients (${displayWeight}) — NatureMud Nepal`}
               fill
               unoptimized
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -115,12 +119,17 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
 
           {/* Top Left Badges */}
           <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
-            {discount && (
+            {isOutOfStock && (
+              <span className="bg-red-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-sm w-fit uppercase tracking-wide">
+                Out of Stock
+              </span>
+            )}
+            {discount && !isOutOfStock && (
               <span className="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm w-fit">
                 -{discount}%
               </span>
             )}
-            {badges.includes('bestseller') && (
+            {badges.includes('bestseller') && !isOutOfStock && (
               <span className="bg-[#143020] text-[#E8D5A3] border border-gold/40 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs w-fit">
                 ⭐ Bestseller
               </span>
@@ -209,7 +218,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           ) : (
             <div className="mt-1 flex items-center gap-1.5">
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50/80 text-emerald-900 border border-emerald-200/60 text-[10px] font-semibold">
-                0% Added Sugar · 0 Preservatives
+                {restrictSugarClaim ? '100% Pure · 0 Preservatives' : '0% Added Sugar · 0 Preservatives'}
               </span>
             </div>
           )}
@@ -219,12 +228,12 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             {displayDesc}
           </p>
 
-          {/* Glowing Dashain Offer Perks Pill on Every Card */}
-          <div className="mt-2 rounded-lg bg-gradient-to-r from-amber-50 via-red-50/80 to-amber-50 border border-amber-300/70 px-2 py-1 text-[10px] font-bold text-[#7f1d1d] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+          {/* Free Delivery & Pink Salt Offer Perks Pill */}
+          <div className="mt-2 rounded-lg bg-gradient-to-r from-emerald-50/90 via-amber-50/70 to-emerald-50/90 border border-emerald-200/80 px-2 py-1 text-[10px] font-bold text-emerald-950 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
             <span className="inline-flex items-center gap-0.5 text-emerald-800">
               <Truck className="w-2.5 h-2.5" /> Free Del &gt;3K
             </span>
-            <span className="text-amber-500">·</span>
+            <span className="text-emerald-400">·</span>
             <span className="inline-flex items-center gap-0.5 text-rose-800">
               <Gift className="w-2.5 h-2.5" /> Free Salt &gt;5K
             </span>
@@ -250,7 +259,17 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             </span>
           </div>
 
-          {/* Action Buttons: ADD & BUY NOW */}
+          {/* Action Buttons: ADD & BUY NOW (or Out of Stock) */}
+          {isOutOfStock ? (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="w-full py-2 px-3 rounded-xl bg-stone-100 text-stone-500 border border-stone-200 font-heading font-bold text-xs uppercase tracking-wider cursor-not-allowed"
+            >
+              Out of Stock
+            </button>
+          ) : (
           <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
             {/* Add to Cart Button */}
             <button
@@ -285,6 +304,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
               <span>Buy Now</span>
             </button>
           </div>
+          )}
         </div>
       </div>
     </div>

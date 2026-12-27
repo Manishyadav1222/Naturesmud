@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     'Explore real photos of NaturesMud Himalayan superfood powders, naturally dehydrated fruits, mountain nuts, seeds, and kitchen recipes across Nepal.',
   alternates: {
-    canonical: 'https://naturesmud.shop/gallery',
+    canonical: 'https://naturesmud.com/gallery',
   },
 };
 

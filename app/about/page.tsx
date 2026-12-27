@@ -21,6 +21,7 @@ import {
   Package,
 } from 'lucide-react';
 import BlogLanguageSwitcher from '@/components/BlogLanguageSwitcher';
+import FounderStorySection from '@/components/about/FounderStorySection';
 
 const regionsData = [
   {
@@ -180,10 +181,10 @@ const showrooms = [
   {
     typeEn: 'Central Dispatch Hub & HQ',
     typeNp: 'मुख्य कार्यालय तथा डिस्प्याच हब',
-    nameEn: 'Baneshwor, Kathmandu',
-    nameNp: 'बानेश्वर, काठमाडौँ',
-    addressEn: 'Baneshwor, Kathmandu 44600, Nepal',
-    addressNp: 'बानेश्वर, काठमाडौँ ४४६००, नेपाल',
+    nameEn: 'Sitapaila, Nagarjun-4, Kathmandu',
+    nameNp: 'सीतापाइला, नागार्जुन-४, काठमाडौँ',
+    addressEn: 'Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal',
+    addressNp: 'सीतापाइला, नागार्जुन-४, काठमाडौँ ४४६००, नेपाल',
     phone: '+977-9713888002',
     icon: Building2,
   },
@@ -285,16 +286,16 @@ export default function AboutPage() {
 
               <p className="text-emerald-100/90 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
                 {isEn
-                  ? 'NaturesMud connects Nepali households with 32 single-ingredient superfood powders, dehydrated fruits, whole nuts, seeds, cold-pressed oils, and Himalayan mineral salts — prepared with 0% artificial preservatives and 0% added white sugar.'
-                  : 'नेचर्स मडले नेपाली भान्सामा ३२ प्रकारका शुद्ध सुपरफुड पाउडर, डिहाइड्रेटेड फलफूल, ड्राइ फ्रुट्स, सिड्स, कोल्ड-प्रेस तेल र हिमाली नुन उपलब्ध गराउँछ — ०% प्रिजर्भेटिभ र ०% थप चिनी बिना।'}
+                  ? 'Founded by Kishor G.C. (Kishor GC), NaturesMud connects Nepali households with 39 pure superfood powders, dehydrated fruits, whole nuts, seeds, cold-pressed oils, and Himalayan mineral salts — prepared with 0% artificial preservatives and 0% added white sugar.'
+                  : 'किशोर जिसी (Kishor G.C.) द्वारा स्थापित नेचर्स मडले नेपाली भान्सामा ३९ प्रकारका शुद्ध सुपरफुड पाउडर, डिहाइड्रेटेड फलफूल, ड्राइ फ्रुट्स, सिड्स, कोल्ड-प्रेस तेल र हिमाली नुन उपलब्ध गराउँछ — ०% प्रिजर्भेटिभ र ०% थप चिनी बिना।'}
               </p>
 
               {/* Factual Product & Sourcing Badges */}
               <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/15">
                 <div>
-                  <div className="font-heading font-black text-2xl sm:text-3xl text-[#D9A441]">32 SKUs</div>
+                  <div className="font-heading font-black text-2xl sm:text-3xl text-[#D9A441]">39 SKUs</div>
                   <div className="text-xs text-emerald-100/80 mt-0.5">
-                    {isEn ? 'Whole-Food Catalog' : '३२ शुद्ध उत्पादनहरू'}
+                    {isEn ? 'Whole-Food Catalog' : '३९ शुद्ध उत्पादनहरू'}
                   </div>
                 </div>
                 <div>
@@ -360,7 +361,7 @@ export default function AboutPage() {
                 </span>
                 <div>
                   <div className="text-xs font-bold text-stone-800">
-                    {isEn ? 'Central Dispatch: Baneshwor, Kathmandu' : 'मुख्य हब: बानेश्वर, काठमाडौँ'}
+                    {isEn ? 'Central Dispatch: Sitapaila, Nagarjun-4, Kathmandu' : 'मुख्य हब: सीतापाइला, नागार्जुन-४, काठमाडौँ'}
                   </div>
                   <div className="text-[11px] text-stone-500">
                     {isEn ? 'Delivering Across All 77 Districts' : 'नेपालका ७७ वटै जिल्लामा डेलिभरी'}
@@ -371,6 +372,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* 1.5 The Story Behind Naturesmud & Founder Message */}
+      <FounderStorySection lang={lang} />
 
       {/* 2. Interactive 3-Belt Agro-Ecological Sourcing Ecosystem */}
       <section id="geographic-belts" className="py-20 bg-white border-b border-stone-200/80">
@@ -630,8 +634,8 @@ export default function AboutPage() {
             </h2>
             <p className="text-stone-600 mt-3 text-base leading-relaxed">
               {isEn
-                ? 'Order online for doorstep delivery or pick up fresh batches from our Baneshwor, Kathmandu dispatch hub and partner retail stores.'
-                : 'अनलाइन अर्डर गर्नुहोस् वा बानेश्वर, काठमाडौँस्थित मुख्य हब र साझेदार स्टोरहरूबाट खरिद गर्नुहोस्।'}
+                ? 'Order online for doorstep delivery or pick up fresh batches from our Sitapaila, Nagarjun-4, Kathmandu dispatch hub and partner retail stores.'
+                : 'अनलाइन अर्डर गर्नुहोस् वा सीतापाइला, नागार्जुन-४, काठमाडौँस्थित मुख्य हब र साझेदार स्टोरहरूबाट खरिद गर्नुहोस्।'}
             </p>
           </div>
 
@@ -698,7 +702,7 @@ export default function AboutPage() {
                   href="/products"
                   className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-all"
                 >
-                  {isEn ? 'Browse All 32 Products' : 'सबै ३२ उत्पादनहरू हेर्नुहोस्'}
+                  {isEn ? 'Browse All 39 Products' : 'सबै ३९ उत्पादनहरू हेर्नुहोस्'}
                 </Link>
               </div>
             </div>
@@ -749,7 +753,7 @@ export default function AboutPage() {
               href="/products"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#D9A441] hover:bg-[#c79537] text-[#1C3317] font-extrabold text-base shadow-xl hover:shadow-2xl transition-all"
             >
-              <span>{isEn ? 'Shop All 32 Superfoods' : 'सबै ३२ शुद्ध उत्पादनहरू अर्डर गर्नुहोस्'}</span>
+              <span>{isEn ? 'Shop All 39 Superfoods' : 'सबै ३९ शुद्ध उत्पादनहरू अर्डर गर्नुहोस्'}</span>
               <ArrowRight className="w-5 h-5" />
             </Link>
           </div>

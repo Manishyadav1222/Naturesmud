@@ -38,7 +38,6 @@ import { Product, Category } from '@/lib/types';
 import { formatPrice, resolveImageUrl } from '@/lib/utils';
 import { useCartStore } from '@/lib/store/cart-store';
 import { api } from '@/lib/api';
-import { products as localProducts, normalizeProduct } from '@/lib/data/products';
 
 interface CatalogClientProps {
   initialProducts: Product[];
@@ -87,7 +86,7 @@ const CATALOG_SECTIONS: CatalogSectionDef[] = [
     heroImage: '/products/authentic-dehydrated-mango.jpg',
     heroImageAlt: 'NaturesMud Premium Dehydrated Mango Pouch',
     accentColor: '#D9A441',
-    productIds: ['dehydrated-mango', 'dehydrated-pineapple', 'dehydrated-apple', 'dehydrated-coconut-chips', 'dehydrated-papaya'],
+    productIds: ['dehydrated-mango', 'dehydrated-pineapple', 'dehydrated-apple', 'dehydrated-coconut-chips', 'dehydrated-papaya', 'kiwi-chips'],
   },
   {
     id: 'dried-fruits-berries',
@@ -95,10 +94,10 @@ const CATALOG_SECTIONS: CatalogSectionDef[] = [
     subtitle: 'STRESS DEFENSE — LITTLE BERRIES, BIG GOODNESS',
     tagline: 'High-altitude wild alpine berries and nutrient-dense sun-dried fruit in airtight glass jars.',
     badge: 'Antioxidant & Cognitive Power',
-    heroImage: '/products/authentic-dehydrated-mango.jpg',
-    heroImageAlt: 'NaturesMud Dried Fruits & Berries Collection',
+    heroImage: '/products/dried-mix-berries.jpg',
+    heroImageAlt: 'NaturesMud Dried Mix Berries & Berries Collection',
     accentColor: '#8E2800',
-    productIds: ['dried-blueberries', 'dried-cranberries', 'dry-figs-anjeer'],
+    productIds: ['dried-mix-berries', 'dried-blueberries', 'dried-cranberries', 'dried-prunes', 'dry-figs-anjeer'],
   },
   {
     id: 'powders-salts',
@@ -110,6 +109,11 @@ const CATALOG_SECTIONS: CatalogSectionDef[] = [
     heroImageAlt: 'NaturesMud Signature Powders & Himalayan Salts Collection',
     accentColor: '#3A6B35',
     productIds: [
+      'roasted-makhana-powder-200gm',
+      'nuts-and-seeds-powder',
+      'abc-powder',
+      'pumpkin-powder',
+      'amla-powder',
       'freeze-dried-avocado-powder',
       'strawberry-powder',
       'banana-powder',
@@ -207,26 +211,18 @@ export default function CatalogClient({ initialProducts, categories }: CatalogCl
     setProductsList(initialProducts);
   }, [initialProducts]);
 
-  // Client-side live sync to ensure real-time database prices are always reflected
+  // Client-side live sync to ensure real-time database prices, additions & deletions are always reflected
   useEffect(() => {
     let isMounted = true;
     async function syncLatestDbPrices() {
       try {
-        const res = await api.get('/products', { params: { per_page: 100 } });
-        if (res.data && Array.isArray(res.data.data) && res.data.data.length > 0 && isMounted) {
-          const activeItems = res.data.data
-            .filter((p: any) => p.isActive !== false && p.is_active !== 0 && p.is_active !== false)
-            .map((p: any) => normalizeProduct(p));
-          if (activeItems.length > 0) {
-            setProductsList((prev) => {
-              const map = new Map<string, Product>();
-              prev.forEach((p) => map.set(p.slug, p));
-              activeItems.forEach((p: Product) => map.set(p.slug, p));
-              return Array.from(map.values());
-            });
-          }
+        const res = await fetch(`/api/products?limit=200&_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok || !isMounted) return;
+        const json = await res.json();
+        if (json && Array.isArray(json.data)) {
+          setProductsList(json.data);
         }
-      } catch (err) {
+      } catch {
         // Silently fallback to current productsList
       }
     }
@@ -256,22 +252,14 @@ export default function CatalogClient({ initialProducts, categories }: CatalogCl
   const productMap = useMemo(() => {
     const map = new Map<string, Product>();
 
-    // 1. Seed with local products to guarantee all 34 catalog items are always present
-    localProducts.forEach((p) => {
-      const norm = normalizeProduct(p);
-      map.set(String(norm.id), norm);
-      map.set(String(norm.slug), norm);
-      if (norm.dbId) map.set(String(norm.dbId), norm);
-    });
-
-    // 2. Overlay dynamic live products (with real-time prices & stock quantities)
+    // Live products from MySQL are the single source of truth — deleted/deactivated items are never resurrected.
     productsList.forEach((p) => {
       map.set(String(p.id), p);
       map.set(String(p.slug), p);
       if (p.dbId) map.set(String(p.dbId), p);
     });
 
-    // Provide friendly alias fallbacks
+    // Provide friendly alias fallbacks only when target exists in live catalog
     const aliasPairs: [string, string][] = [
       ['almonds', 'raw-himalayan-almonds'],
       ['walnuts', 'superfood-trail-mix'],
@@ -289,6 +277,36 @@ export default function CatalogClient({ initialProducts, categories }: CatalogCl
 
     return map;
   }, [productsList]);
+
+  const effectiveCatalogSections = useMemo(() => {
+    const assignedSlugs = new Set<string>();
+    for (const sec of CATALOG_SECTIONS) {
+      for (const id of sec.productIds) {
+        const found = productMap.get(id);
+        if (found?.slug) assignedSlugs.add(found.slug);
+      }
+    }
+    const unassignedIds = productsList
+      .filter((p) => p.slug && !assignedSlugs.has(p.slug))
+      .map((p) => p.slug);
+
+    if (unassignedIds.length === 0) return CATALOG_SECTIONS;
+
+    return [
+      ...CATALOG_SECTIONS,
+      {
+        id: 'new-arrivals-more',
+        title: 'NEW ARRIVALS & MORE PURE SUPERFOODS',
+        subtitle: 'FRESHLY ADDED FROM OUR LIVE STORE',
+        tagline: 'Latest additions and specialty whole-food jars synced directly from our live catalog.',
+        badge: 'Live Admin Sync • Fresh Stock',
+        heroImage: productsList.find((p) => p.slug === unassignedIds[0])?.image || '/products/flax-seeds.jpg',
+        heroImageAlt: 'Newly added NaturesMud products',
+        accentColor: '#2D5A27',
+        productIds: unassignedIds,
+      },
+    ];
+  }, [productMap, productsList]);
 
   const packagingTypes = useMemo(() => {
     const set = new Set<string>();
@@ -436,21 +454,21 @@ export default function CatalogClient({ initialProducts, categories }: CatalogCl
             </div>
           </div>
 
-          {/* 🎉 Glowing Dashain Offer Banner on Master Catalog Page */}
-          <div className="mt-6 rounded-2xl bg-gradient-to-r from-[#5a0b0b] via-[#8b1515] to-[#1a3826] p-4 sm:p-5 text-white border-2 border-amber-400/60 shadow-xl dashain-glow-box flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          {/* Active Free Delivery & Pink Salt Offer Banner on Master Catalog Page */}
+          <div className="mt-6 rounded-2xl bg-gradient-to-r from-[#143025] via-[#1f4831] to-[#1a3826] p-4 sm:p-5 text-white border-2 border-emerald-400/50 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             <div>
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-[#4a0808] text-[10px] font-black uppercase tracking-wider mb-1">
-                🎉 Dashain Blessings &amp; Health · Valid Till Dashain End
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 text-[#143025] text-[10px] font-black uppercase tracking-wider mb-1">
+                🚚 Storewide Offers Active Now
               </span>
-              <p className="font-heading text-base sm:text-xl font-black text-amber-200 dashain-glow-text">
-                🚚 Free Delivery Over Rs. 3,000 · 🎁 Free Delivery &amp; Free Pink Salt Over Rs. 5,000+
+              <p className="font-heading text-base sm:text-xl font-black text-emerald-100">
+                🚚 Free Delivery Over Rs. 3,000 · 🧂 Free Pink Salt (200 GM) Over Rs. 5,000+
               </p>
             </div>
             <Link
               href="/offers"
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-[#4a0808] font-heading font-black text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all"
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 text-[#143025] font-heading font-black text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all"
             >
-              Claim Dashain Offer &rarr;
+              View Offers &rarr;
             </Link>
           </div>
         </div>
@@ -638,7 +656,7 @@ export default function CatalogClient({ initialProducts, categories }: CatalogCl
             </div>
 
             {/* Loop through each of the 5 Catalog Flyer Sections */}
-            {CATALOG_SECTIONS.map((sec, secIdx) => {
+            {effectiveCatalogSections.map((sec, secIdx) => {
               // Gather products belonging to this section
               const secProducts = sec.productIds
                 .map((id) => productMap.get(id))

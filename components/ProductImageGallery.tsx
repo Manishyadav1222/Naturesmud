@@ -33,7 +33,7 @@ export default function ProductImageGallery({
   const [isZoomOpen, setIsZoomOpen] = useState(false);
 
   const activeImage = galleryList[activeIndex] || galleryList[0];
-  const baseAlt = `${productName}${weight ? ` ${weight}` : ''}${packing ? ` ${packing}` : ''} - NaturesMud Nepal`;
+  const baseAlt = `${productName} Price in Nepal (${weight || '100 GM'}${packing ? `, ${packing}` : ''}) — 100% Pure NatureMud`;
 
   const handlePrev = (e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -48,7 +48,10 @@ export default function ProductImageGallery({
   return (
     <div className="flex flex-col gap-4 w-full">
       {/* Main Image Container */}
-      <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-stone-50 border border-stone-200/80 shadow-sm group">
+      <figure className="relative aspect-square w-full overflow-hidden rounded-3xl bg-stone-50 border border-stone-200/80 shadow-sm group m-0">
+        <figcaption className="sr-only">
+          {baseAlt} — 100% pure naturally dehydrated Himalayan superfood in Nepal with zero additives and fast delivery.
+        </figcaption>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeImage}
@@ -131,7 +134,7 @@ export default function ProductImageGallery({
             {activeIndex + 1} / {galleryList.length}
           </div>
         )}
-      </div>
+      </figure>
 
       {/* Thumbnails Row */}
       {galleryList.length > 1 && (

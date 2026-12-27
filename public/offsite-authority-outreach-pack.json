@@ -1,10 +1,11 @@
 {
   "brandNapStandard": {
     "name": "NaturesMud Nepal",
-    "address": "Baneshwor, Kathmandu 44600, Nepal",
+    "founder": "Kishor GC (Kishor G.C.)",
+    "address": "Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal",
     "phone": "+977-9713888002",
-    "email": "info@naturesmud.shop",
-    "website": "https://naturesmud.shop",
+    "email": "info@naturesmud.com",
+    "website": "https://naturesmud.com",
     "hours": "Sunday – Friday: 9:00 AM – 6:00 PM NPT"
   },
   "nepalCitationsAndDirectories": [
@@ -13,15 +14,15 @@
       "platform": "Google Business Profile (Google Maps)",
       "url": "https://business.google.com",
       "category": "Natural Goods Store / Health Food Store",
-      "napMatchRequired": "NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002",
-      "actionItem": "Claim/verify Baneshwor pin, upload 32 GBP product cards from /gbp-optimization-pack.json, post 8 Q&A pairs."
+      "napMatchRequired": "NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002",
+      "actionItem": "Keep Sitapaila, Nagarjun-4 pin active, upload ${activeProducts.length} GBP product cards with ?utm_source=google&utm_medium=gbp URLs from /gbp-optimization-pack.json, post 8 Q&A pairs."
     },
     {
       "priority": 2,
       "platform": "Bing Places for Business",
       "url": "https://www.bingplaces.com",
       "category": "Health Food Store",
-      "napMatchRequired": "NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002",
+      "napMatchRequired": "NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002",
       "actionItem": "Import directly from verified Google Business Profile so ChatGPT Search & Copilot resolve local entity."
     },
     {
@@ -29,24 +30,24 @@
       "platform": "Apple Business Connect (Apple Maps)",
       "url": "https://businessconnect.apple.com",
       "category": "Health Market / Specialty Food",
-      "napMatchRequired": "NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002",
-      "actionItem": "Register Baneshwor location pin for iPhone Siri / Apple Maps local queries in Kathmandu."
+      "napMatchRequired": "NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002",
+      "actionItem": "Register Sitapaila, Nagarjun-4 location pin for iPhone Siri / Apple Maps local queries in Kathmandu."
     },
     {
       "priority": 4,
       "platform": "NepalYP (Nepal Yellow Pages)",
       "url": "https://www.nepalyp.com",
       "category": "Food Manufacturing & Natural Food Store Kathmandu",
-      "napMatchRequired": "NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002",
-      "actionItem": "Submit business profile with canonical link to https://naturesmud.shop and /locations."
+      "napMatchRequired": "NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002",
+      "actionItem": "Submit business profile with canonical link to https://naturesmud.com and /locations."
     },
     {
       "priority": 5,
       "platform": "Khojnu.com & Bhetincha.com Nepal Directories",
       "url": "https://khojnu.com",
       "category": "Organic & Health Food Suppliers in Kathmandu",
-      "napMatchRequired": "NaturesMud Nepal | Baneshwor, Kathmandu 44600, Nepal | +977-9713888002",
-      "actionItem": "List Baneshwor HQ + 6 category hub descriptions."
+      "napMatchRequired": "NaturesMud Nepal | Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal | +977-9713888002",
+      "actionItem": "List Sitapaila HQ + 6 category hub descriptions."
     },
     {
       "priority": 6,
@@ -62,7 +63,7 @@
       "segment": "Pediatric Nutritionists & Registered Dietitians in Nepal",
       "targetContent": "Single-Ingredient Weaning Powders (Dates Powder, Sweet Potato Powder, Carrot Powder, Banana Powder)",
       "complianceRule": "Strictly factual ingredient review only; always include \"from 6 months, as advised by your pediatrician\"; zero disease/cure claims.",
-      "messageTemplate": "Namaste [Name] ji, we at NaturesMud Nepal (Baneshwor, Kathmandu) prepare 100% single-ingredient dehydrated fruit and vegetable powders (Dates Powder, Sweet Potato Powder, Carrot Powder, Banana Powder) in glass jars with 0% added sugar, 0% salt, and 0% preservatives. We would love to send you a complimentary tasting & inspection box from our Baneshwor hub so you can examine the ingredient purity and texture firsthand. No scripted claims—just your honest professional feedback."
+      "messageTemplate": "Namaste [Name] ji, we at NaturesMud Nepal (Sitapaila, Nagarjun-4, Kathmandu) prepare 100% single-ingredient dehydrated fruit and vegetable powders (Dates Powder, Sweet Potato Powder, Carrot Powder, Banana Powder) in glass jars with 0% added sugar, 0% salt, and 0% preservatives. We would love to send you a complimentary tasting & inspection box from our Sitapaila hub so you can examine the ingredient purity and texture firsthand. No scripted claims—just your honest professional feedback."
     },
     {
       "segment": "Nepali Mom & Baby Weaning Creators (TikTok / Instagram)",
@@ -74,21 +75,21 @@
       "segment": "Kathmandu Fitness, Marathon & Gym Coaches",
       "targetContent": "Beetroot Powder Pre-Workout, Chia Seeds, Pumpkin Seeds & Mix Dry Nuts",
       "complianceRule": "Focus on natural whole-food nutrition, dietary nitrates, and plant protein; no medical claims.",
-      "messageTemplate": "Namaste [Coach Name]! Many runners and lifters in Kathmandu use our 100% pure Beetroot Powder (Rs. 430 / 100 GM glass jar), Chia Seeds, and Pumpkin Seeds as a clean whole-food pre-workout and recovery topping. We would love to send you a complimentary NaturesMud Athlete Pack from our Baneshwor hub to test in your daily shakes."
+      "messageTemplate": "Namaste [Coach Name]! Many runners and lifters in Kathmandu use our 100% pure Beetroot Powder (Rs. 430 / 100 GM glass jar), Chia Seeds, and Pumpkin Seeds as a clean whole-food pre-workout and recovery topping. We would love to send you a complimentary NaturesMud Athlete Pack from our Sitapaila hub to test in your daily shakes."
     }
   ],
   "brandSerpOwnershipChecklist": [
     {
-      "surface": "1. Official Domain (naturesmud.shop)",
+      "surface": "1. Official Domain (naturesmud.com)",
       "targetQuery": "naturesmud / natures mud nepal",
       "status": "LIVE & VERIFIED",
-      "url": "https://naturesmud.shop"
+      "url": "https://naturesmud.com"
     },
     {
       "surface": "2. Official Category & Location Sitelinks (/category/*, /locations, /about, /contact)",
       "targetQuery": "naturesmud products / naturesmud kathmandu location",
       "status": "LIVE & VERIFIED",
-      "url": "https://naturesmud.shop/locations"
+      "url": "https://naturesmud.com/locations"
     },
     {
       "surface": "3. Official Instagram (@naturesmud.np)",

@@ -19,6 +19,7 @@ class ContentController extends Controller
 
     public function blogPosts(\Illuminate\Http\Request $request)
     {
+        $perPage = min(max((int) ($request->per_page ?? 20), 1), 500);
         $query = BlogPost::where('is_published', true);
         
         if ($request->category) {
@@ -30,10 +31,13 @@ class ContentController extends Controller
             $query->where('is_featured', true);
         }
         
-        return response()->json(
-            $query->latest('published_at')
-                ->paginate($request->per_page ?? 12)
-        );
+        return response()
+            ->json(
+                $query->latest('published_at')
+                    ->latest('id')
+                    ->paginate($perPage)
+            )
+            ->header('Cache-Control', 'no-store, must-revalidate');
     }
 
     public function blogPost(BlogPost $post)
@@ -41,24 +45,32 @@ class ContentController extends Controller
         abort_unless($post->is_published, 404);
         $post->increment('views_count');
 
-        return response()->json($post);
+        return response()
+            ->json($post)
+            ->header('Cache-Control', 'no-store, must-revalidate');
     }
 
     public function recipes(\Illuminate\Http\Request $request)
     {
-        return response()->json(
-            Recipe::where('is_published', true)
-                ->when($request->category, fn ($q) => $q->where('category', $request->category))
-                ->latest()
-                ->paginate($request->per_page ?? 12)
-        );
+        $perPage = min(max((int) ($request->per_page ?? 20), 1), 500);
+        return response()
+            ->json(
+                Recipe::where('is_published', true)
+                    ->when($request->category, fn ($q) => $q->where('category', $request->category))
+                    ->latest('updated_at')
+                    ->latest('id')
+                    ->paginate($perPage)
+            )
+            ->header('Cache-Control', 'no-store, must-revalidate');
     }
 
     public function recipe(Recipe $recipe)
     {
         abort_unless($recipe->is_published, 404);
 
-        return response()->json($recipe);
+        return response()
+            ->json($recipe)
+            ->header('Cache-Control', 'no-store, must-revalidate');
     }
 
     public function page(string $slug)

@@ -12,8 +12,9 @@ import QuickViewModal from '@/components/QuickViewModal';
 import MobileBottomNav from '@/components/MobileBottomNav';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
-import DashainOfferPopup from '@/components/DashainOfferPopup';
 import NaturesMudAssistant from '@/components/NaturesMudAssistant';
+import StorefrontMaintenance from '@/components/maintenance/StorefrontMaintenance';
+import { isMaintenanceMode } from '@/lib/maintenance-config';
 
 export default function StorefrontShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -24,11 +25,16 @@ export default function StorefrontShell({ children }: { children: React.ReactNod
     return <>{children}</>;
   }
 
+  // If maintenance mode is active, show the Under Construction screen
+  // Children (pages/cart/products/etc.) are NOT mounted, preventing any database calls
+  if (isMaintenanceMode()) {
+    return <StorefrontMaintenance />;
+  }
+
   // Storefront routes get the full storefront layout
   return (
     <SmoothScrollProvider>
       <div className="min-h-screen bg-[#fafaf5] flex flex-col w-full max-w-full pb-16 lg:pb-0">
-        <DashainOfferPopup />
         <ErrorBoundary name="Header">
           <Header />
         </ErrorBoundary>

@@ -2,18 +2,20 @@ import Link from 'next/link';
 import { Heart, Brain, Zap, Shield, Leaf, Moon } from 'lucide-react';
 
 export const metadata = {
-  title: 'Health Benefits of Himalayan Superfoods, Powders, Nuts & Seeds',
+  title: {
+    absolute: 'Health Benefits of Himalayan Superfoods | NatureMud',
+  },
   description:
-    'Discover the nutritional benefits of NaturesMud pure superfood powders, naturally dehydrated fruits, mountain nuts, seeds, and cold-pressed coconut oil with 0 additives and 0 preservatives.',
+    'Discover the nutritional benefits of NatureMud pure superfood powders, dehydrated fruits, mountain nuts, seeds & virgin coconut oil across Nepal.',
   alternates: {
-    canonical: 'https://naturesmud.shop/health-benefits',
+    canonical: 'https://naturesmud.com/health-benefits',
   },
   openGraph: {
-    title: 'Health Benefits of Himalayan Superfoods, Powders, Nuts & Seeds | NaturesMud Nepal',
+    title: 'Health Benefits of Himalayan Superfoods, Powders, Nuts & Seeds | NatureMud',
     description:
       'Nutritional guide to heart health, brain function, natural energy, immunity, and digestive wellness with pure Nepali whole foods.',
-    url: 'https://naturesmud.shop/health-benefits',
-    siteName: 'NaturesMud Nepal',
+    url: 'https://naturesmud.com/health-benefits',
+    siteName: 'NatureMud',
     type: 'website',
   },
 };

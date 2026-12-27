@@ -35,9 +35,14 @@ export function BuyNowButton({
   const closeQuickView = useUIStore((s) => s.closeQuickView);
   const [isNavigating, setIsNavigating] = useState(false);
 
+  const isOutOfStock = Boolean(
+    product && (product.inStock === false || (typeof product.stock === 'number' && product.stock <= 0))
+  );
+
   const handleBuyNow = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (isOutOfStock) return;
 
     setIsNavigating(true);
     const itemToAdd = product || productId;
@@ -65,6 +70,10 @@ export function BuyNowButton({
     emerald: 'bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-700 text-white hover:brightness-105 shadow-[0_4px_16px_rgba(5,150,105,0.35)]',
     amber: 'bg-gradient-to-r from-amber-600 via-amber-700 to-orange-700 text-white hover:brightness-105 shadow-[0_4px_16px_rgba(217,119,6,0.35)]',
   };
+
+  if (isOutOfStock) {
+    return null;
+  }
 
   return (
     <button

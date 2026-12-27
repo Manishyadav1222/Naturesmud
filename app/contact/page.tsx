@@ -96,7 +96,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-[#2D5A27] shrink-0 mt-1" />
                     <div>
-                      <p className="font-bold text-gray-900">Baneshwor, Kathmandu 44600, Nepal</p>
+                      <p className="font-bold text-gray-900">Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal</p>
                       <p className="text-xs text-gray-500">Main Dispatch &amp; Quality Inspection Hub</p>
                     </div>
                   </div>
@@ -193,8 +193,16 @@ export default function ContactPage() {
                     <dd className="font-bold text-gray-900 text-right">NaturesMud Nepal</dd>
                   </div>
                   <div className="flex justify-between gap-2 py-1.5 border-b border-gray-100">
+                    <dt className="font-bold text-gray-500">Founder</dt>
+                    <dd className="font-bold text-gray-900 text-right">
+                      <Link href="/about#leadership" className="text-[#2D5A27] hover:underline">
+                        {siteConfig.founder.name}
+                      </Link>
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-2 py-1.5 border-b border-gray-100">
                     <dt className="font-bold text-gray-500">Dispatch Hub</dt>
-                    <dd className="font-bold text-gray-900 text-right">Baneshwor, Kathmandu 44600</dd>
+                    <dd className="font-bold text-gray-900 text-right">Sitapaila, Nagarjun-4, Kathmandu 44600</dd>
                   </div>
                   <div className="flex justify-between gap-2 py-1.5 border-b border-gray-100">
                     <dt className="font-bold text-gray-500">PAN / VAT Registration</dt>
@@ -339,7 +347,7 @@ export default function ContactPage() {
                           <option value="Baby Food & Weaning">Baby Food & Weaning Advice</option>
                           <option value="Order Status & Delivery">Order Status & Delivery</option>
                           <option value="Wholesale & Bulk Orders">Wholesale / B2B Distribution</option>
-                          <option value="Festival Gift Hamper">Festival Gift Hamper Order</option>
+                          <option value="Gift Hamper">Wellness Gift Hamper Order</option>
                         </select>
                       </div>
                     </div>
@@ -381,10 +389,10 @@ export default function ContactPage() {
                 <div className="p-4 border-b border-gray-100 flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-bold text-gray-700">
                     <MapPin className="w-4 h-4 text-[#2D5A27]" />
-                    <span>Location: Baneshwor, Kathmandu 44600, Nepal</span>
+                    <span>Location: Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal</span>
                   </div>
                   <a
-                    href="https://maps.google.com/?q=Baneshwor+Kathmandu+44600+Nepal"
+                    href="https://maps.google.com/?q=Sitapaila+Nagarjun-4+Kathmandu+44600+Nepal"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs font-bold text-[#2D5A27] hover:underline flex items-center gap-1"
@@ -394,8 +402,8 @@ export default function ContactPage() {
                 </div>
                 <div className="h-64 w-full bg-gray-100">
                   <iframe
-                    title="NaturesMud Baneshwor Kathmandu Location"
-                    src="https://maps.google.com/maps?q=Baneshwor,%20Kathmandu%2044600,%20Nepal&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    title="NaturesMud Sitapaila Kathmandu Location"
+                    src="https://maps.google.com/maps?q=Sitapaila,%20Nagarjun-4,%20Kathmandu%2044600,%20Nepal&t=&z=14&ie=UTF8&iwloc=&output=embed"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}

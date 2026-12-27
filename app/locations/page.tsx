@@ -16,16 +16,18 @@ import {
 import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'NaturesMud Nepal Locations, Showrooms & 77-District Delivery Hub',
+  title: {
+    absolute: 'Dry Fruits & Superfoods Locations Nepal | NatureMud',
+  },
   description:
-    'Find NaturesMud in Baneshwor, Kathmandu 44600, partner retail showrooms (Kids Kottage, Zero to Ten, Baby Love), and 24-hour Kathmandu Valley & 77-district COD delivery rates.',
+    'Find NatureMud pure dry fruits & superfood powders in Kathmandu (Sitapaila HQ, Gongabu, Kupondol, Kapan, Chabahil), Pokhara showroom & 77 districts.',
   alternates: {
     canonical: `${siteConfig.url}/locations`,
   },
   openGraph: {
-    title: 'NaturesMud Nepal Locations, Showrooms & 77-District Delivery Hub',
+    title: 'Where to Buy Pure Dry Fruits & Superfoods in Nepal | NatureMud',
     description:
-      'Visit our Baneshwor Kathmandu dispatch hub, authorized retail stockists across Nepal, or order online with 24h Kathmandu Valley delivery and nationwide COD.',
+      'Visit our Sitapaila dispatch HQ, partner outlets in Kathmandu & Pokhara, or order online with 24h valley delivery and nationwide COD.',
     url: `${siteConfig.url}/locations`,
     type: 'website',
   },
@@ -34,18 +36,18 @@ export const metadata: Metadata = {
 const RETAIL_PARTNERS = [
   {
     name: 'NaturesMud Main Dispatch & Quality Hub (HQ)',
-    city: 'Baneshwor, Kathmandu 44600',
+    city: 'Sitapaila, Nagarjun-4, Kathmandu 44600',
     province: 'Bagmati Province',
     type: 'Official Brand Headquarters & Direct Dispatch',
-    address: 'Baneshwor, Kathmandu 44600, Nepal',
+    address: 'Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal',
     hours: 'Sunday – Friday: 9:00 AM – 6:00 PM NPT (Saturday Closed)',
     phone: '+977-9713888002',
     highlights: [
-      'Full 32-product canonical catalog in stock',
+      'Full 38-product canonical catalog in stock',
       'Same-day / 24-hour express dispatch across Kathmandu, Lalitpur & Bhaktapur',
       'Direct WhatsApp & phone order desk (+977-9713888002)',
     ],
-    mapQuery: 'Baneshwor+Kathmandu+44600+Nepal',
+    mapQuery: 'Sitapaila+Nagarjun-4+Kathmandu+44600+Nepal',
   },
   {
     name: 'Kids Kottage — Gongabu Showroom',
@@ -134,49 +136,49 @@ const PROVINCE_DELIVERY_TABLE = [
     province: 'Bagmati Province (Inside Kathmandu Valley)',
     cities: 'Kathmandu, Lalitpur (Patan), Bhaktapur, Kirtipur, Madhyapur Thimi, Budhanilkantha',
     timeline: 'Within 24 Hours (Same/Next Business Day)',
-    fee: 'Rs. 100 (FREE on orders ≥ Rs. 2,000)',
+    fee: 'Rs. 100 (FREE on orders ≥ Rs. 3,000)',
     payment: 'Cash on Delivery (COD), FonePay QR, eSewa, Khalti',
   },
   {
     province: 'Bagmati Province (Outside Valley)',
     cities: 'Bharatpur (Chitwan), Hetauda, Banepa, Dhulikhel, Bidur, Charikot, Sindhuli',
     timeline: '2 – 3 Business Days',
-    fee: 'Rs. 150 (FREE on orders ≥ Rs. 2,000)',
+    fee: 'Rs. 150 (FREE on orders ≥ Rs. 3,000)',
     payment: 'Cash on Delivery (COD), FonePay QR, eSewa, Khalti',
   },
   {
     province: 'Gandaki Province',
     cities: 'Pokhara, Damauli, Kawasoti, Baglung, Beni, Gorkha, Walling, Syangja',
     timeline: '2 – 4 Business Days',
-    fee: 'Rs. 150 (FREE on orders ≥ Rs. 2,000)',
+    fee: 'Rs. 150 (FREE on orders ≥ Rs. 3,000)',
     payment: 'Cash on Delivery (COD), FonePay QR, eSewa, Khalti',
   },
   {
     province: 'Lumbini Province',
     cities: 'Butwal, Bhairahawa (Siddharthanagar), Nepalgunj, Tulsipur, Ghorahi, Tansen, Taulihawa',
     timeline: '2 – 4 Business Days',
-    fee: 'Rs. 150 (FREE on orders ≥ Rs. 2,000)',
+    fee: 'Rs. 150 (FREE on orders ≥ Rs. 3,000)',
     payment: 'Cash on Delivery (COD), FonePay QR, eSewa, Khalti',
   },
   {
     province: 'Koshi Province',
     cities: 'Biratnagar, Dharan, Itahari, Birtamod, Damak, Mechinagar, Ilam, Dhankuta, Inaruwa',
     timeline: '2 – 4 Business Days',
-    fee: 'Rs. 150 (FREE on orders ≥ Rs. 2,000)',
+    fee: 'Rs. 150 (FREE on orders ≥ Rs. 3,000)',
     payment: 'Cash on Delivery (COD), FonePay QR, eSewa, Khalti',
   },
   {
     province: 'Madhesh Province',
     cities: 'Birgunj, Janakpur, Lahan, Rajbiraj, Kalaiya, Malangwa, Bardibas, Chandrapur',
     timeline: '2 – 4 Business Days',
-    fee: 'Rs. 150 (FREE on orders ≥ Rs. 2,000)',
+    fee: 'Rs. 150 (FREE on orders ≥ Rs. 3,000)',
     payment: 'Cash on Delivery (COD), FonePay QR, eSewa, Khalti',
   },
   {
     province: 'Karnali & Sudurpashchim Provinces',
     cities: 'Birendranagar (Surkhet), Dhangadhi, Mahendranagar (Bhimdatta), Tikapur, Attariya, Jumla, Dailekh',
     timeline: '3 – 5 Business Days',
-    fee: 'Rs. 150 (FREE on orders ≥ Rs. 2,000)',
+    fee: 'Rs. 150 (FREE on orders ≥ Rs. 3,000)',
     payment: 'Cash on Delivery (COD), FonePay QR, eSewa, Khalti',
   },
 ];
@@ -184,19 +186,19 @@ const PROVINCE_DELIVERY_TABLE = [
 const LOCATION_FAQS = [
   {
     q: 'Where is NaturesMud located in Kathmandu, Nepal?',
-    a: 'NaturesMud is headquartered in Baneshwor, Kathmandu 44600, Nepal. All online orders placed on naturesmud.shop or via WhatsApp (+977-9713888002) are inspected, packed, and dispatched directly from our Baneshwor hub.',
+    a: 'NaturesMud is headquartered in Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal. All online orders placed on naturesmud.com or via WhatsApp (+977-9713888002) are inspected, packed, and dispatched directly from our Sitapaila hub.',
   },
   {
     q: 'How fast is NaturesMud delivery inside Kathmandu, Lalitpur, and Bhaktapur?',
-    a: 'Orders inside Kathmandu Ring Road and surrounding valley areas (Kathmandu, Lalitpur, Bhaktapur) are delivered within 24 hours (same or next business day). Standard delivery is Rs. 100 and FREE on orders of Rs. 2,000 or more.',
+    a: 'Orders inside Kathmandu Ring Road and surrounding valley areas (Kathmandu, Lalitpur, Bhaktapur) are delivered within 24–48 hours. Standard delivery is Rs. 100 and FREE nationwide on orders of Rs. 3,000 or more.',
   },
   {
     q: 'Which retail stores carry NaturesMud products in Nepal?',
-    a: 'Selected NaturesMud products (especially our single-ingredient baby weaning powders and cold-pressed coconut oil) are stocked at Kids Kottage (Gongabu, Kupondol, Kapan, Pokhara, and Surkhet), Zero to Ten (Chabahil), and Baby Love (Hetauda). For the complete 32-product range and freshest batch dates, order directly at naturesmud.shop.',
+    a: 'Selected NaturesMud products (especially our single-ingredient baby weaning powders and cold-pressed coconut oil) are stocked at Kids Kottage (Gongabu, Kupondol, Kapan, Pokhara, and Surkhet), Zero to Ten (Chabahil), and Baby Love (Hetauda). For the complete 34-product range and freshest batch dates, order directly at naturesmud.com.',
   },
   {
     q: 'Does NaturesMud offer Cash on Delivery (COD) outside Kathmandu Valley?',
-    a: 'Yes. We deliver to all 7 provinces and major cities across Nepal (including Pokhara, Chitwan, Butwal, Bhairahawa, Biratnagar, Dharan, Itahari, Birgunj, Janakpur, Hetauda, Nepalgunj, Surkhet, and Dhangadhi) within 2–5 business days with Cash on Delivery (COD), FonePay QR, eSewa, and Khalti.',
+    a: 'Yes. We deliver to all 7 provinces and 77 districts across Nepal — including Madhesh Province (Janakpur, Birgunj, Bardibas), Pokhara, Chitwan, Butwal, Bhairahawa, Biratnagar, Dharan, Itahari, Hetauda, Nepalgunj, Surkhet, and Dhangadhi — within 2–5 business days with Cash on Delivery (COD), FonePay QR, eSewa, and Khalti.',
   },
 ];
 
@@ -223,7 +225,7 @@ export default function LocationsPage() {
         paymentAccepted: 'Cash on Delivery, FonePay QR, eSewa, Khalti',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Baneshwor',
+          streetAddress: 'Sitapaila, Nagarjun-4',
           addressLocality: 'Kathmandu',
           addressRegion: 'Bagmati Province',
           postalCode: '44600',
@@ -231,8 +233,8 @@ export default function LocationsPage() {
         },
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: 27.6915,
-          longitude: 85.342,
+          latitude: 27.7182,
+          longitude: 85.2734,
         },
         openingHoursSpecification: [
           {
@@ -288,14 +290,14 @@ export default function LocationsPage() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-emerald-100 text-xs font-bold uppercase tracking-wider mb-4">
               <MapPin className="w-3.5 h-3.5" />
-              Baneshwor, Kathmandu 44600 · All 77 Districts Served
+              Sitapaila, Nagarjun-4, Kathmandu 44600 · All 77 Districts Served
             </span>
             <h1 className="font-heading font-black text-3xl sm:text-5xl tracking-tight leading-tight">
               NaturesMud Kathmandu Hub, Partner Showrooms &amp; Nepal Delivery Network
             </h1>
             <p className="mt-4 text-emerald-50/90 text-base sm:text-lg leading-relaxed">
               Every NaturesMud jar and pouch is inspected and dispatched from our main hub in{' '}
-              <strong>Baneshwor, Kathmandu 44600, Nepal</strong>. Order online for 24-hour Kathmandu
+              <strong>Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal</strong>. Order online for 24-hour Kathmandu
               Valley delivery, nationwide Cash on Delivery (COD), or visit our retail partner
               showrooms across Kathmandu, Lalitpur, Pokhara, Surkhet, and Hetauda.
             </p>
@@ -310,9 +312,9 @@ export default function LocationsPage() {
             1. Main Dispatch Hub &amp; Authorized Retail Showrooms
           </h2>
           <p className="text-sm sm:text-base text-stone-600 mt-2">
-            Our full 32-product catalog is always available online at{' '}
+            Our full 38-product catalog is always available online at{' '}
             <Link href="/products" className="text-[#2D5A27] font-bold underline">
-              naturesmud.shop/products
+              naturesmud.com/products
             </Link>
             , while selected baby weaning powders and superfoods are stocked at partner outlets below.
           </p>
@@ -322,20 +324,18 @@ export default function LocationsPage() {
           {RETAIL_PARTNERS.map((loc, idx) => (
             <div
               key={idx}
-              className={`rounded-3xl p-6 sm:p-7 border shadow-xs flex flex-col justify-between ${
-                idx === 0
-                  ? 'bg-emerald-950 text-white border-emerald-800 md:col-span-2'
-                  : 'bg-white text-stone-900 border-stone-200'
-              }`}
+              className={`rounded-3xl p-6 sm:p-7 border shadow-xs flex flex-col justify-between ${idx === 0
+                ? 'bg-emerald-950 text-white border-emerald-800 md:col-span-2'
+                : 'bg-white text-stone-900 border-stone-200'
+                }`}
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span
-                    className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
-                      idx === 0
-                        ? 'bg-[#C9982A]/25 text-[#F4D078] border border-[#C9982A]/40'
-                        : 'bg-emerald-50 text-[#2D5A27]'
-                    }`}
+                    className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${idx === 0
+                      ? 'bg-[#C9982A]/25 text-[#F4D078] border border-[#C9982A]/40'
+                      : 'bg-emerald-50 text-[#2D5A27]'
+                      }`}
                   >
                     {idx === 0 ? <Building2 className="w-3.5 h-3.5" /> : <Store className="w-3.5 h-3.5" />}
                     {loc.type}
@@ -378,9 +378,8 @@ export default function LocationsPage() {
                   href={`https://maps.google.com/?q=${loc.mapQuery}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`text-xs font-bold underline inline-flex items-center gap-1 ${
-                    idx === 0 ? 'text-[#F4D078]' : 'text-[#2D5A27]'
-                  }`}
+                  className={`text-xs font-bold underline inline-flex items-center gap-1 ${idx === 0 ? 'text-[#F4D078]' : 'text-[#2D5A27]'
+                    }`}
                 >
                   Open in Google Maps <ArrowRight className="w-3.5 h-3.5" />
                 </a>
@@ -398,6 +397,51 @@ export default function LocationsPage() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Express Kathmandu Valley Neighborhood Coverage for Google Business Profile & Local "Near Me" Search */}
+        <div className="mt-8 rounded-3xl bg-white border border-stone-200 p-6 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 className="font-heading font-black text-lg sm:text-xl text-stone-900">
+              24-Hour Same/Next-Day Kathmandu Valley Express Neighborhoods (Sitapaila Dispatch)
+            </h3>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#2D5A27]">
+              Rs. 100 Delivery · FREE ≥ Rs. 3,000
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-stone-600 mb-4">
+            Orders placed from anywhere inside Ring Road and major Valley townships are dispatched directly from our{' '}
+            <strong>Sitapaila, Nagarjun-4, Kathmandu 44600</strong> packaging center:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              'Sitapaila (HQ Dispatch)',
+              'Swayambhu & Kimdol',
+              'Kalanki & Bafal',
+              'Balaju & Gongabu',
+              'Samakhushi & Tokha',
+              'Lazimpat & Maharajgunj',
+              'Budhanilkantha',
+              'Thamel & Durbar Marg',
+              'New Baneshwor & Tinkune',
+              'Koteshwor & Jadibuti',
+              'Chabahil & Boudha',
+              'Kapan & Jorpati',
+              'Kalimati & Kuleshwor',
+              'Kirtipur',
+              'Patan, Jawalakhel & Kupondole',
+              'Sanepa & Jhamsikhel',
+              'Satdobato & Imadol',
+              'Bhaktapur & Madhyapur Thimi',
+            ].map((area) => (
+              <span
+                key={area}
+                className="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-stone-700"
+              >
+                {area}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -452,7 +496,7 @@ export default function LocationsPage() {
             { name: 'Dehydrated Fruits & Berries', href: '/category/dried-fruits', desc: 'Mango, Pineapple, Apple, Dragon Fruit, Papaya, Coconut Chips, Blueberries, Cranberries, Figs & Dates' },
             { name: 'Premium Nuts & Dry Fruits', href: '/category/nuts', desc: 'Raw & Roasted Almonds, Cashewnuts, Pistachios, Macadamia Nuts & Mix Dry Nuts' },
             { name: 'Superfood Seeds & Makhana', href: '/category/seeds', desc: 'Chia Seeds, Pumpkin Seeds, Flax Seeds & Himalayan Makhana (Fox Nuts)' },
-            { name: 'Cold-Pressed Oils & Rosemary', href: '/category/oils', desc: 'Extra Virgin Coconut Oil (500 ML), Virgin Coconut Oil (180 ML) & Dried Rosemary Leaves' },
+            { name: 'Cold-Pressed Virgin Coconut Oil', href: '/category/oils', desc: 'Extra Virgin Coconut Oil (500 ML Glass Bottle) & Extra Virgin Coconut Oil (180 ML Glass Jar)' },
             { name: 'Himalayan Salts & Shilajit Resin', href: '/category/salts-spices', desc: 'Himalayan Pink Salt, Black Salt (Bire Noon) & Pure Mountain Himalayan Shilajit Resin' },
           ].map((cat) => (
             <Link

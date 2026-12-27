@@ -25,7 +25,9 @@ import { siteConfig } from '@/lib/site';
 import { products } from '@/lib/data/products';
 
 export const metadata: Metadata = {
-  title: 'Send Gifts to Nepal from Abroad | NaturesMud Natural Food Hampers',
+  title: {
+    absolute: 'Send Healthy Food Gifts to Nepal Online | NatureMud',
+  },
   description:
     'Send pure Himalayan superfoods, dry fruit hampers & wellness gift boxes to family in Nepal from USA, UK, Australia & Gulf. 24h Kathmandu Valley delivery.',
   alternates: {
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/posters/dashain-offer-poster.jpg',
+        url: '/products/naturesmud-all-products-100g.jpg',
         width: 1200,
         height: 630,
         alt: 'Send Healthy Gifts to Nepal — NaturesMud Pure Hampers',
@@ -68,12 +70,12 @@ const GIFT_HAMPERS = [
     suitableFor: 'Mothers, fathers & elderly relatives seeking natural food nutrition.',
   },
   {
-    id: 'himalayan-grand-festival-box',
-    name: 'Himalayan Grand Festival Hamper',
-    nepaliTitle: 'चाडपर्व विशेष उपहार बाकस',
+    id: 'himalayan-grand-celebration-box',
+    name: 'Himalayan Grand Celebration Hamper',
+    nepaliTitle: 'हिमालयन विशेष उपहार बाकस',
     price: 4990,
     originalPrice: 5600,
-    badge: 'Dashain & Tihar Favorite',
+    badge: 'Customer Favorite',
     description:
       'The complete luxury natural food gift box featuring premium tree nuts, exotic dehydrated fruit slices, and cold-pressed extra virgin coconut oil in glass jars.',
     items: [
@@ -84,7 +86,7 @@ const GIFT_HAMPERS = [
       'Dehydrated Sweet Papaya (100 GM)',
       'Extra Virgin Coconut Oil (180 ML Glass Jar)',
     ],
-    suitableFor: 'Festive celebrations, Dashain blessings, Bhai Tika, and family milestones.',
+    suitableFor: 'Family celebrations, birthdays, housewarmings, and wellness milestones.',
   },
   {
     id: 'new-mother-baby-care-hamper',
@@ -269,7 +271,7 @@ export default function SendGiftsToNepalPage() {
                     href="/catalog"
                     className="w-full py-2.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
                   >
-                    <span>Or Custom Pick Any of 32 Products</span>
+                    <span>Or Custom Pick Any of 38 Products</span>
                   </Link>
                 </div>
               </div>
@@ -297,7 +299,7 @@ export default function SendGiftsToNepalPage() {
               </div>
               <h3 className="font-bold text-base text-[#1A3826]">Select Your Hamper or SKUs</h3>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Choose a pre-curated hamper above, or browse our 32-product catalog to build a custom box.
+                Choose a pre-curated hamper above, or browse our 38-product catalog to build a custom box.
               </p>
             </div>
 
@@ -345,9 +347,9 @@ export default function SendGiftsToNepalPage() {
               Trusted by Nepalis in Australia, America, Britain, and the Middle East
             </h2>
             <p className="text-sm text-stone-600 leading-relaxed">
-              Thousands of Nepalese living away from home miss Dashain Tika, Tihar Bhai Dooj, birthdays,
-              anniversaries, and mother’s day. Instead of sending sugar-laden sweets or chocolates, sending
-              NaturesMud Himalayan whole foods conveys genuine care for your parents’ long-term health.
+              Thousands of Nepalese living away from home miss family gatherings, birthdays, anniversaries,
+              and mother’s day. Instead of sending sugar-laden sweets or chocolates, sending NaturesMud
+              Himalayan whole foods conveys genuine care for your parents’ long-term health.
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-4">
@@ -363,15 +365,15 @@ export default function SendGiftsToNepalPage() {
           <div className="lg:col-span-6 relative">
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-stone-900">
               <Image
-                src="/images/posters/dashain-offer-poster.jpg"
-                alt="Dashain and Tihar Gift Hampers for Family in Nepal"
+                src="/products/naturesmud-all-products-100g.jpg"
+                alt="Healthy Gift Hampers for Family in Nepal"
                 fill
                 unoptimized
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 text-white">
                 <span className="text-xs font-bold text-[#D9A441] uppercase tracking-wider">
-                  Festive Blessings Delivered
+                  Himalayan Wellness Delivered
                 </span>
                 <p className="text-sm font-semibold text-white/95 mt-1">
                   Freshly sealed in airtight glass jars to protect against Nepal’s weather and humidity.
@@ -434,7 +436,7 @@ export default function SendGiftsToNepalPage() {
               Need Help Customizing a Family Gift Box?
             </h3>
             <p className="text-xs text-stone-600 mt-1.5 max-w-lg mx-auto">
-              Our Baneshwor dispatch team is ready to help you assemble custom gift boxes for weddings, birthdays, Dashain, Tihar, and Chhath.
+              Our Sitapaila dispatch team is ready to help you assemble custom gift boxes for weddings, birthdays, anniversaries, and family wellness.
             </p>
             <div className="mt-5 flex justify-center gap-4">
               <a

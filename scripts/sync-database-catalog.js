@@ -171,7 +171,7 @@ foreach ($productsList as $p) {
     $ratingAvg = 0.0;
     $ratingCount = 0;
     $isFeatured = !empty($p['isFeatured']) ? 1 : 0;
-    $isBestSeller = !empty($p['isBestseller']) ? 1 : 0;
+    $isBestSeller = (!empty($p['isBestSeller']) || !empty($p['isBestseller'])) ? 1 : 0;
     $weightStr = (string)($p['weight'] ?? '100');
     preg_match('/([0-9]+(\\.[0-9]+)?)/', $weightStr, $matches);
     $weightNum = isset($matches[1]) ? (float)$matches[1] : 100.00;
@@ -197,6 +197,7 @@ foreach ($productsList as $p) {
         // Ensure canonical catalog product is active and fully synchronized in MySQL
         $upd = $pdo->prepare("UPDATE products SET
             name = :name,
+            sku = :sku,
             category_id = :category_id,
             description = :description,
             short_description = :short_description,
@@ -221,6 +222,7 @@ foreach ($productsList as $p) {
             WHERE id = :id");
         $upd->execute([
             'name' => $officialName,
+            'sku' => $p['sku'] ?? ('NM-' . strtoupper(str_replace('-', '_', $slug))),
             'category_id' => $catId,
             'description' => $p['description'] ?? '',
             'short_description' => $p['shortDescription'] ?? $p['description'] ?? '',

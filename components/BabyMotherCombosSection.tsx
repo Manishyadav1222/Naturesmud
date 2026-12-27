@@ -44,142 +44,10 @@ export interface FestivalCombo {
 
 export const festivalCombos: FestivalCombo[] = [
   {
-    id: 'festival-tihar-bhai-masala',
-    title: 'Tihar Bhai Masala Royal Dry Fruit Box',
-    subtitle: 'Roasted Almonds, Roasted Cashews, Salted Pistachios & Crisp Fox Nuts (Makhana)',
-    festivalLabel: '🪔 Tihar Bhai Tika Masala',
-    badge: '10% OFF · Bhai Masala Pack',
-    categoryIcon: '🪔',
-    categoryLabel: 'Bhai Masala',
-    discountPercentage: 10,
-    originalPrice: 3140,
-    offerPrice: 2826,
-    couponCode: 'TIHAR10',
-    tag: 'Bhai Tika Best Pick',
-    items: [
-      buildOfferItem('roasted-almonds', {
-        name: 'Roasted Almonds',
-        weight: '200 GM',
-        image: '/products/roasted-almonds-v2.jpg',
-        price: 750,
-      }),
-      buildOfferItem('roasted-cashewnuts', {
-        name: 'Roasted Cashew Nuts',
-        weight: '200 GM',
-        image: '/products/nm-roasted-cashew-new.jpg',
-        price: 750,
-      }),
-      buildOfferItem('premium-pistachio-roasted-salted', {
-        name: 'Premium Pistachio Roasted & Salted',
-        weight: '200 GM',
-        image: '/products/nm-pistachio-jar.jpg',
-        price: 1250,
-      }),
-      buildOfferItem('makhana-fox-nuts', {
-        name: 'Makhana (Fox Nuts)',
-        weight: '50 GM',
-        image: '/products/makhana-fox-nuts.jpg',
-        price: 390,
-      }),
-    ],
-    highlights: [
-      'Authentic sister-to-brother sacred Tihar gifting tradition',
-      'Artisanal batch-roasted nuts packed in airtight glass jars',
-      'Zero additives, zero chemical bleaching, zero artificial polish',
-      'Complimentary handwritten festive greeting note included',
-    ],
-  },
-  {
-    id: 'festival-chhath-puja-satvik',
-    title: 'Chhath Puja Shuddha & Satvik Offering Box',
-    subtitle: 'Pure Dates Sweetener for Thekua, Sacred Makhana, Virgin Coconut Oil & Pink Salt',
-    festivalLabel: '🌅 Chhath Puja Sacred Offering',
-    badge: '10% OFF · Satvik & Pure',
-    categoryIcon: '🌅',
-    categoryLabel: 'Satvik Puja',
-    discountPercentage: 10,
-    originalPrice: 1690,
-    offerPrice: 1521,
-    couponCode: 'CHHATH10',
-    tag: 'Chhath Puja Pick',
-    items: [
-      buildOfferItem('dates-powder', {
-        name: 'Dates Powder Natural Sweetener',
-        weight: '100 GM',
-        image: '/products/dates-powder-100g.jpg',
-        price: 400,
-      }),
-      buildOfferItem('makhana-fox-nuts', {
-        name: 'Sacred Makhana Fox Nuts',
-        weight: '50 GM',
-        image: '/products/makhana-fox-nuts.jpg',
-        price: 390,
-      }),
-      buildOfferItem('virgin-coconut-oil-180ml', {
-        name: 'Extra Virgin Coconut Oil (180 ML)',
-        weight: '180 ML',
-        image: '/products/coconut-oil.jpg',
-        price: 650,
-      }),
-      buildOfferItem('himalayan-pink-salt', {
-        name: 'Himalayan Pink Salt',
-        weight: '200 GM',
-        image: '/products/pink-salt.jpg',
-        price: 250,
-      }),
-    ],
-    highlights: [
-      '100% Satvik, single-ingredient whole foods for holy Chhath Arghya',
-      'Natural whole date sweetener for traditional sugar-free Thekua Prasad',
-      'Sacred Himalayan lotus Makhana & centrifuged virgin coconut oil',
-      'Pure single-origin glass jars, 100% free from adulteration',
-    ],
-  },
-  {
-    id: 'festival-himalayan-celebration',
-    title: 'Himalayan Festive Celebration Box',
-    subtitle: 'Dehydrated Apple, Raw Almonds & Dates Powder',
-    festivalLabel: '🎉 Dashain, Tihar & Chhath Special',
-    badge: '5% OFF · Sacred Gift Box',
-    categoryIcon: '🎁',
-    categoryLabel: 'Gift Box',
-    discountPercentage: 5,
-    originalPrice: 1660,
-    offerPrice: 1577,
-    couponCode: 'STORE5',
-    tag: 'Best Festival Pick',
-    items: [
-      buildOfferItem('dehydrated-apple', {
-        name: 'Dehydrated Apple',
-        weight: '100 GM',
-        image: '/products/dehydrated-apple.jpg',
-        price: 510,
-      }),
-      buildOfferItem('raw-himalayan-almonds', {
-        name: 'Raw Almonds',
-        weight: '200 GM',
-        image: '/products/nm-almond-jar-v2.jpg',
-        price: 750,
-      }),
-      buildOfferItem('dates-powder', {
-        name: 'Dates Powder',
-        weight: '100 GM',
-        image: '/products/dates-powder-100g.jpg',
-        price: 400,
-      }),
-    ],
-    highlights: [
-      '100% Preservative-Free Sacred Gifting',
-      'Reusable Glass Jars + Free Festive Note',
-      'Same-Day Delivery Inside Kathmandu Valley',
-      'Naturally Dehydrated Himalayan Fruits',
-    ],
-  },
-  {
     id: 'festival-superfood-launch',
     title: 'Himalayan Superfood Trio: Avocado, Strawberry & Almonds',
     subtitle: 'Freeze Dried Avocado Powder, Freeze Dried Strawberry Powder & Roasted Almonds',
-    festivalLabel: '✨ Superfood Nutrition Trio · Festival Edition',
+    festivalLabel: '✨ Signature Superfood Trio',
     badge: '10% OFF · Superfoods',
     categoryIcon: '🌟',
     categoryLabel: 'Superfoods',
@@ -187,7 +55,7 @@ export const festivalCombos: FestivalCombo[] = [
     originalPrice: 2935,
     offerPrice: 2640,
     couponCode: 'SUPERFOOD10',
-    tag: 'Festival Trending',
+    tag: 'Customer Favorite',
     items: [
       buildOfferItem('freeze-dried-avocado-powder', {
         name: 'Freeze Dried Avocado Powder',
@@ -212,14 +80,14 @@ export const festivalCombos: FestivalCombo[] = [
       'Freeze-Dried Avocado — 100% Nepal Origin',
       'Pure Strawberry Powder — Zero Added Sugar',
       'Crispy Roasted Mountain Almonds Rich in Vitamin E & Protein',
-      'Premium Gift-Ready Foil Pouches & Glass Jars',
+      'Counts Toward Free Delivery Over Rs. 3,000 + Free Salt > 5K',
     ],
   },
   {
     id: 'festival-wellness-box',
-    title: 'Maha Wellness & Immunity Festival Box',
+    title: 'Himalayan Daily Wellness & Immunity Box',
     subtitle: 'Superfood Trail Mix (Nuts & Seeds), Roasted Almonds & Beetroot Powder',
-    festivalLabel: '🧘 Total Health Festive Combo',
+    festivalLabel: '🧘 Daily Health Combo',
     badge: '5% OFF · Family Wellness',
     categoryIcon: '🧘',
     categoryLabel: 'Wellness',
@@ -252,14 +120,14 @@ export const festivalCombos: FestivalCombo[] = [
       'Full Mineral & Vitamin Spectrum Daily',
       'Blood Flow & Heart Health Support',
       'Handpicked Organic from Nepal Co-ops',
-      'Perfect for Elders & Parents Festival Gift',
+      'Free Delivery Over Rs. 3,000 + Free Salt Over Rs. 5,000',
     ],
   },
   {
     id: 'festival-gym-pack',
-    title: 'Festival Gym & Workout Muscle Pack',
+    title: 'Himalayan Gym & Workout Muscle Pack',
     subtitle: 'Premium Cashew Nuts, Pumpkin Seeds & Chia Seeds',
-    festivalLabel: '🏋️ Festival Workout Combo',
+    festivalLabel: '🏋️ Workout Recovery Combo',
     badge: '5% OFF · Athlete Special',
     categoryIcon: '💪',
     categoryLabel: 'Gym Pack',
@@ -267,7 +135,7 @@ export const festivalCombos: FestivalCombo[] = [
     originalPrice: 1895,
     offerPrice: 1800,
     couponCode: 'STORE5',
-    tag: "Athletes' Festival Pick",
+    tag: "Athletes' Top Pick",
     items: [
       buildOfferItem('premium-cashewnuts', {
         name: 'Premium Cashew Nuts',
@@ -292,7 +160,7 @@ export const festivalCombos: FestivalCombo[] = [
       'High Plant Protein & Zinc for Active Lifestyles',
       'Plant Omega-3 ALA & Dietary Fiber',
       'Clean Pre/Post-Workout Zero Sugar Nutrition',
-      'Gift-Ready Festive Pack for the Gym Lover',
+      'Free Delivery Over Rs. 3,000 + Free Salt Over Rs. 5,000',
     ],
   },
 ];
@@ -325,8 +193,8 @@ export default function FestivalCombosSection() {
         price: currentCombo.offerPrice,
         compareAtPrice: currentCombo.originalPrice,
         image: currentCombo.items[0]?.image || '/products/superfood-mix.jpg',
-        weight: 'Festival Gift Bundle',
-        category: 'Festival Combos',
+        weight: '3-Product Value Bundle',
+        category: 'Superfood Combos',
       },
       1
     );
@@ -344,8 +212,8 @@ export default function FestivalCombosSection() {
         price: currentCombo.offerPrice,
         compareAtPrice: currentCombo.originalPrice,
         image: currentCombo.items[0]?.image || '/products/superfood-mix.jpg',
-        weight: 'Festival Gift Bundle',
-        category: 'Festival Combos',
+        weight: '3-Product Value Bundle',
+        category: 'Superfood Combos',
       },
       1
     );
@@ -364,13 +232,13 @@ export default function FestivalCombosSection() {
       onTouchStart={() => setIsHovered(true)}
       onTouchEnd={() => setIsHovered(false)}
     >
-      {/* Festive ambient glow — crimson + gold */}
+      {/* Subtle warm ambient glow */}
       <div className="absolute -inset-1 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-600/25 via-amber-400/20 to-yellow-500/25 blur-lg opacity-60 group-hover:opacity-90 transition-opacity duration-700 pointer-events-none" />
 
-      {/* Main Festive Card */}
+      {/* Main Combo Card */}
       <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#FFF8F0] via-white to-[#FFF3E8] border border-amber-200/60 p-3.5 sm:p-5 shadow-sm overflow-hidden">
 
-        {/* Subtle festive diagonal pattern overlay */}
+        {/* Subtle diagonal pattern overlay */}
         <div
           className="absolute inset-0 opacity-[0.025] pointer-events-none"
           style={{ backgroundImage: 'repeating-linear-gradient(45deg, #B91C1C 0, #B91C1C 1px, transparent 0, transparent 50%)', backgroundSize: '10px 10px' }}
@@ -387,7 +255,7 @@ export default function FestivalCombosSection() {
           />
         </div>
 
-        {/* Header Row: Festival Ribbon & Controls */}
+        {/* Header Row: Combo Ribbon & Controls */}
         <div className="relative z-10 flex items-center justify-between gap-2 pb-2.5 border-b border-amber-200/60 pt-0.5">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-red-600/10 via-amber-400/10 to-yellow-400/10 border border-red-300/40">
             <Sparkles className="w-3 h-3 text-red-600" />
@@ -408,12 +276,12 @@ export default function FestivalCombosSection() {
             </div>
 
             <span className="text-[10px] sm:text-[11px] font-semibold text-red-800 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full">
-              Gift Bundle
+              Value Bundle
             </span>
           </div>
         </div>
 
-        {/* Festival Category Tabs */}
+        {/* Combo Category Tabs */}
         <div className="relative z-10 flex items-center gap-1 pt-2 pb-2 overflow-x-auto no-scrollbar scroll-smooth">
           {festivalCombos.map((combo, idx) => {
             const isSelected = idx === activeIdx;
@@ -455,10 +323,10 @@ export default function FestivalCombosSection() {
                     <span className="px-2 py-0.5 rounded-md bg-gradient-to-r from-red-600/15 to-amber-500/15 text-red-800 border border-red-200/60 font-heading text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider">
                       {currentCombo.badge}
                     </span>
-                    <span className="text-[10px] text-amber-700 font-medium">🪔 {currentCombo.tag}</span>
+                    <span className="text-[10px] text-amber-700 font-medium">✨ {currentCombo.tag}</span>
                   </div>
                   <span className="text-[9px] sm:text-[10px] font-bold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-300 shrink-0">
-                    🎁 Ready-to-Gift Box
+                    📦 Value Combo Pack
                   </span>
                 </div>
                 <h3 className="font-heading font-extrabold text-base sm:text-lg text-red-900 mt-1 leading-snug">
@@ -523,7 +391,7 @@ export default function FestivalCombosSection() {
                     </span>
                   </div>
                   <p className="text-[9px] sm:text-[10px] text-amber-700 font-medium">
-                    🎁 Free Festive Wrapping + Delivery
+                    🚚 Free Delivery &gt; 3K · 🧂 Free Salt &gt; 5K
                   </p>
                 </div>
 

@@ -1,8 +1,49 @@
 import fs from 'fs';
 import path from 'path';
 
-const BASE_URL = 'https://naturesmud.shop';
-const FREE_SHIPPING_THRESHOLD = 2000;
+const BASE_URL = 'https://naturesmud.com';
+const FREE_SHIPPING_THRESHOLD = 3000;
+
+const PRODUCT_ALIASES_NEPAL = {
+  'dates-powder': 'khajur powder / chhokada powder (खजुर पाउडर)',
+  'banana-powder': 'kera ko dhulo / baby lito powder (केराको धुलो)',
+  'moringa-leaf-powder': 'sajyun ko pat ko dhulo / shitalchini (सज्युँको पातको धुलो)',
+  'freeze-dried-avocado-powder': 'ghiu fal / avocado ko dhulo (एभोकाडो धुलो)',
+  'strawberry-powder': 'strawberry ko dhulo (स्ट्रबेरीको धुलो)',
+  'beetroot-powder': 'chukandar powder / chukandar ko dhulo (चुकन्दरको धुलो)',
+  'carrot-powder': 'gajar powder / gajar ko dhulo (गाँजरको धुलो)',
+  'sweet-potato-powder': 'sakarkhanda / suthuni ko dhulo (सखरखण्डको धुलो)',
+  'amla-powder': 'amala ko dhulo / indian gooseberry (अमलाको धुलो)',
+  'pumpkin-powder': 'pharsi ko dhulo / baby pumpkin flour (फर्सी पाउडर)',
+  'abc-powder': 'apple beetroot carrot mix / abc elixir (एबिसी पाउडर)',
+  'dry-figs-anjeer': 'sukeko anjeer (सुकाएको अञ्जीर)',
+  'dehydrated-mango': 'sukeko aap (सुकाएको आँप)',
+  'dehydrated-pineapple': 'sukeko bhuikatahar (सुकाएको भुइँकटहर)',
+  'dehydrated-apple': 'sukeko syau / mustang apple (सुकाएको स्याउ)',
+  'kiwi-chips': 'sukako kiwi / dehydrated kiwi chips (किवि चिप्स)',
+  'dehydrated-coconut-chips': 'nariwal chips / sukeko nariwal (नरिवलको चिप्स)',
+  'dehydrated-papaya': 'sukeko mewa (सुकाएको मेवा)',
+  'dried-blueberries': 'dried blueberries (सुकाएको ब्लुबेरी)',
+  'dried-cranberries': 'dried cranberries (सुकाएको क्र्यानबेरी)',
+  'dried-mix-berries': 'dried mix berries / mixed berries (सुकाएको मिक्स बेरी)',
+  'dried-prunes': 'sukeko alubukhara / prunes (सुकाएको आलुबखडा)',
+  'premium-cashewnuts': 'kacho kaju W240 (काँचो काजु)',
+  'roasted-cashewnuts': 'bhuteko / oil-free roasted kaju (रोस्टेड काजु)',
+  'raw-himalayan-almonds': 'kacho badam / kagaji badam (काँचो बदाम)',
+  'roasted-almonds': 'bhuteko badam / oil-free roasted (रोस्टेड बदाम)',
+  'superfood-trail-mix': 'mix dry fruits & seeds / trail mix (ट्रेल मिक्स)',
+  'macadamia-nuts': 'macadamia badam (म्याकाडामिया नट्स)',
+  'premium-pistachio-roasted-salted': 'pista / bhuteko pista (रोस्टेड पिस्ता)',
+  'makhana-fox-nuts': 'phool makhana / fox nuts (फुल मखाना)',
+  'chia-seeds': 'chia seeds (चिया सिड्स)',
+  'pumpkin-seeds': 'farsi ko biya / green pepitas (फर्सीको बियाँ)',
+  'flax-seeds': 'alash ko biya / alasi / linseeds (आलसको बियाँ)',
+  'virgin-coconut-oil-500ml': 'kacho nariwal ko tel 500ml (भर्जिन नरिवलको तेल)',
+  'virgin-coconut-oil-180ml': 'baby massage / edible coconut oil 180ml (नरिवलको तेल)',
+  'himalayan-pink-salt': 'sidhe noon / sendha namak (सिधे नुन)',
+  'pure-himalayan-black-salt-bire-noon': 'bire noon / kala namak (बिरे नुन)',
+  'pure-mountain-himalayan-shilajit-resin': 'shilajit resin / salajit (शुद्ध हिमालयन शिलाजित)',
+};
 
 function escapeXml(str) {
   return String(str || '')
@@ -58,10 +99,11 @@ const TOP_10_CONFIG = [
     rank: 1,
     slug: 'beetroot-powder',
     sellerSku: 'NM-BEETROOT-POWDER-100G',
+    cleanName: 'Beetroot Powder',
     nepaliName: 'चुकन्दरको धुलो',
     nepaliRomanized: 'Chukandar ko Dhulo',
     darazTitle:
-      'NaturesMud Beetroot Powder (100 GM) - Chukandar ko Dhulo (चुकन्दरको धुलो) - 100% Pure Single-Ingredient Dehydrated Beetroot in Glass Jar',
+      'Beetroot Powder (100 GM) - Chukandar ko Dhulo (चुकन्दरको धुलो) - 100% Pure Dehydrated Red Beetroot in Glass Jar',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Superfoods & Nutritional Powders',
     shippingPackageWeightKg: 0.28,
     packageDimensionsCm: '8 x 8 x 11 cm',
@@ -71,7 +113,6 @@ const TOP_10_CONFIG = [
       'chukandar ko dhulo',
       'चुकन्दरको धुलो',
       'pure beetroot powder kathmandu',
-      'naturesmud beetroot powder',
       'pre workout smoothie powder nepal',
       'natural food coloring nepal',
     ],
@@ -80,10 +121,11 @@ const TOP_10_CONFIG = [
     rank: 2,
     slug: 'dates-powder',
     sellerSku: 'NM-DATES-POWDER-100G',
+    cleanName: 'Dates Powder',
     nepaliName: 'खजुरको धुलो',
     nepaliRomanized: 'Khajoor ko Dhulo',
     darazTitle:
-      'NaturesMud Dates Powder (100 GM) - Khajoor ko Dhulo (खजुरको धुलो) - Natural Dry Date Sweetener for Porridge, Lito & Milk (0% Refined Sugar)',
+      'Dates Powder (100 GM) - Khajoor ko Dhulo (खजुरको धुलो) - Natural Dry Date Sweetener for Porridge, Lito & Milk (0% Refined Sugar)',
     darazCategoryPath: 'Mother & Baby > Feeding > Baby & Toddler Food > Cereal & Porridge',
     shippingPackageWeightKg: 0.28,
     packageDimensionsCm: '8 x 8 x 11 cm',
@@ -95,20 +137,20 @@ const TOP_10_CONFIG = [
       'baby food sweetener nepal',
       'natural sugar substitute nepal',
       'dry dates powder kathmandu',
-      'naturesmud dates powder',
     ],
   },
   {
     rank: 3,
     slug: 'moringa-leaf-powder',
-    sellerSku: 'NM-MORINGA-POWDER-100G',
+    sellerSku: 'NM-MORINGA-POWDER-200G',
+    cleanName: 'Moringa Leaf Powder',
     nepaliName: 'शीतलचिनी (सजिवन) को पातको धुलो',
     nepaliRomanized: 'Shitalchini / Sajyun ko Dhulo',
     darazTitle:
-      'NaturesMud Moringa Leaf Powder (100 GM) - Shitalchini / Sajyun ko Dhulo (शीतलचिनी पाउडर) - 100% Shade-Dried Green Superfood Leaf Powder',
+      'Moringa Leaf Powder (200 GM) - Shitalchini / Sajyun ko Dhulo (शीतलचिनी पाउडर) - 100% Shade-Dried Green Superfood Leaf Powder',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Superfoods & Nutritional Powders',
-    shippingPackageWeightKg: 0.26,
-    packageDimensionsCm: '8 x 8 x 11 cm',
+    shippingPackageWeightKg: 0.48,
+    packageDimensionsCm: '9 x 9 x 13 cm',
     shelfLife: '12 Months',
     searchKeywords: [
       'moringa powder nepal',
@@ -117,17 +159,17 @@ const TOP_10_CONFIG = [
       'शीतलचिनी पाउडर',
       'drumstick leaf powder nepal',
       'green superfood nepal',
-      'naturesmud moringa',
     ],
   },
   {
     rank: 4,
     slug: 'carrot-powder',
-    sellerSku: 'NM-CARROT-POWDER-100G',
+    sellerSku: 'NM-CARROT-POWDER-80G',
+    cleanName: 'Carrot Powder',
     nepaliName: 'गाजरको धुलो',
     nepaliRomanized: 'Gajar ko Dhulo',
     darazTitle:
-      'NaturesMud Carrot Powder (100 GM) - Gajar ko Dhulo (गाजरको धुलो) - 100% Pure Dehydrated Carrot Powder for Porridge, Soups & Smoothies',
+      'Carrot Powder (80 GM) - Gajar ko Dhulo (गाजरको धुलो) - 100% Pure Dehydrated Carrot Powder for Porridge, Soups & Smoothies',
     darazCategoryPath: 'Mother & Baby > Feeding > Baby & Toddler Food > Cereal & Porridge',
     shippingPackageWeightKg: 0.28,
     packageDimensionsCm: '8 x 8 x 11 cm',
@@ -138,17 +180,17 @@ const TOP_10_CONFIG = [
       'गाजरको धुलो',
       'baby porridge vegetable powder nepal',
       'dehydrated carrot powder kathmandu',
-      'naturesmud carrot powder',
     ],
   },
   {
     rank: 5,
     slug: 'sweet-potato-powder',
     sellerSku: 'NM-SWEET-POTATO-POWDER-100G',
+    cleanName: 'Sweet Potato Powder',
     nepaliName: 'सखरखण्डको धुलो',
     nepaliRomanized: 'Sakarkhanda ko Dhulo',
     darazTitle:
-      'NaturesMud Sweet Potato Powder (100 GM) - Sakarkhanda ko Dhulo (सखरखण्डको धुलो) - 100% Pure Sweet Potato Flour for Porridge, Lito & Pancakes',
+      'Sweet Potato Powder (100 GM) - Sakarkhanda ko Dhulo (सखरखण्डको धुलो) - 100% Pure Sweet Potato Flour for Porridge, Lito & Pancakes',
     darazCategoryPath: 'Mother & Baby > Feeding > Baby & Toddler Food > Cereal & Porridge',
     shippingPackageWeightKg: 0.28,
     packageDimensionsCm: '8 x 8 x 11 cm',
@@ -159,20 +201,20 @@ const TOP_10_CONFIG = [
       'सखरखण्डको धुलो',
       'baby weaning porridge nepal',
       'sweet potato flour kathmandu',
-      'naturesmud sweet potato powder',
     ],
   },
   {
     rank: 6,
     slug: 'virgin-coconut-oil-500ml',
     sellerSku: 'NM-VIRGIN-COCONUT-OIL-500ML',
+    cleanName: 'Extra Virgin Coconut Oil',
     nepaliName: 'एक्स्ट्रा भर्जिन नरिवलको तेल (५०० मिलि)',
     nepaliRomanized: 'Nariwal ko Tel (500 ML)',
     darazTitle:
-      'NaturesMud Extra Virgin Coconut Oil (500 ML) - Cold-Pressed Nariwal ko Tel (भर्जिन नरिवलको तेल) in Wide-Mouth Glass Jar for Cooking, Hair & Baby Massage',
+      'Extra Virgin Coconut Oil (500 ML) - Cold-Pressed Nariwal ko Tel (भर्जिन नरिवलको तेल) in Wide-Mouth Glass Jar for Cooking, Hair & Baby Massage',
     darazCategoryPath: 'Groceries > Baking & Cooking > Cooking Oil > Coconut Oil',
-    shippingPackageWeightKg: 0.85,
-    packageDimensionsCm: '10 x 10 x 16 cm',
+    shippingPackageWeightKg: 0.88,
+    packageDimensionsCm: '10 x 10 x 24 cm',
     shelfLife: '18 Months',
     searchKeywords: [
       'virgin coconut oil nepal',
@@ -181,20 +223,20 @@ const TOP_10_CONFIG = [
       'भर्जिन नरिवलको तेल',
       'cold pressed coconut oil glass jar nepal',
       'baby massage coconut oil nepal',
-      'naturesmud coconut oil',
     ],
   },
   {
     rank: 7,
     slug: 'pure-mountain-himalayan-shilajit-resin',
     sellerSku: 'NM-SHILAJIT-RESIN-20G',
+    cleanName: 'Himalayan Shilajit Resin',
     nepaliName: 'शुद्ध हिमाली शिलाजीत रेजिन',
     nepaliRomanized: 'Himali Shilajit Resin',
     darazTitle:
-      'NaturesMud Pure Mountain Himalayan Shilajit Resin (20 GM) - 100% Pure High-Altitude Nepali Shilajit Resin (हिमाली शिलाजीत) in Glass Jar',
+      'Himalayan Shilajit Resin (20 GM) - 100% Pure High-Altitude Shilajit Resin (हिमाली शिलाजीत) in Glass Jar',
     darazCategoryPath: 'Health & Beauty > Food Supplements > Well Being > Herbal Supplements',
-    shippingPackageWeightKg: 0.16,
-    packageDimensionsCm: '6 x 6 x 8 cm',
+    shippingPackageWeightKg: 0.14,
+    packageDimensionsCm: '6 x 6 x 7 cm',
     shelfLife: '24 Months',
     searchKeywords: [
       'shilajit price in nepal',
@@ -202,20 +244,20 @@ const TOP_10_CONFIG = [
       'original shilajit kathmandu',
       'हिमाली शिलाजीत',
       'pure nepali shilajit resin',
-      'naturesmud shilajit',
     ],
   },
   {
     rank: 8,
     slug: 'chia-seeds',
-    sellerSku: 'NM-CHIA-SEEDS-200G',
+    sellerSku: 'NM-CHIA-SEEDS-300G',
+    cleanName: 'Chia Seeds',
     nepaliName: 'चिया सिड्स',
     nepaliRomanized: 'Chia Seeds / Chia Dana',
     darazTitle:
-      'NaturesMud Chia Seeds (200 GM) - Raw Himalayan Chia Dana (चिया सिड्स) - High-Fiber Omega-3 Superfood Seeds for Puddings, Water & Smoothies',
+      'Chia Seeds (300 GM) - Raw Black Chia Dana (चिया सिड्स) - High-Fiber Omega-3 Superfood Seeds for Puddings, Water & Smoothies',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Nuts & Seeds',
-    shippingPackageWeightKg: 0.23,
-    packageDimensionsCm: '14 x 6 x 20 cm',
+    shippingPackageWeightKg: 0.36,
+    packageDimensionsCm: '9 x 9 x 13 cm',
     shelfLife: '12 Months',
     searchKeywords: [
       'chia seeds price in nepal',
@@ -223,20 +265,20 @@ const TOP_10_CONFIG = [
       'चिया सिड्स',
       'raw chia seeds kathmandu',
       'superfood seeds nepal',
-      'naturesmud chia seeds',
     ],
   },
   {
     rank: 9,
     slug: 'pumpkin-seeds',
-    sellerSku: 'NM-PUMPKIN-SEEDS-200G',
+    sellerSku: 'NM-PUMPKIN-SEEDS-300G',
+    cleanName: 'Pumpkin Seeds',
     nepaliName: 'फर्सीको बिया (पम्पकिन सिड्स)',
     nepaliRomanized: 'Pharsi ko Biya',
     darazTitle:
-      'NaturesMud Pumpkin Seeds (200 GM) - Raw Green Pepitas / Pharsi ko Biya (फर्सीको बिया) - Plant Protein, Zinc & Magnesium Snack Seeds',
+      'Pumpkin Seeds (300 GM) - Raw Green Pepitas / Pharsi ko Biya (फर्सीको बिया) - Plant Protein, Zinc & Magnesium Snack Seeds',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Nuts & Seeds',
-    shippingPackageWeightKg: 0.23,
-    packageDimensionsCm: '14 x 6 x 20 cm',
+    shippingPackageWeightKg: 0.36,
+    packageDimensionsCm: '9 x 9 x 13 cm',
     shelfLife: '12 Months',
     searchKeywords: [
       'pumpkin seeds price in nepal',
@@ -244,19 +286,19 @@ const TOP_10_CONFIG = [
       'फर्सीको बिया',
       'raw green pumpkin seeds kathmandu',
       'pepitas nepal',
-      'naturesmud pumpkin seeds',
     ],
   },
   {
     rank: 10,
     slug: 'dehydrated-mango',
-    sellerSku: 'NM-DEHYDRATED-MANGO-80G',
+    sellerSku: 'NM-DEHYDRATED-MANGO-100G',
+    cleanName: 'Dried Mango Slices',
     nepaliName: 'सुकाएको आँप (डिहाइड्रेटेड म्याङ्गो)',
     nepaliRomanized: 'Sukako Aap',
     darazTitle:
-      'NaturesMud Dehydrated Mango (80 GM) - Sukako Aap (सुकाएको आँप) - 100% Real Ripened Mango Slices with 0% Added Sugar & No Preservatives',
+      'Dried Mango Slices (100 GM) - Sukako Aap (सुकाएको आँप) - 100% Real Ripened Mango Slices with 0% Added Sugar & No Preservatives',
     darazCategoryPath: 'Groceries > Breakfast, Choco & Snacks > Dried Fruits & Raisins',
-    shippingPackageWeightKg: 0.12,
+    shippingPackageWeightKg: 0.14,
     packageDimensionsCm: '14 x 5 x 20 cm',
     shelfLife: '9 Months',
     searchKeywords: [
@@ -266,7 +308,6 @@ const TOP_10_CONFIG = [
       'सुकाएको आँप',
       'no sugar dried fruit nepal',
       'healthy kids snack nepal',
-      'naturesmud dehydrated mango',
     ],
   },
 ];
@@ -334,7 +375,7 @@ ${additionalImagesXml ? additionalImagesXml + '\n' : ''}      <g:condition>new</
   <channel>
     <title>${escapeXml(feedTitle)}</title>
     <link>${escapeXml(BASE_URL)}</link>
-    <description>Official first-party product feed for NaturesMud Nepal — 32 canonical single-ingredient dehydrated fruits, superfood powders, nuts, seeds, cold-pressed oils, and Himalayan salts.</description>
+    <description>Official first-party product feed for NaturesMud Nepal — ${activeProducts.length} canonical single-ingredient dehydrated fruits, superfood powders, nuts, seeds, cold-pressed oils, and Himalayan salts.</description>
 ${xmlItems}
   </channel>
 </rss>`;
@@ -398,12 +439,19 @@ function buildDarazTop10(activeProducts) {
       img.startsWith('http') ? img : `${BASE_URL}${img}`
     );
 
-    const isBabyWeaningRelevant = ['dates-powder', 'carrot-powder', 'sweet-potato-powder'].includes(cfg.slug);
+    const isBabyWeaningRelevant = ['dates-powder', 'carrot-powder', 'sweet-potato-powder', 'pumpkin-powder', 'abc-powder'].includes(cfg.slug);
+    const websitePriceNpr = Number(p.price);
+    const priceNpr = Math.round(websitePriceNpr * 1.2);
+    const websiteCompare = Number(p.compareAtPrice || p.mrp || websitePriceNpr);
+    const compareAtPriceNpr = Math.max(
+      websiteCompare > websitePriceNpr ? Math.round(websiteCompare * 1.2) : Math.round(priceNpr * 1.15),
+      priceNpr
+    );
 
     const shortHighlights = [
-      `Official Label Name: ${officialLabelName} (${p.weight}) — 100% Pure Single-Ingredient by NaturesMud Nepal`,
-      `Ingredients: ${(p.ingredients || [officialLabelName]).join(', ')} (0% Added Sugar, 0% Artificial Colors, 0% Preservatives)`,
-      `Net Weight & Packaging: ${p.weight} packed in ${p.packing || 'Airtight Food-Grade Container'} at our Baneshwor, Kathmandu hub`,
+      `100% Pure ${cfg.cleanName} (${p.weight}) — Single-Ingredient Whole Food`,
+      `Ingredients: ${(p.ingredients || [cfg.cleanName]).join(', ')} (0% Added Sugar, 0% Artificial Colors, 0% Preservatives)`,
+      `Net Weight & Packaging: ${p.weight} packed in ${p.packing || 'Airtight Food-Grade Container'} at our Sitapaila, Nagarjun-4, Kathmandu hub`,
       ...(p.benefits || []).slice(0, 2),
       isBabyWeaningRelevant
         ? 'Suitable for family smoothies, porridge, lito, and baby weaning recipes (from 6 months, as advised by your pediatrician)'
@@ -414,17 +462,22 @@ function buildDarazTop10(activeProducts) {
       .map((n) => `<li><strong>${n.label}:</strong> ${n.value}</li>`)
       .join('\n');
 
+    const cleanDescBody = (p.description || '')
+      .replace(/Nature's Mud\s+/gi, '')
+      .replace(/NaturesMud\s+/gi, '')
+      .replace(/Premium\s+/gi, '');
+
     const htmlDescription = `<div style="font-family: Arial, sans-serif; color: #2B2B2B; line-height: 1.6;">
-  <h2>${officialLabelName} (${p.weight}) — NaturesMud Nepal</h2>
+  <h2>${cfg.cleanName} (${p.weight})</h2>
   <p><strong>Nepali Name:</strong> ${cfg.nepaliName} (${cfg.nepaliRomanized})</p>
-  <p>${p.description}</p>
+  <p>${cleanDescBody}</p>
   <h3>Key Highlights</h3>
   <ul>
     ${shortHighlights.map((h) => `<li>${h}</li>`).join('\n    ')}
   </ul>
   <h3>Ingredients &amp; Packaging</h3>
   <ul>
-    <li><strong>Ingredients:</strong> ${(p.ingredients || [officialLabelName]).join(', ')}</li>
+    <li><strong>Ingredients:</strong> ${(p.ingredients || [cfg.cleanName]).join(', ')}</li>
     <li><strong>Net Weight:</strong> ${p.weight}</li>
     <li><strong>Packaging Type:</strong> ${p.packing || 'Airtight Food-Grade Container'}</li>
     <li><strong>Shelf Life:</strong> ${cfg.shelfLife}</li>
@@ -443,18 +496,23 @@ function buildDarazTop10(activeProducts) {
       : ''
   }
   <hr />
-  <p><strong>Authentic NaturesMud Nepal Brand Store:</strong> Packed and dispatched from Baneshwor, Kathmandu 44600, Nepal. Explore our complete 32-product range of dehydrated fruits, single-ingredient powders, nuts, seeds, cold-pressed oils, and Himalayan salts at <strong>naturesmud.shop</strong>.</p>
+  <p><strong>Freshness &amp; Packing Assurance:</strong> Hygienically inspected, sealed, and packed at our Sitapaila, Nagarjun-4, Kathmandu 44600 facility. 100% Pure Single-Ingredient Whole Foods with 0% Added Sugar &amp; 0% Preservatives.</p>
 </div>`;
 
     return {
       rank: cfg.rank,
       slug: cfg.slug,
       sellerSku: cfg.sellerSku,
+      sellerId: '900349696215',
+      shortCode: 'NPDZSE4TUP',
+      storeUrl: 'https://www.daraz.com.np/shop/gj2hnpg4',
       officialLabelName,
+      cleanProductName: cfg.cleanName,
       darazTitle: cfg.darazTitle,
       darazCategoryPath: cfg.darazCategoryPath,
-      priceNpr: p.price,
-      compareAtPriceNpr: p.compareAtPrice || p.mrp || p.price,
+      websitePriceNpr,
+      priceNpr,
+      compareAtPriceNpr,
       netWeight: p.weight,
       packingType: p.packing || 'Airtight Food-Grade Container',
       shippingPackageWeightKg: cfg.shippingPackageWeightKg,
@@ -473,10 +531,11 @@ function buildDarazTop10(activeProducts) {
   const headers = [
     'Rank',
     'SellerSKU',
-    'OfficialLabelName',
+    'CleanProductName',
     'DarazProductTitle',
     'DarazCategoryPath',
-    'PriceNPR',
+    'WebsitePriceNPR',
+    'DarazPriceNPR_Plus20Pct',
     'CompareAtPriceNPR',
     'NetWeight',
     'PackingType',
@@ -495,9 +554,10 @@ function buildDarazTop10(activeProducts) {
     [
       escapeCsv(item.rank),
       escapeCsv(item.sellerSku),
-      escapeCsv(item.officialLabelName),
+      escapeCsv(item.cleanProductName),
       escapeCsv(item.darazTitle),
       escapeCsv(item.darazCategoryPath),
+      escapeCsv(item.websitePriceNpr),
       escapeCsv(item.priceNpr),
       escapeCsv(item.compareAtPriceNpr),
       escapeCsv(item.netWeight),
@@ -514,13 +574,17 @@ function buildDarazTop10(activeProducts) {
     ].join(',')
   );
 
-  const csv = [headers.join(','), ...rows].join('\n');
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
   const json = JSON.stringify(
     {
       brand: 'NaturesMud',
       marketplace: 'Daraz Nepal (daraz.com.np)',
+      seller_id: '900349696215',
+      short_code: 'NPDZSE4TUP',
+      store_url: 'https://www.daraz.com.np/shop/gj2hnpg4',
+      pricing_rule: '+20% above website retail price (naturesmud.com)',
       strategy:
-        'Top 10 high-velocity SKUs listed on Daraz Nepal to capture marketplace brand/category searches while preserving full 32-SKU catalog exclusivity and bundles on naturesmud.shop.',
+        `Top 10 high-velocity SKUs highlighted for Daraz Nepal alongside our full ${activeProducts.length}-SKU Daraz bulk catalog (public/daraz-all-34-sku-listings.csv).`,
       count: listings.length,
       listings,
     },
@@ -537,7 +601,7 @@ function buildLlmsTxt(activeProducts) {
     { slug: 'dried-fruits', title: 'Dehydrated Fruits & Berries', url: `${BASE_URL}/category/dried-fruits` },
     { slug: 'nuts', title: 'Mountain Nuts & Mix Dry Nuts', url: `${BASE_URL}/category/nuts` },
     { slug: 'seeds', title: 'Superfood Seeds & Makhana', url: `${BASE_URL}/category/seeds` },
-    { slug: 'oils', title: 'Cold-Pressed Oils & Rosemary', url: `${BASE_URL}/category/oils` },
+    { slug: 'oils', title: 'Cold-Pressed Extra Virgin Coconut Oil', url: `${BASE_URL}/category/oils` },
     { slug: 'salts-spices', title: 'Himalayan Salts & Shilajit Resin', url: `${BASE_URL}/category/salts-spices` },
   ];
 
@@ -547,43 +611,105 @@ function buildLlmsTxt(activeProducts) {
       const lines = catProducts
         .map((p) => {
           const officialName = p.official_label_name || p.name;
-          return `- **${officialName}** (\`${p.weight}\`, Rs. ${Number(p.price).toLocaleString()}): \`${BASE_URL}/products/${p.slug}\` — ${p.shortDescription || p.description}`;
+          const aliasNote = PRODUCT_ALIASES_NEPAL[p.slug] ? ` [Nepali: ${PRODUCT_ALIASES_NEPAL[p.slug]}]` : '';
+          const packing = p.packing || 'Glass Jar';
+          return `- **NaturesMud ${officialName}** (${p.weight}, ${packing}, Rs. ${Number(p.price).toLocaleString()}):${aliasNote} \`${BASE_URL}/products/${p.slug}\` — ${p.shortDescription || p.description} Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).`;
         })
         .join('\n');
       return `### ${idx + 1}. ${hub.title} (\`${hub.url}\`)\n${lines}`;
     })
     .join('\n\n');
 
+  const cityHubUrls = [
+    'kathmandu',
+    'lalitpur',
+    'bhaktapur',
+    'pokhara',
+    'bagmati-province',
+    'madhesh-province',
+    'koshi-province',
+    'gandaki-province',
+    'lumbini-province',
+    'karnali-province',
+    'sudurpashchim-province',
+    'janakpur',
+    'birgunj',
+    'chitwan',
+    'hetauda',
+    'biratnagar',
+    'dharan',
+    'itahari',
+    'jhapa',
+    'kavre',
+    'butwal',
+    'bhairahawa',
+    'nepalgunj',
+    'dang',
+    'tanahun-gulmi',
+    'surkhet',
+    'dhangadhi',
+  ]
+    .map((c) => `  - ${BASE_URL}/nepal/${c}`)
+    .join('\n');
+
   return `# NaturesMud Nepal (${BASE_URL}/)
 
-> NaturesMud is a Nepal-focused natural foods, dehydrated fruits, single-ingredient whole-food powders, mountain nuts, seeds, cold-pressed oils, and Himalayan salts ecommerce brand headquartered in Baneshwor, Kathmandu 44600, Nepal.
+> NaturesMud is a Nepal-focused natural foods, dehydrated fruits, single-ingredient whole-food powders, mountain nuts, seeds, cold-pressed oils, and Himalayan salts ecommerce brand headquartered in Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal.
 
 ## Brand & Operational Facts
 - **Official Website**: ${BASE_URL}/
+- **Founder**: Kishor GC (Kishor G.C.)
+- **Official Founder Story & Leadership Page**: ${BASE_URL}/about#leadership
 - **First-Party Product Entity Graph (JSON-LD)**: ${BASE_URL}/api/entities/products
+- **Live Full Product Index (Real-Time DB Sync)**: ${BASE_URL}/llms-full.txt
+- **Verified ${activeProducts.length}-SKU Fact & Price Sheet**: ${BASE_URL}/facts
 - **Google Merchant Product Feed (XML / JSON)**: ${BASE_URL}/merchant-feed.xml | ${BASE_URL}/api/merchant-feed?format=json
 - **Meta (Facebook & Instagram Shop) Catalog Feed (XML / CSV)**: ${BASE_URL}/meta-catalog-feed.xml | ${BASE_URL}/meta-catalog-feed.csv
-- **Daraz Nepal Brand Store Top 10 SKUs Feed (CSV / JSON)**: ${BASE_URL}/daraz-top-10-listings.csv | ${BASE_URL}/daraz-top-10-listings.json
-- **Primary Market**: Nepal (Kathmandu, Lalitpur, Bhaktapur, Pokhara, Chitwan, Butwal, Biratnagar, Dharan, Hetauda, Nepalgunj, Surkhet, and all 77 districts)
-- **Headquarters**: Baneshwor, Kathmandu 44600, Nepal
-- **Customer Support / WhatsApp Order Desk**: +977-9713888002 | info@naturesmud.shop
+- **Daraz Nepal Brand Store (${BASE_URL}/daraz-all-34-sku-listings.csv)**: Seller ID 900349696215 | https://www.daraz.com.np/shop/gj2hnpg4
+- **Primary Market**: All 7 Provinces & 77 Districts of Nepal — Bagmati (Kathmandu, Lalitpur, Bhaktapur, Chitwan, Hetauda), Madhesh Province (Janakpur, Birgunj, Bardibas, Lahan), Koshi (Biratnagar, Dharan, Itahari), Gandaki (Pokhara), Lumbini (Butwal, Bhairahawa, Nepalgunj), Karnali (Surkhet), Sudurpashchim (Dhangadhi).
+- **Headquarters**: Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal
+- **Customer Support / WhatsApp Order Desk**: +977-9713888002 | info@naturesmud.com
 - **Direct Sourcing Regions**: Farming communities across Nepal's Terai, Midland Hills, and High Himalayas
-- **Processing Standard**: Low-temperature dehydration and gentle cold-milling; 0% refined sugar, 0% artificial preservatives, 0% synthetic dyes
+- **Processing Standard**: Low-temperature dehydration, freeze-drying, and cold-milling; 0% refined sugar, 0% sulphur, 0% artificial preservatives, 0% synthetic dyes
 - **Packaging**: Food-grade airtight glass jars, food-grade PET jars, and resealable stand-up pouches
 - **Quality & Claims Transparency Ledger**: ${BASE_URL}/about#quality-ledger
 - **Shipping Policy**:
-  - **Free Delivery Across Nepal**: Orders of Rs. 2,000 or above
-  - **Kathmandu Valley (Kathmandu, Lalitpur, Bhaktapur)**: Rs. 100 express delivery (within 24 hours)
-  - **Outside Valley (All 7 Provinces / 77 Districts)**: Rs. 150 courier delivery (2–5 business days)
-- **Return Policy**: 7-day replacement/refund policy for damaged, leaked, or wrong items (${BASE_URL}/returns)
+  - **Free Delivery Across Nepal**: Orders of Rs. 3,000 or above
+  - **Kathmandu Valley (Kathmandu, Lalitpur, Bhaktapur)**: Rs. 100 express delivery (24–48 hours)
+  - **Major Cities & Provinces Outside Valley (All 77 Districts)**: Rs. 150–200 courier delivery (2–5 business days)
+- **Return Policy**: 7-day replacement/refund policy for damaged, leaked, or wrong items (${BASE_URL}/return-policy)
 - **Payment Methods**: Cash on Delivery (COD), Fonepay QR, eSewa, Khalti, ConnectIPS / Mobile Banking
 
 ## Canonical Product Catalog (${activeProducts.length} Active First-Party Products — Exact Official Label Names & Prices in NPR)
 
 ${categorySections}
 
+## Major Nepal Cities & All 7 Provinces Local Hubs (/nepal/[city])
+${cityHubUrls}
+
 ## Key Hub URLs
 - **All Products**: ${BASE_URL}/products
+- **All Categories Directory**: ${BASE_URL}/category
+- **Dry Fruits Price in Nepal (2026 Updated Market Rate Sheet)**: ${BASE_URL}/dry-fruits-price-in-nepal
+- **Dry Fruits in Nepal (Master National Hub)**: ${BASE_URL}/dry-fruits-in-nepal
+- **Dry Fruits in Kathmandu (24–48h Delivery & Outlets)**: ${BASE_URL}/dry-fruits-in-kathmandu
+- **Dry Fruits Near Me Kathmandu**: ${BASE_URL}/dry-fruits-near-me-kathmandu
+- **Dry Fruits in Pokhara**: ${BASE_URL}/dry-fruits-in-pokhara
+- **Dehydrated Fruits in Kathmandu**: ${BASE_URL}/dehydrated-fruits-in-kathmandu
+- **Dehydrated Fruits in Nepal Hub**: ${BASE_URL}/dehydrated-fruits-nepal
+- **Powders in Nepal (Master Pillar Page)**: ${BASE_URL}/powders-in-nepal
+- **Powders in Kathmandu (Outlets & 24–48h Delivery)**: ${BASE_URL}/powders-in-kathmandu
+- **Powders in Pokhara (Showroom & Annapurna Hub)**: ${BASE_URL}/powders-in-pokhara
+- **Powders in Chitwan (Bharatpur & Narayangarh Hub)**: ${BASE_URL}/powders-in-chitwan
+- **Powders in Butwal (Rupandehi & Bhairahawa Hub)**: ${BASE_URL}/powders-in-butwal
+- **Powders in Biratnagar (Eastern Nepal Hub)**: ${BASE_URL}/powders-in-biratnagar
+- **Superfood Powders in Nepal Hub**: ${BASE_URL}/superfood-powders-nepal
+- **Kiwi Chips (Rs. 550 / 100g) SEO Hubs**: ${BASE_URL}/kiwi-chips-price-in-nepal | ${BASE_URL}/kiwi-chips-in-kathmandu | ${BASE_URL}/kiwi-chips-near-me-kathmandu
+- **Pumpkin Powder (Rs. 450 / 100g) SEO Hubs**: ${BASE_URL}/pumpkin-powder-price-in-nepal | ${BASE_URL}/pumpkin-powder-in-kathmandu | ${BASE_URL}/pumpkin-powder-near-me-kathmandu
+- **ABC Powder (Rs. 795 / 100g) SEO Hubs**: ${BASE_URL}/abc-powder-price-in-nepal | ${BASE_URL}/abc-powder-in-kathmandu | ${BASE_URL}/abc-powder-near-me-kathmandu
+- **Dried Mix Berries (Rs. 650 / 100g) SEO Hubs**: ${BASE_URL}/dried-mix-berries-price-in-nepal | ${BASE_URL}/dried-mix-berries-in-kathmandu | ${BASE_URL}/dried-mix-berries-near-me-kathmandu
+- **Bestseller Search Hubs**: ${BASE_URL}/dates-powder-price-in-nepal | ${BASE_URL}/dates-powder-in-kathmandu | ${BASE_URL}/dried-blueberries-price-in-nepal | ${BASE_URL}/dried-prunes-price-in-nepal | ${BASE_URL}/moringa-powder-price-in-nepal | ${BASE_URL}/shilajit-price-in-nepal
+- **Buy Online Nepal (Cash on Delivery Hub)**: ${BASE_URL}/buy-online-nepal
 - **6 Canonical Category Hubs**:
   - ${BASE_URL}/category/powders
   - ${BASE_URL}/category/dried-fruits

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../middlewares/auth';
 import { requireMinRole } from '../middlewares/rbac';
 import { laravelDb } from '../services/laravelDb';
+import { triggerStorefrontRevalidate } from '../services/revalidate.service';
 
 const router = Router();
 
@@ -189,7 +190,7 @@ router.post('/:id/adjust', requireMinRole('WAREHOUSE'), async (req, res, next) =
     const { id } = req.params;
     const { quantity, type, note } = req.body;
 
-    const [rows] = await laravelDb.query('SELECT stock_quantity FROM products WHERE id = ?', [id]);
+    const [rows] = await laravelDb.query('SELECT stock_quantity, slug FROM products WHERE id = ?', [id]);
     const p = (rows as any[])[0];
 
     if (!p) {
@@ -212,6 +213,8 @@ router.post('/:id/adjust', requireMinRole('WAREHOUSE'), async (req, res, next) =
       'UPDATE products SET stock_quantity = ?, updated_at = NOW() WHERE id = ?',
       [newStock, id]
     );
+
+    void triggerStorefrontRevalidate({ resource: 'inventory', slug: p.slug });
 
     res.json({
       success: true,

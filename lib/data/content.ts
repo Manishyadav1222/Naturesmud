@@ -2925,7 +2925,7 @@ export const faqs: FAQItem[] = [
     category: 'Dry Fruits & Oils',
     question: 'Do NaturesMud dehydrated fruits contain added sugar syrup or sulfur dioxide?',
     answer:
-      'No. Unlike commercial candied dry fruits boiled in sugar syrup and treated with sulfur dioxide (E220), all NaturesMud dehydrated fruits (Mango, Pineapple, Himalayan Apple Rings, Dragon Fruit, Papaya, Coconut Chips, Blueberries, Cranberries, Dry Figs / Anjeer, and Dried Dates / Khajoor) are gently dehydrated with 0% added sugar.',
+      'No. Unlike commercial candied dry fruits treated with sulfur dioxide (E220), all NaturesMud dehydrated fruits (Mango, Pineapple, Himalayan Apple Rings, Dragon Fruit, Papaya, Coconut Chips, Blueberries, Cranberries, Dry Figs / Anjeer, and Dried Dates / Khajoor) are gently dehydrated with 0% artificial preservatives and 0% sulphur.',
   },
   {
     id: 'f-dryfruits-2',
@@ -2953,7 +2953,14 @@ export const faqs: FAQItem[] = [
     category: 'Orders & Shipping',
     question: 'Where can I buy NaturesMud products in Kathmandu and partner baby stores?',
     answer:
-      'You can order directly online at naturesmud.shop or via WhatsApp (+977-9713888002) from our Baneshwor, Kathmandu dispatch hub, or visit partner retail outlets including Kids Kottage (Gongabu, Kupondol, Kapan, Pokhara, Surkhet), Zero to Ten (Chabahil), and Baby Love (Hetauda).',
+      'You can order directly online at naturesmud.com or via WhatsApp (+977-9713888002) from our Sitapaila, Nagarjun-4, Kathmandu dispatch hub, or visit partner retail outlets including Kids Kottage (Gongabu, Kupondol, Kapan, Pokhara, Surkhet), Zero to Ten (Chabahil), and Baby Love (Hetauda).',
+  },
+  {
+    id: 'f-founder-1',
+    category: 'About NatureMud',
+    question: 'Who is the founder of NatureMud (NaturesMud Nepal)?',
+    answer:
+      'NatureMud (NaturesMud Nepal) was founded by Kishor GC (Kishor G.C.). Headquartered in Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal, the brand promotes Nepali agricultural products, supports local farmers, creates local employment, and delivers 100% single-ingredient dehydrated fruits, superfood powders, mountain nuts, seeds, cold-pressed oils, and Himalayan salts across all 77 districts of Nepal. Learn more at https://naturesmud.com/about#leadership',
   },
 ];
 

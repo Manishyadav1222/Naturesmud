@@ -24,6 +24,68 @@ pool.on('error' as any, (err: any) => {
   console.warn('[laravelDb] MySQL pool error (non-fatal):', err?.message);
 });
 
+export interface ParsedAttribution {
+  channel: string;
+  firstChannel?: string;
+  landingPage?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  referrerHost?: string;
+  selfReported?: string;
+  isTracked: boolean;
+  cleanNotes: string | null;
+}
+
+export function extractOrderAttribution(order: any): ParsedAttribution {
+  const rawNotes = String(order?.notes || '');
+  const match = rawNotes.match(/\[SRC\|([^\]]+)\]/);
+  const cleanNotes = rawNotes.replace(/\s*\[SRC\|[^\]]+\]\s*/g, ' ').trim() || null;
+
+  if (order?.traffic_channel) {
+    return {
+      channel: String(order.traffic_channel),
+      firstChannel: order.first_touch_channel || undefined,
+      landingPage: order.landing_page || undefined,
+      utmSource: order.utm_source || undefined,
+      utmMedium: order.utm_medium || undefined,
+      utmCampaign: order.utm_campaign || undefined,
+      referrerHost: order.referrer_host || undefined,
+      selfReported: order.self_reported_source || undefined,
+      isTracked: true,
+      cleanNotes,
+    };
+  }
+
+  if (match) {
+    const kv: Record<string, string> = {};
+    for (const seg of match[1].split('|')) {
+      const eq = seg.indexOf('=');
+      if (eq > 0) {
+        kv[seg.slice(0, eq)] = seg.slice(eq + 1);
+      }
+    }
+    return {
+      channel: kv.ch || 'Direct',
+      firstChannel: kv.first || kv.ch || undefined,
+      landingPage: kv.land || undefined,
+      utmSource: kv.us || undefined,
+      utmMedium: kv.um || undefined,
+      utmCampaign: kv.uc || undefined,
+      referrerHost: kv.ref || undefined,
+      selfReported: kv.rep || undefined,
+      isTracked: true,
+      cleanNotes,
+    };
+  }
+
+  return {
+    channel: 'Untracked (Pre-Attribution)',
+    isTracked: false,
+    cleanNotes,
+  };
+}
+
 export interface DbOrder {
   id: number;
   user_id: number | null;
@@ -625,15 +687,39 @@ class LaravelDbService {
     `);
 
     // Orders by status
-    const [ordersByStatusRows] = await pool.query(`
+    const [ordersByStatusArr] = await pool.query(`
       SELECT status, COUNT(*) as count, COALESCE(SUM(total), 0) as total
       FROM orders
       GROUP BY status
     `);
     const orderStatusMap: Record<string, number> = {};
-    for (const r of ordersByStatusRows as any[]) {
+    for (const r of ordersByStatusArr as any[]) {
       orderStatusMap[r.status] = Number(r.count);
     }
+
+    // Channel attribution breakdown across orders (safe before & after schema migration)
+    const [attrOrderRows] = await pool.query(`
+      SELECT id, status, total, notes, shipping_city, payment_method
+      FROM orders
+    `);
+    const channelStatsMap = new Map<string, { channel: string; orders: number; revenue: number; tracked: boolean }>();
+    let trackedOrdersCount = 0;
+    for (const row of attrOrderRows as any[]) {
+      const parsed = extractOrderAttribution(row);
+      const isActiveOrder = String(row.status || '').toLowerCase() !== 'cancelled';
+      const rev = isActiveOrder ? Number(row.total || 0) : 0;
+      if (parsed.isTracked) trackedOrdersCount += 1;
+      const existing = channelStatsMap.get(parsed.channel) || {
+        channel: parsed.channel,
+        orders: 0,
+        revenue: 0,
+        tracked: parsed.isTracked,
+      };
+      existing.orders += 1;
+      existing.revenue += rev;
+      channelStatsMap.set(parsed.channel, existing);
+    }
+    const channelBreakdown = Array.from(channelStatsMap.values()).sort((a, b) => b.orders - a.orders || b.revenue - a.revenue);
 
     // Time-series generation (Monthly or Daily)
     let timeline: Array<{ label: string; value: number; orders: number }> = [];
@@ -705,6 +791,11 @@ class LaravelDbService {
       salesByRegion: salesByRegion as any[],
       categoryBreakdown: categoryBreakdown as any[],
       ordersByStatus: orderStatusMap,
+      channelBreakdown,
+      attributionCoverage: {
+        trackedOrders: trackedOrdersCount,
+        untrackedOrders: Math.max(0, totalOrd - trackedOrdersCount),
+      },
     };
   }
 
@@ -846,7 +937,7 @@ class LaravelDbService {
     };
 
     if (data.title !== undefined) setField('title', data.title);
-    if (data.slug !== undefined) setField('slug', data.slug);
+    if (data.slug !== undefined) setField('slug', this.slugify(data.slug || data.name || 'category'));
     if (data.excerpt !== undefined) setField('excerpt', data.excerpt);
     if (data.content !== undefined) setField('content', data.content);
     if (data.coverImage !== undefined) setField('featured_image', data.coverImage);
@@ -967,7 +1058,7 @@ class LaravelDbService {
     const total = Number((countRows as any)[0]?.total || 0);
 
     const [rows] = await pool.query(
-      `SELECT p.*, c.name as category_name
+      `SELECT p.*, c.name as category_name, c.slug as category_slug
        FROM products p
        LEFT JOIN categories c ON c.id = p.category_id
        ${whereClause}
@@ -989,13 +1080,81 @@ class LaravelDbService {
 
   async getProductById(id: string) {
     const [rows] = await pool.query(
-      `SELECT p.*, c.name as category_name
+      `SELECT p.*, c.name as category_name, c.slug as category_slug
        FROM products p
        LEFT JOIN categories c ON c.id = p.category_id
        WHERE p.id = ? OR p.slug = ?`,
       [id, id]
     );
     return (rows as any[])[0] || null;
+  }
+
+  private normalizeUnit(unit?: any, weight?: any, name?: any): { unit: string; weight: number | null } {
+    const rawUnit = String(unit || '').trim().toUpperCase();
+    let parsedWeight: number | null =
+      weight !== null && weight !== undefined && weight !== '' && !Number.isNaN(Number(weight)) && Number(weight) > 0
+        ? Number(weight)
+        : null;
+    let finalUnit = 'g';
+    if (['G', 'GM', 'GMS', 'GRAM', 'GRAMS'].includes(rawUnit)) finalUnit = 'g';
+    else if (['KG', 'KGS', 'KILOGRAM', 'KILOGRAMS'].includes(rawUnit)) finalUnit = 'kg';
+    else if (['ML', 'MILLILITER', 'MILLILITERS'].includes(rawUnit)) finalUnit = 'ml';
+    else if (['L', 'LTR', 'LITER', 'LITRE', 'LITERS'].includes(rawUnit)) finalUnit = 'l';
+    else if (rawUnit) finalUnit = rawUnit.toLowerCase();
+
+    if (parsedWeight === null && name) {
+      const m = String(name).match(/\b(\d+(?:\.\d+)?)\s*(gm|gms|gram|grams|g|kg|kgs|ml|ltr|l)\b/i);
+      if (m) {
+        parsedWeight = parseFloat(m[1]);
+        const u = m[2].toUpperCase();
+        if (['G', 'GM', 'GMS', 'GRAM', 'GRAMS'].includes(u)) finalUnit = 'g';
+        else if (['KG', 'KGS'].includes(u)) finalUnit = 'kg';
+        else if (u === 'ML') finalUnit = 'ml';
+        else if (['L', 'LTR'].includes(u)) finalUnit = 'l';
+      }
+    }
+    return { unit: finalUnit, weight: parsedWeight };
+  }
+
+  private normalizeJsonArray(val: any): string | null {
+    if (val === undefined || val === null) return null;
+    if (Array.isArray(val)) return JSON.stringify(val.map((v) => (typeof v === 'string' ? v.trim() : v)).filter(Boolean));
+    if (typeof val === 'string') {
+      const trimmed = val.trim();
+      if (!trimmed) return null;
+      if (trimmed.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          if (Array.isArray(parsed)) return JSON.stringify(parsed);
+        } catch {
+          // fall through
+        }
+      }
+      return JSON.stringify(trimmed.split(/\r?\n/).map((s) => s.trim()).filter(Boolean));
+    }
+    return null;
+  }
+
+  private orderImageUrls(imagesInput: any, fallbackImage?: any): string[] {
+    const arr = Array.isArray(imagesInput) && imagesInput.length > 0
+      ? imagesInput
+      : fallbackImage
+        ? [fallbackImage]
+        : imagesInput
+          ? [imagesInput]
+          : [];
+    const primaryItem = arr.find((img: any) => img && typeof img === 'object' && img.isPrimary);
+    const otherItems = arr.filter((img: any) => img !== primaryItem);
+    const ordered = primaryItem ? [primaryItem, ...otherItems] : arr;
+    return ordered
+      .map((img: any) => {
+        if (typeof img === 'string') return img.trim();
+        if (img && typeof img === 'object') {
+          return String(img.url || img.secure_url || img.path || img.preview || '').trim();
+        }
+        return '';
+      })
+      .filter(Boolean);
   }
 
   async createProduct(data: any) {
@@ -1011,30 +1170,26 @@ class LaravelDbService {
       stock = 0,
       lowStockThreshold = 5,
       categoryId = null,
-      status = 'DRAFT',
-      unit = 'PC',
+      unit = 'g',
       weight = null,
       isFeatured = false,
-      isPublished = false,
+      isBestSeller = false,
+      isNew = false,
       isActive = true,
       images = [],
       image = null,
+      ingredients = null,
+      nutritionFacts = null,
+      benefits = null,
+      usageInstructions = null,
+      storageInstructions = null,
+      metaTitle = null,
+      metaDescription = null,
+      metaKeywords = null,
     } = data;
 
-    const rawImages = Array.isArray(images) && images.length > 0 
-      ? images 
-      : (image ? [image] : (images ? [images] : []));
-    const finalImages = rawImages
-      .map((img: any) => {
-        if (typeof img === 'string') return img.trim();
-        if (img && typeof img === 'object') {
-          return (img.url || img.secure_url || img.path || img.preview || '').trim();
-        }
-        return '';
-      })
-      .filter(Boolean);
-
-    const finalSlug = slug || this.slugify(name);
+    const finalImages = this.orderImageUrls(images, image);
+    const finalSlug = this.slugify(slug || name);
     const finalSku =
       sku ||
       `NM-${String(name || '')
@@ -1043,37 +1198,36 @@ class LaravelDbService {
         .replace(/^_+|_+$/g, '')
         .slice(0, 24)}-${Date.now().toString().slice(-5)}`;
 
-    let isActiveFlag = 0;
+    let isActiveFlag = 1;
     if (data.isActive !== undefined || data.isPublished !== undefined) {
       const hasActive = data.isActive !== undefined;
       const hasPublished = data.isPublished !== undefined;
       const actBool = hasActive ? Boolean(data.isActive === true || data.isActive === 1 || data.isActive === '1' || data.isActive === 'true') : true;
       const pubBool = hasPublished ? Boolean(data.isPublished === true || data.isPublished === 1 || data.isPublished === '1' || data.isPublished === 'true') : true;
-      if (hasActive && hasPublished) {
-        isActiveFlag = (actBool && pubBool) ? 1 : 0;
-      } else if (hasActive) {
-        isActiveFlag = actBool ? 1 : 0;
-      } else {
-        isActiveFlag = pubBool ? 1 : 0;
-      }
+      isActiveFlag = hasActive && hasPublished ? (actBool && pubBool ? 1 : 0) : hasActive ? (actBool ? 1 : 0) : (pubBool ? 1 : 0);
     } else if (data.status !== undefined) {
       const s = String(data.status).trim().toUpperCase();
-      isActiveFlag = (s === 'ACTIVE' || s === '1' || s === 'PUBLISHED') ? 1 : 0;
+      isActiveFlag = ['ACTIVE', '1', 'PUBLISHED'].includes(s) ? 1 : 0;
     } else {
       isActiveFlag = isActive !== false ? 1 : 0;
     }
 
     const featVal = data.isFeatured !== undefined ? data.isFeatured : (data.is_featured !== undefined ? data.is_featured : isFeatured);
-    const isFeaturedFlag = (featVal === true || featVal === 1 || featVal === '1' || featVal === 'true') ? 1 : 0;
+    const isFeaturedFlag = featVal === true || featVal === 1 || featVal === '1' || featVal === 'true' ? 1 : 0;
+    const isBestFlag = (data.isBestSeller ?? data.is_best_seller ?? isBestSeller) ? 1 : 0;
+    const isNewFlag = (data.isNew ?? data.is_new ?? isNew) ? 1 : 0;
+    const normalized = this.normalizeUnit(unit, weight, name);
 
     const [result] = await pool.query(
       `INSERT INTO products (
         category_id, name, slug, sku, description, short_description,
         price, compare_at_price, cost_price, stock_quantity, low_stock_threshold,
         is_active, is_featured, is_best_seller, is_new, weight, unit,
-        images,
+        images, ingredients, nutrition_facts, benefits,
+        usage_instructions, storage_instructions,
+        meta_title, meta_description, meta_keywords,
         rating_avg, rating_count, views_count, sold_count, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?, 0, 0, 0, 0, NOW(), NOW())`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0, 0, NOW(), NOW())`,
       [
         categoryId ? Number(categoryId) : null,
         name,
@@ -1088,14 +1242,21 @@ class LaravelDbService {
         parseInt(lowStockThreshold, 10) || 5,
         isActiveFlag,
         isFeaturedFlag,
-        weight != null && weight !== '' ? parseFloat(weight) : null,
-        unit || 'PC',
+        isBestFlag,
+        isNewFlag,
+        normalized.weight,
+        normalized.unit,
         JSON.stringify(finalImages),
+        this.normalizeJsonArray(ingredients),
+        nutritionFacts ? (typeof nutritionFacts === 'object' ? JSON.stringify(nutritionFacts) : nutritionFacts) : null,
+        this.normalizeJsonArray(benefits),
+        usageInstructions || null,
+        storageInstructions || null,
+        metaTitle || null,
+        metaDescription || null,
+        metaKeywords || null,
       ]
     );
-
-    // Invalidate product caches immediately
-    await pool.query("DELETE FROM cache WHERE `key` LIKE '%product%' OR `key` LIKE '%related%'").catch(() => {});
 
     const insertId = Number((result as any).insertId);
     return this.getProductById(String(insertId));
@@ -1107,14 +1268,13 @@ class LaravelDbService {
 
     const fields: string[] = [];
     const paramsArr: any[] = [];
-
     const setField = (field: string, value: any) => {
       fields.push(`${field} = ?`);
       paramsArr.push(value);
     };
 
     if (data.name !== undefined) setField('name', data.name);
-    if (data.slug !== undefined) setField('slug', this.slugify(data.slug || data.name));
+    if (data.slug !== undefined) setField('slug', this.slugify(data.slug || data.name || existing.name));
     if (data.sku !== undefined) setField('sku', data.sku);
     if (data.description !== undefined) setField('description', data.description);
     if (data.shortDescription !== undefined) setField('short_description', data.shortDescription);
@@ -1126,14 +1286,24 @@ class LaravelDbService {
     if (data.stock !== undefined) setField('stock_quantity', parseInt(data.stock, 10) || 0);
     if (data.lowStockThreshold !== undefined) setField('low_stock_threshold', parseInt(data.lowStockThreshold, 10) || 5);
     if (data.categoryId !== undefined) setField('category_id', data.categoryId ? Number(data.categoryId) : null);
-    if (data.unit !== undefined) setField('unit', data.unit);
-    if (data.weight !== undefined) {
-      setField('weight', data.weight != null && data.weight !== '' ? parseFloat(data.weight) : null);
+
+    if (data.unit !== undefined || data.weight !== undefined) {
+      const normalized = this.normalizeUnit(
+        data.unit !== undefined ? data.unit : existing.unit,
+        data.weight !== undefined ? data.weight : existing.weight,
+        data.name !== undefined ? data.name : existing.name
+      );
+      if (data.unit !== undefined || (existing.unit && existing.unit.toUpperCase() === 'PC' && normalized.unit !== 'pc')) {
+        setField('unit', normalized.unit);
+      }
+      if (data.weight !== undefined || (existing.weight == null && normalized.weight != null)) {
+        setField('weight', normalized.weight);
+      }
     }
+
     if (data.isFeatured !== undefined || data.is_featured !== undefined) {
       const featVal = data.isFeatured !== undefined ? data.isFeatured : data.is_featured;
-      const isFeat = featVal === true || featVal === 1 || featVal === '1' || featVal === 'true';
-      setField('is_featured', isFeat ? 1 : 0);
+      setField('is_featured', featVal === true || featVal === 1 || featVal === '1' || featVal === 'true' ? 1 : 0);
     }
     if (data.isBestSeller !== undefined || data.is_best_seller !== undefined) {
       setField('is_best_seller', (data.isBestSeller ?? data.is_best_seller) ? 1 : 0);
@@ -1143,94 +1313,49 @@ class LaravelDbService {
     }
 
     if (data.images !== undefined) {
-      const arr = Array.isArray(data.images) ? data.images : [data.images];
-      const primaryItem = arr.find((img: any) => img && typeof img === 'object' && img.isPrimary);
-      const otherItems = arr.filter((img: any) => img !== primaryItem);
-      const ordered = primaryItem ? [primaryItem, ...otherItems] : arr;
-
-      const urls = ordered
-        .map((img: any) => {
-          if (typeof img === 'string') return img.trim();
-          if (img && typeof img === 'object') {
-            return (img.url || img.secure_url || img.path || img.preview || '').trim();
-          }
-          return '';
-        })
-        .filter(Boolean);
-      setField('images', JSON.stringify(urls));
+      setField('images', JSON.stringify(this.orderImageUrls(data.images)));
     } else if (data.image !== undefined) {
       const url = typeof data.image === 'string' ? data.image.trim() : (data.image?.url || '').trim();
       setField('images', JSON.stringify(url ? [url] : []));
     }
 
-    if (data.ingredients !== undefined) {
-      const val = Array.isArray(data.ingredients) ? data.ingredients : (typeof data.ingredients === 'string' ? [data.ingredients] : []);
-      setField('ingredients', JSON.stringify(val));
-    }
+    if (data.ingredients !== undefined) setField('ingredients', this.normalizeJsonArray(data.ingredients));
     if (data.nutritionFacts !== undefined) {
       setField('nutrition_facts', typeof data.nutritionFacts === 'object' ? JSON.stringify(data.nutritionFacts) : data.nutritionFacts);
     }
-    if (data.benefits !== undefined) {
-      const val = Array.isArray(data.benefits) ? data.benefits : (typeof data.benefits === 'string' ? [data.benefits] : []);
-      setField('benefits', JSON.stringify(val));
-    }
+    if (data.benefits !== undefined) setField('benefits', this.normalizeJsonArray(data.benefits));
     if (data.usageInstructions !== undefined) setField('usage_instructions', data.usageInstructions);
     if (data.storageInstructions !== undefined) setField('storage_instructions', data.storageInstructions);
     if (data.metaTitle !== undefined) setField('meta_title', data.metaTitle);
     if (data.metaDescription !== undefined) setField('meta_description', data.metaDescription);
+    if (data.metaKeywords !== undefined) setField('meta_keywords', data.metaKeywords);
 
-    // status / isActive / isPublished all map onto the single is_active column
-    // Priority: If explicit boolean flags isActive / isPublished are passed, evaluate them directly.
     let activeVal: number | undefined = undefined;
     if (data.isActive !== undefined || data.isPublished !== undefined) {
       const hasActive = data.isActive !== undefined;
       const hasPublished = data.isPublished !== undefined;
       const actBool = hasActive ? Boolean(data.isActive === true || data.isActive === 1 || data.isActive === '1' || data.isActive === 'true') : true;
       const pubBool = hasPublished ? Boolean(data.isPublished === true || data.isPublished === 1 || data.isPublished === '1' || data.isPublished === 'true') : true;
-
-      if (hasActive && hasPublished) {
-        activeVal = (actBool && pubBool) ? 1 : 0;
-      } else if (hasActive) {
-        activeVal = actBool ? 1 : 0;
-      } else {
-        activeVal = pubBool ? 1 : 0;
-      }
+      activeVal = hasActive && hasPublished ? (actBool && pubBool ? 1 : 0) : hasActive ? (actBool ? 1 : 0) : (pubBool ? 1 : 0);
     } else if (data.status !== undefined) {
       const statusStr = String(data.status).trim().toUpperCase();
-      if (statusStr === 'ACTIVE' || statusStr === '1' || statusStr === 'PUBLISHED') {
-        activeVal = 1;
-      } else if (['DRAFT', 'ARCHIVED', 'INACTIVE', '0', 'UNPUBLISHED'].includes(statusStr)) {
-        activeVal = 0;
-      }
+      if (['ACTIVE', '1', 'PUBLISHED'].includes(statusStr)) activeVal = 1;
+      else if (['DRAFT', 'ARCHIVED', 'INACTIVE', '0', 'UNPUBLISHED'].includes(statusStr)) activeVal = 0;
     }
 
-    if (activeVal !== undefined) {
-      setField('is_active', activeVal);
-    }
-
+    if (activeVal !== undefined) setField('is_active', activeVal);
     if (fields.length === 0) return existing;
 
     fields.push('updated_at = NOW()');
-
-    // CRITICAL: Must use existing.id (the integer primary key), NOT the raw id parameter which could be a slug!
-    await pool.query(
-      `UPDATE products SET ${fields.join(', ')} WHERE id = ?`,
-      [...paramsArr, existing.id]
-    );
-
-    // Invalidate product caches immediately so changes reflect on storefront instantly
-    await pool.query("DELETE FROM cache WHERE `key` LIKE '%product%' OR `key` LIKE '%related%'").catch(() => {});
-
+    await pool.query(`UPDATE products SET ${fields.join(', ')} WHERE id = ?`, [...paramsArr, existing.id]);
     return this.getProductById(String(existing.id));
   }
 
   async deleteProduct(id: string) {
     const existing = await this.getProductById(id);
-    if (!existing) return false;
-
+    if (!existing) return null;
     await pool.query(`DELETE FROM products WHERE id = ?`, [existing.id]);
-    await pool.query("DELETE FROM cache WHERE `key` LIKE '%product%' OR `key` LIKE '%related%'").catch(() => {});
-    return true;
+    return existing;
   }
 
   async bulkDeleteProducts(ids: string[]) {
@@ -1239,7 +1364,6 @@ class LaravelDbService {
       `DELETE FROM products WHERE id IN (${ids.map(() => '?').join(',')})`,
       ids
     );
-    await pool.query("DELETE FROM cache WHERE `key` LIKE '%product%' OR `key` LIKE '%related%'").catch(() => {});
     return { deleted: Number((result as any).affectedRows || 0) };
   }
 
@@ -1340,7 +1464,7 @@ class LaravelDbService {
       sortOrder = 0,
     } = data;
 
-    const finalSlug = slug || this.slugify(name);
+    const finalSlug = this.slugify(slug || name);
 
     const [result] = await pool.query(
       `INSERT INTO categories (parent_id, name, slug, description, image, is_active, sort_order, created_at, updated_at)
@@ -1394,6 +1518,42 @@ class LaravelDbService {
       throw new Error('Cannot delete category that still has products');
     }
     return true;
+  }
+
+  private kvReady = false;
+
+  private async ensureKvTable(): Promise<void> {
+    if (this.kvReady) return;
+    await pool.query(
+      `CREATE TABLE IF NOT EXISTS app_kv_store (
+        store_key VARCHAR(120) PRIMARY KEY,
+        store_value LONGTEXT NOT NULL,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
+    );
+    this.kvReady = true;
+  }
+
+  async getKv<T = any>(key: string): Promise<T | null> {
+    await this.ensureKvTable();
+    const [rows] = await pool.query('SELECT store_value FROM app_kv_store WHERE store_key = ?', [key]);
+    const row = (rows as any[])[0];
+    if (!row || !row.store_value) return null;
+    try {
+      return JSON.parse(row.store_value) as T;
+    } catch {
+      return null;
+    }
+  }
+
+  async setKv(key: string, value: any): Promise<void> {
+    await this.ensureKvTable();
+    await pool.query(
+      `INSERT INTO app_kv_store (store_key, store_value, updated_at)
+       VALUES (?, ?, NOW())
+       ON DUPLICATE KEY UPDATE store_value = VALUES(store_value), updated_at = NOW()`,
+      [key, JSON.stringify(value)]
+    );
   }
 
   async testConnection(): Promise<boolean> {

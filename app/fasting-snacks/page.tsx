@@ -16,7 +16,9 @@ import { siteConfig } from '@/lib/site';
 import { getProductBySlug } from '@/lib/data/products';
 
 export const metadata: Metadata = {
-  title: 'Pure Vrat & Fasting Snacks Nepal | Satvik Upavas Foods | NaturesMud',
+  title: {
+    absolute: 'Pure Vrat & Fasting Snacks Nepal | NatureMud',
+  },
   description:
     'Pure satvik foods for Vrat & Upavas in Nepal: Himalayan Makhana (Fox Nuts), Sendha Namak (Sidhe Noon Pink Salt), Raw Mountain Almonds & Dry Figs.',
   alternates: {

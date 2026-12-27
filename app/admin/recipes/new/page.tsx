@@ -22,7 +22,7 @@ export default function AdminRecipeNewPage() {
     excerpt: '',
     content: '',
     coverImage: '',
-    category: 'skincare',
+    category: 'Breakfast',
     prepTime: 10,
     cookTime: 15,
     servings: 2,

@@ -196,7 +196,7 @@ export const specializedOffers: SpecializedCombo[] = [
       }),
     ],
     highlights: [
-      'Active papain enzymes to smoothly break down heavy festive meals',
+      'Active papain enzymes to smoothly support digestion after heavy meals',
       'Ayurvedic volcanic rock salt (Kala Namak) to kindle digestive Agni',
       '84+ ionic trace minerals for cellular electrolyte hydration & pH balance',
       '100% unbleached, chemical-free mineral rock salts in glass jars',
@@ -500,7 +500,7 @@ export default function HeroOfferSection() {
                     </span>
                   </div>
                   <p className="text-[9px] sm:text-[10px] text-amber-700 font-medium">
-                    🎁 Free Festive Wrapping + Delivery
+                    🚚 Free Delivery &gt; 3K · 🧂 Free Salt &gt; 5K
                   </p>
                 </div>
 

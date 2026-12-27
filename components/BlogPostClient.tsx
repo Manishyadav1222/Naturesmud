@@ -24,18 +24,28 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import BlogLanguageSwitcher from '@/components/BlogLanguageSwitcher';
+import MotherCareInfographic from '@/components/MotherCareInfographic';
+import VblogEpisodeStudio from '@/components/VblogEpisodeStudio';
 import { blogTranslations, blogUiStrings } from '@/lib/data/blog-translations';
 import { BlogPost } from '@/lib/types';
 import { useCartStore } from '@/lib/store/cart-store';
 import type { ExtendedBlogPost } from '@/lib/data/blogs-database';
+import type { HybridStudioProfile, VideoSourceAnalysis } from '@/lib/data/hybrid-recipe-data';
 import { products } from '@/lib/data/products';
 
 interface BlogPostClientProps {
   post: ExtendedBlogPost | BlogPost | any;
   relatedPosts: (ExtendedBlogPost | BlogPost | any)[];
+  hybridProfile?: HybridStudioProfile | null;
+  videoAnalysis?: VideoSourceAnalysis | null;
 }
 
-export default function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
+export default function BlogPostClient({
+  post,
+  relatedPosts,
+  hybridProfile,
+  videoAnalysis,
+}: BlogPostClientProps) {
   const [lang, setLang] = useState<'en' | 'np'>('en');
   const [copied, setCopied] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -89,16 +99,34 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
   // Resolve current post based on active language
   const tr = blogTranslations[post.slug];
-  const activeTitle = (lang === 'np' && tr?.titleNp) ? tr.titleNp : post.title;
-  const activeExcerpt = (lang === 'np' && tr?.excerptNp) ? tr.excerptNp : post.excerpt;
-  const activeCategory = (lang === 'np' && tr?.categoryNp) ? tr.categoryNp : (post.category || 'Superfoods & Wellness');
-  const activeAuthor = (lang === 'np' && tr?.authorNp) ? tr.authorNp : "NaturesMud Editorial & Kitchen Team";
-  const activeDate = (lang === 'np' && tr?.dateNp) ? tr.dateNp : (post.date || 'Recent');
-  const activeContent: string[] = Array.isArray(post.content) ? post.content : [post.content || ''];
-  const activeTags: string[] = (lang === 'np' && tr?.tagsNp) ? tr.tagsNp : (post.tags || ['organic nepal', 'himalayan nutrition', 'wellness']);
+  const extPost = post as ExtendedBlogPost & {
+    contentNp?: string[];
+    keyTakeawaysNp?: string[];
+    faqsNp?: { question: string; answer: string }[];
+    galleryImages?: string[];
+    infographic?: any;
+  };
+  const activeTitle = (lang === 'np' && (tr?.titleNp || extPost.titleNp)) ? (tr?.titleNp || extPost.titleNp || post.title) : post.title;
+  const activeExcerpt = (lang === 'np' && (tr?.excerptNp || extPost.excerptNp)) ? (tr?.excerptNp || extPost.excerptNp || post.excerpt) : post.excerpt;
+  const activeCategory = (lang === 'np' && (tr?.categoryNp || extPost.categoryNp)) ? (tr?.categoryNp || extPost.categoryNp || post.category || 'Superfoods & Wellness') : (post.category || 'Superfoods & Wellness');
+  const activeAuthor = (lang === 'np' && (tr?.authorNp || extPost.authorNp)) ? (tr?.authorNp || extPost.authorNp || "NaturesMud Editorial & Kitchen Team") : "NaturesMud Editorial & Kitchen Team";
+  const activeDate = (lang === 'np' && (tr?.dateNp || extPost.dateNp)) ? (tr?.dateNp || extPost.dateNp || post.date || 'Recent') : (post.date || 'Recent');
+  const baseContent: string[] = Array.isArray(post.content) ? post.content : [post.content || ''];
+  const npContent: string[] | undefined =
+    Array.isArray(extPost.contentNp) && extPost.contentNp.length > 0
+      ? extPost.contentNp
+      : Array.isArray(tr?.contentNp) && tr.contentNp.length > 0
+        ? tr.contentNp
+        : undefined;
+  const activeContent: string[] = lang === 'np' && npContent ? npContent : baseContent;
+  const activeTags: string[] = (lang === 'np' && (tr?.tagsNp || extPost.tagsNp)) ? (tr?.tagsNp || extPost.tagsNp || post.tags || []) : (post.tags || ['organic nepal', 'himalayan nutrition', 'wellness']);
 
   // Extract / Synthesize Key Takeaways so EVERY current & upcoming post has high-impact takeaways
   const activeKeyTakeaways: string[] = (() => {
+    const npTakeaways = extPost.keyTakeawaysNp || (tr as any)?.keyTakeawaysNp;
+    if (lang === 'np' && Array.isArray(npTakeaways) && npTakeaways.length > 0) {
+      return npTakeaways;
+    }
     if (post.keyTakeaways && Array.isArray(post.keyTakeaways) && post.keyTakeaways.length > 0) {
       return post.keyTakeaways;
     }
@@ -126,6 +154,10 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
   // Extract / Synthesize FAQs so EVERY post has interactive FAQ accordion & Google Schema
   const activeFaqs: { question: string; answer: string }[] = (() => {
+    const npFaqs = extPost.faqsNp || (tr as any)?.faqsNp;
+    if (lang === 'np' && Array.isArray(npFaqs) && npFaqs.length > 0) {
+      return npFaqs;
+    }
     if (post.faqs && Array.isArray(post.faqs) && post.faqs.length > 0) {
       return post.faqs;
     }
@@ -165,10 +197,13 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
     };
   })();
 
-  // Build selectable gallery images for this blog post (post cover + featured product studio & lifestyle images)
+  // Build selectable gallery images for this blog post (post cover + galleryImages + featured product studio & lifestyle images)
   const blogGalleryImages = (() => {
     const raw: string[] = [];
     if (post.image) raw.push(post.image);
+    if (Array.isArray(extPost.galleryImages)) {
+      raw.push(...extPost.galleryImages);
+    }
     if (Array.isArray(activeFeaturedProduct.images)) {
       raw.push(...activeFeaturedProduct.images);
     }
@@ -203,11 +238,73 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         '/images/lifestyle/dried-cranberries-holding-jar-1.jpg'
       );
     }
-    if (slugLower.includes('chia') || slugLower.includes('seed') || slugLower.includes('pumpkin')) {
+    if (slugLower.includes('chia') || slugLower.includes('seed') || slugLower.includes('pumpkin-seed')) {
       raw.push(
         '/images/lifestyle/pumpkin-seeds-power-poster.jpg',
         '/images/lifestyle/pumpkin-seeds-holding-jar-1.jpg'
       );
+    }
+    if (slugLower.includes('abc-powder') || slugLower.includes('abc-')) {
+      raw.push(
+        '/products/abc-powder.jpg',
+        '/images/recipes/beetroot-smoothie-bowl.jpg',
+        '/images/blog/himalayan-beetroot-nitric-oxide-stamina.jpg',
+        '/images/combos/sports-nutrition-combo.jpg'
+      );
+    }
+    if (slugLower.includes('kiwi')) {
+      raw.push(
+        '/products/posters/kiwi-chips-mountain-snack-2k.jpg',
+        '/products/kiwi-chips.jpg',
+        '/images/recipes/cranberries-yogurt-splash.jpg',
+        '/images/blog/fresh-vs-dried-fruits-weight-loss.jpg',
+        '/images/combos/healthy-snack-powder-combo.jpg'
+      );
+    }
+    if (slugLower.includes('pumpkin-powder') || slugLower.includes('pharsi')) {
+      raw.push(
+        '/products/posters/pumpkin-powder-baby-kitchen-2k.jpg',
+        '/products/pumpkin-powder.jpg',
+        '/images/recipes/mixing-sweet-potato-powder.jpg',
+        '/images/recipes/oatmeal-bowl-daily-routine.jpg',
+        '/images/combos/baby-superfood-lineup.jpg'
+      );
+    }
+    if (slugLower.includes('mix-berries') || slugLower.includes('mixed-berries')) {
+      raw.push(
+        '/products/dried-mix-berries.jpg',
+        '/images/recipes/dried-mix-berries-parfait-bowl.jpg',
+        '/images/recipes/cranberries-yogurt-splash.jpg',
+        '/images/blog/diabetes-low-gi-berries-avocado-almonds.jpg',
+        '/images/combos/healthy-snack-powder-combo.jpg'
+      );
+    }
+    if (slugLower.includes('shilajit')) {
+      raw.push('/products/nm-shilajit.jpg', '/images/recipes/himalayan-shilajit-copper-tonic.jpg');
+    }
+    if (slugLower.includes('figs') || slugLower.includes('anjeer')) {
+      raw.push('/products/dry-figs-anjeer.jpg', '/images/recipes/dry-figs-anjeer-saffron-milk.jpg');
+    }
+    if (slugLower.includes('makhana') || slugLower.includes('fox-nuts')) {
+      raw.push('/products/nm-makhana-jar.jpeg', '/images/recipes/makhana-spiced-crunch-bowl.jpg');
+    }
+    if (slugLower.includes('macadamia') || slugLower.includes('pistachio')) {
+      raw.push('/products/nm-macadamia-jar.jpg', '/products/nm-pistachio-jar.jpg', '/images/recipes/macadamia-pistachio-nut-bark.jpg');
+    }
+    if (slugLower.includes('pineapple') || slugLower.includes('apple') || slugLower.includes('papaya') || slugLower.includes('mango')) {
+      raw.push('/images/recipes/dehydrated-fruits-grazing-board.jpg');
+    }
+    if (slugLower.includes('cashew')) {
+      raw.push('/products/cashew-jar-100g.jpg', '/images/recipes/cashew-crema-alfredo-bowl.jpg');
+    }
+    if (slugLower.includes('coconut-oil')) {
+      raw.push('/products/virgin-coconut-oil-500ml.jpg', '/images/recipes/coconut-oil-jasmine-bowl.jpg');
+    }
+    if (slugLower.includes('black-salt') || slugLower.includes('pink-salt')) {
+      raw.push('/products/himalayan-black-salt.jpg', '/products/himalayan-pink-salt.jpg');
+    }
+    if (slugLower.includes('amla') || slugLower.includes('prune') || slugLower.includes('banana')) {
+      raw.push('/products/banana-powder.jpg', '/images/recipes/dates-powder-latte-porridge.jpg');
     }
     raw.push('/images/lifestyle/naturesmud-refreshing-trio-jars.jpg');
     return Array.from(new Set(raw.filter(Boolean))).slice(0, 8);
@@ -418,11 +515,10 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                       key={`${imgUrl}-${idx}`}
                       type="button"
                       onClick={() => setSelectedHeroIdx(idx)}
-                      className={`relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-2xl overflow-hidden border-2 transition-all cursor-pointer ${
-                        isSelected
-                          ? 'border-[#2D5A27] ring-2 ring-[#2D5A27]/25 shadow-md scale-105'
-                          : 'border-gray-200 hover:border-gray-300 opacity-75 hover:opacity-100'
-                      }`}
+                      className={`relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-2xl overflow-hidden border-2 transition-all cursor-pointer ${isSelected
+                        ? 'border-[#2D5A27] ring-2 ring-[#2D5A27]/25 shadow-md scale-105'
+                        : 'border-gray-200 hover:border-gray-300 opacity-75 hover:opacity-100'
+                        }`}
                       aria-label={`Select blog visual ${idx + 1}`}
                     >
                       <Image
@@ -488,6 +584,11 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 ))}
               </ul>
             </div>
+          )}
+
+          {/* Vblog Creator Script & Hybrid Recipe Studio (for all 38 Product Video Blogs & Guides) */}
+          {hybridProfile && (
+            <VblogEpisodeStudio profile={hybridProfile} videoAnalysis={videoAnalysis} />
           )}
 
           {/* Body Content with Full Rich Markdown Support */}
@@ -731,6 +832,11 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
             </div>
           </div>
 
+          {/* Interactive Bilingual Mother Care Visual Infographic */}
+          {extPost.infographic && (
+            <MotherCareInfographic data={extPost.infographic} lang={lang} />
+          )}
+
           {/* Featured Superfood Bundle Spotlight Box (Guaranteed on every post) */}
           <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#FAF7F2] via-amber-50/40 to-white border-2 border-[#2D5A27]/30 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-[#2D5A27] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-bl-xl shadow-xs">
@@ -787,7 +893,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           {/* FAQs Accordion Section (Guaranteed on every post) */}
           <div className="mt-12 pt-8 border-t border-gray-200">
             <h3 className="font-heading font-black text-xl sm:text-2xl text-gray-900 mb-4">
-              Frequently Asked Questions (FAQ)
+              {lang === 'np' ? 'बारम्बार सोधिने प्रश्नहरू (FAQ)' : 'Frequently Asked Questions (FAQ)'}
             </h3>
             <div className="space-y-3">
               {activeFaqs.map((faq: { question: string; answer: string }, idx: number) => {
@@ -804,9 +910,8 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                     >
                       <span>{faq.question}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#2D5A27] transition-transform duration-200 shrink-0 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
+                        className={`w-4 h-4 text-[#2D5A27] transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''
+                          }`}
                       />
                     </button>
                     {isOpen && (
@@ -857,10 +962,11 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedPosts.map((relatedPost) => {
                 const relTr = blogTranslations[relatedPost.slug];
-                const relTitle = (lang === 'np' && relTr?.titleNp) ? relTr.titleNp : relatedPost.title;
-                const relExcerpt = (lang === 'np' && relTr?.excerptNp) ? relTr.excerptNp : relatedPost.excerpt;
-                const relCategory = (lang === 'np' && relTr?.categoryNp) ? relTr.categoryNp : (relatedPost.category || 'Superfoods');
-                const relDate = (lang === 'np' && relTr?.dateNp) ? relTr.dateNp : (relatedPost.date || 'Recent');
+                const relExt = relatedPost as ExtendedBlogPost;
+                const relTitle = (lang === 'np' && (relTr?.titleNp || relExt.titleNp)) ? (relTr?.titleNp || relExt.titleNp || relatedPost.title) : relatedPost.title;
+                const relExcerpt = (lang === 'np' && (relTr?.excerptNp || relExt.excerptNp)) ? (relTr?.excerptNp || relExt.excerptNp || relatedPost.excerpt) : relatedPost.excerpt;
+                const relCategory = (lang === 'np' && (relTr?.categoryNp || relExt.categoryNp)) ? (relTr?.categoryNp || relExt.categoryNp || relatedPost.category || 'Superfoods') : (relatedPost.category || 'Superfoods');
+                const relDate = (lang === 'np' && (relTr?.dateNp || relExt.dateNp)) ? (relTr?.dateNp || relExt.dateNp || relatedPost.date || 'Recent') : (relatedPost.date || 'Recent');
 
                 return (
                   <Link

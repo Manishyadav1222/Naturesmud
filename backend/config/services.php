@@ -39,4 +39,8 @@ return [
         'number' => env('WHATSAPP_NUMBER', '9779713888002'),
     ],
 
+    'internal' => [
+        'revalidate_secret' => env('REVALIDATE_SECRET', ''),
+    ],
+
 ];

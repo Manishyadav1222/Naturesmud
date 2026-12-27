@@ -45,7 +45,9 @@ export default function WishlistPage() {
   // Resolve wishlist items from live products or local catalog
   const wishlistProducts = wishlistSlugs
     .map((slugOrId) => {
-      const live = liveProducts.find((p) => p.slug === slugOrId || String(p.id) === String(slugOrId));
+      const live =
+        liveProducts.find((p) => p.slug === slugOrId) ||
+        liveProducts.find((p) => String(p.id) === String(slugOrId));
       if (live) return live;
       return getProductBySlug(slugOrId) || getProductById(slugOrId);
     })

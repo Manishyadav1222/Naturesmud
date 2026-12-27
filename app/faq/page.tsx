@@ -24,6 +24,7 @@ export default function FAQPage() {
 
   const categories = [
     'All',
+    'About NatureMud',
     'Baby Care & Nutrition',
     'Superfood Powders & Seeds',
     'Dry Fruits & Oils',

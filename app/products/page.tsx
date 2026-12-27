@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { categories } from '@/lib/data/categories';
-import { products as localProducts, normalizeProduct, mergeLiveProductsWithCatalog, searchProductsCatalog } from '@/lib/data/products';
+import { fetchLiveProducts, fetchLiveCategories } from '@/lib/live-catalog';
+import { searchProductsCatalog } from '@/lib/data/products';
 import { formatUnitPrice, getProductDossier } from '@/lib/data/product-seo-dossier';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductSortSelect } from '@/components/ProductSortSelect';
@@ -34,7 +34,7 @@ const CATEGORY_SEO_META: Record<string, CategoryHubMeta> = {
       'Choosing the right dehydrated fruit depends on how your household plans to enjoy it. For crisp school tiffin and office desk snacking without sticky syrup, choose Dehydrated Apple Rings (Rs. 510 / 100 GM) or Dehydrated Coconut Chips (Rs. 475 / 100 GM). If you prefer chewy tropical fruit after lunch or on Himalayan treks, pick Dehydrated Mango (Rs. 595 / 100 GM), Dehydrated Pineapple (Rs. 590 / 100 GM), Dehydrated Papaya (Rs. 450 / 80 GM), or vibrant Dehydrated Dragon Fruit (Rs. 690 / 100 GM). For morning oats, yogurt bowls, and baking, tart Dried Blueberries (Rs. 650 / 100 GM) and Dried Cranberries (Rs. 415 / 100 GM) balance creamy grains, while sun-dried Dry Figs / Anjeer (Rs. 690 / 200 GM) and Dried Dates / Khajoor (Rs. 450 / 200 GM) work best for overnight soaking with warm milk.',
     guideTitle: 'Why Choose NaturesMud Naturally Dehydrated Fruits Over Commercial Candied Dry Fruit?',
     guideBody:
-      'Most commercial dried fruits sold in supermarkets are boiled in refined sugar syrup and treated with sulfur dioxide (E220) to artificially preserve color. NaturesMud dehydrated fruits—including Himalayan Apple Rings, Mango, Pineapple, Papaya, Dragon Fruit, Dried Blueberries, Cranberries, Coconut Chips, Dry Figs (Anjeer), and Dried Dates (Khajoor)—are gently dehydrated at low temperatures with 0 added sugar, 0 preservatives, and 0 sulfur.',
+      'Most commercial dried fruits sold in supermarkets are treated with sulfur dioxide (E220) to artificially preserve color. NaturesMud dehydrated fruits—including Himalayan Apple Rings, Mango, Pineapple, Papaya, Dragon Fruit, Dried Blueberries, Cranberries, Coconut Chips, Dry Figs (Anjeer), and Dried Dates (Khajoor)—are gently dehydrated at low temperatures with 0 preservatives and 0 sulfur.',
     bestFor: [
       'Clean office desk snacking & school tiffin boxes in Kathmandu & Pokhara',
       'Lightweight, high-energy trail fuel for Himalayan trekking & hiking',
@@ -109,14 +109,14 @@ const CATEGORY_SEO_META: Record<string, CategoryHubMeta> = {
       'Order whole nuts online in Nepal (Rs. 750–1,250): Raw & Roasted Almonds, Cashews, Pistachios, Macadamia & Superfood Trail Mix. Fast delivery across Nepal.',
     h1: 'Premium Mountain Nuts & Trail Mixes in Nepal',
     introParagraph:
-      'Picking the right nut depends on whether you prefer morning soaking, oil-free desk snacking, or Himalayan trail fuel. If you soak almonds overnight in water (भिजाएको बदाम) or blend homemade almond milk, choose unpasteurized Raw Almonds (Rs. 750 / 200 GM). For ready-to-eat crunch with afternoon chiya or coffee without deep-frying oil, pick dry Roasted Almonds (Rs. 750 / 200 GM) or dry Roasted Cashew Nuts (Rs. 750 / 150 GM). For creamy kheer, festive sweets, and homemade cashew butter, raw whole W240 Premium Cashew Nuts (Rs. 750 / 200 GM) blend smoothly. When you want gourmet snacking or festive Dashain/Tihar gifting, choose Premium Pistachio Roasted & Salted (Rs. 1,250 / 200 GM), buttery Macadamia Nuts (Rs. 1,100 / 200 GM), or our 6-in-1 Superfood Trail Mix (Rs. 790 / 200 GM).',
+      'Picking the right nut depends on whether you prefer morning soaking, oil-free desk snacking, or Himalayan trail fuel. If you soak almonds overnight in water (भिजाएको बदाम) or blend homemade almond milk, choose unpasteurized Raw Almonds (Rs. 750 / 200 GM). For ready-to-eat crunch with afternoon chiya or coffee without deep-frying oil, pick dry Roasted Almonds (Rs. 750 / 200 GM) or dry Roasted Cashew Nuts (Rs. 750 / 150 GM). For creamy kheer, wholesome sweets, and homemade cashew butter, raw whole W240 Premium Cashew Nuts (Rs. 750 / 200 GM) blend smoothly. When you want gourmet snacking or thoughtful family gifting, choose Premium Pistachio Roasted & Salted (Rs. 1,250 / 200 GM), buttery Macadamia Nuts (Rs. 1,100 / 200 GM), or our 6-in-1 Superfood Trail Mix (Rs. 790 / 200 GM).',
     guideTitle: 'Unbleached, Crunch-Locked Whole Nuts Packed Fresh for Nepali Households',
     guideBody:
       'From unpasteurized Raw Almonds (ideal for overnight soaking) to slow dry-roasted Almonds, Cashews, Pistachios, Macadamia Nuts, and our signature Superfood Trail Mix, NaturesMud nuts are graded for whole-kernel quality and freshness without palm-oil frying or chemical bleaching.',
     bestFor: [
       'Morning soaked almonds (badam) for students, professionals & families',
       'Oil-free dry-roasted evening snacking & post-workout plant protein',
-      'Dashain, Tihar, Bhai Tika & corporate wellness gift hampers in Nepal',
+      'Family celebrations & corporate wellness gift hampers in Nepal',
     ],
     faqs: [
       {
@@ -133,7 +133,7 @@ const CATEGORY_SEO_META: Record<string, CategoryHubMeta> = {
       },
       {
         q: 'What is inside the Superfood Trail Mix (Rs. 690 / 200 GM)?',
-        a: 'It combines whole almonds, cashew nuts, raw green pumpkin seeds, black chia seeds, dried blueberries, and dried cranberries with zero added sugar.',
+        a: 'It combines whole almonds, cashew nuts, raw green pumpkin seeds, black chia seeds, dried blueberries, and dried cranberries with zero artificial preservatives.',
       },
     ],
     relatedLinks: [
@@ -259,7 +259,7 @@ export async function generateMetadata({
   searchParams: Promise<{ category?: string; sort?: string }>;
 }): Promise<Metadata> {
   const { category } = await searchParams;
-  const baseUrl = siteConfig.url || 'https://naturesmud.shop';
+  const baseUrl = siteConfig.url || 'https://naturesmud.com';
   const catMeta = category ? CATEGORY_SEO_META[category] : null;
 
   const title = catMeta
@@ -267,7 +267,7 @@ export async function generateMetadata({
     : 'Pure Himalayan Superfoods, Powders & Dry Fruits in Nepal';
   const description = catMeta
     ? catMeta.description
-    : 'Shop 32 pure NaturesMud foods in Nepal: dehydrated fruits, baby weaning & superfood powders, mountain nuts, seeds, coconut oil & salts. Fast Nepal delivery.';
+    : 'Shop pure NaturesMud foods in Nepal: dehydrated fruits, baby weaning & superfood powders, mountain nuts, seeds, coconut oil & salts. Fast Nepal delivery.';
   const canonicalUrl = category
     ? `${baseUrl}/category/${encodeURIComponent(category)}`
     : `${baseUrl}/products`;
@@ -284,7 +284,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonicalUrl,
-      siteName: 'NaturesMud Nepal',
+      siteName: 'NatureMud',
       type: 'website',
     },
   };
@@ -297,24 +297,10 @@ export default async function ProductsPage({
 }) {
   const { category, sort, q, search } = await searchParams;
   const searchQuery = (q || search || '').trim();
-  const baseUrl = siteConfig.url || 'https://naturesmud.shop';
+  const baseUrl = siteConfig.url || 'https://naturesmud.com';
 
-  let allProducts: Product[] = mergeLiveProductsWithCatalog(null);
-  try {
-    const res = await api.get('/products', {
-      params: { per_page: 100, nocache: 1, _t: Date.now() },
-    });
-    const rawList = Array.isArray(res.data?.data)
-      ? res.data.data
-      : Array.isArray(res.data)
-      ? res.data
-      : [];
-    if (rawList.length > 0) {
-      allProducts = mergeLiveProductsWithCatalog(rawList);
-    }
-  } catch {
-    allProducts = mergeLiveProductsWithCatalog(null);
-  }
+  const allProducts: Product[] = await fetchLiveProducts();
+  const categories = await fetchLiveCategories(allProducts);
 
   let filtered = allProducts;
   if (category) {
@@ -351,7 +337,7 @@ export default async function ProductsPage({
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: filtered.length,
-          itemListElement: filtered.slice(0, 32).map((p, idx) => ({
+          itemListElement: filtered.map((p, idx) => ({
             '@type': 'ListItem',
             position: idx + 1,
             name: p.official_label_name || p.name,
@@ -366,31 +352,31 @@ export default async function ProductsPage({
           { '@type': 'ListItem', position: 2, name: 'Products', item: `${baseUrl}/products` },
           ...(activeCategoryObj
             ? [
-                {
-                  '@type': 'ListItem',
-                  position: 3,
-                  name: activeCategoryObj.name,
-                  item: `${baseUrl}/category/${activeCategoryObj.slug}`,
-                },
-              ]
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: activeCategoryObj.name,
+                item: `${baseUrl}/category/${activeCategoryObj.slug}`,
+              },
+            ]
             : []),
         ],
       },
       ...(activeSeoMeta?.faqs && activeSeoMeta.faqs.length > 0
         ? [
-            {
-              '@type': 'FAQPage',
-              '@id': `${baseUrl}/category/${category}#faq`,
-              mainEntity: activeSeoMeta.faqs.map((f) => ({
-                '@type': 'Question',
-                name: f.q,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: f.a,
-                },
-              })),
-            },
-          ]
+          {
+            '@type': 'FAQPage',
+            '@id': `${baseUrl}/category/${category}#faq`,
+            mainEntity: activeSeoMeta.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.a,
+              },
+            })),
+          },
+        ]
         : []),
     ],
   };
@@ -423,7 +409,7 @@ export default async function ProductsPage({
               </h1>
               <p className="text-gray-700 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
                 {activeSeoMeta?.introParagraph ||
-                  'Explore all 32 NaturesMud whole-food products in Nepal—crafted with 0% refined sugar, 0% artificial preservatives, and 0% synthetic dyes. Compare official label weights, unit prices per 100g/100ml, and Nepali kitchen uses across our dehydrated fruits, single-ingredient baby weaning & superfood powders, raw and dry-roasted mountain nuts, seeds, cold-pressed virgin coconut oil, and Himalayan mineral salts.'}
+                  `Explore all ${allProducts.length} NaturesMud whole-food products in Nepal—crafted with 0% refined sugar, 0% artificial preservatives, and 0% synthetic dyes. Compare official label weights, unit prices per 100g/100ml, and Nepali kitchen uses across our dehydrated fruits, single-ingredient baby weaning & superfood powders, raw and dry-roasted mountain nuts, seeds, cold-pressed virgin coconut oil, and Himalayan mineral salts.`}
               </p>
             </div>
 
@@ -444,24 +430,24 @@ export default async function ProductsPage({
             </div>
           </div>
 
-          {/* 🎉 Glowing Dashain Offer Strip on Shop Page */}
-          <div className="mt-6 rounded-2xl bg-gradient-to-r from-[#5a0b0b] via-[#8b1515] to-[#1a3826] p-4 sm:p-5 text-white border-2 border-amber-400/60 shadow-lg dashain-glow-box flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          {/* Active Free Delivery & Pink Salt Offer Strip on Shop Page */}
+          <div className="mt-6 rounded-2xl bg-gradient-to-r from-[#143025] via-[#1f4831] to-[#1a3826] p-4 sm:p-5 text-white border-2 border-emerald-400/50 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400 text-[#4a0808] text-[10px] font-black uppercase tracking-wider">
-                🎉 Dashain Blessings &amp; Health · Valid Till Dashain End
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-300 text-[#143025] text-[10px] font-black uppercase tracking-wider">
+                🚚 Storewide Offers Active Now
               </div>
-              <p className="font-heading text-base sm:text-xl font-black text-amber-200 dashain-glow-text">
-                🚚 Free Delivery Over Rs. 3,000 · 🎁 Free Delivery + Free Pink Salt Over Rs. 5,000+
+              <p className="font-heading text-base sm:text-xl font-black text-emerald-100">
+                🚚 Free Delivery Over Rs. 3,000 · 🧂 Free Pink Salt (200 GM) Over Rs. 5,000+
               </p>
-              <p className="text-xs text-amber-100/90">
+              <p className="text-xs text-emerald-100/90">
                 Order any NaturesMud superfoods and unlock Free Delivery over Rs. 3,000 + a Free Himalayan Pink Salt (200g) jar on orders over Rs. 5,000+!
               </p>
             </div>
             <Link
               href="/offers"
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-[#4a0808] font-heading font-black text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all"
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-400 text-[#143025] font-heading font-black text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all"
             >
-              View Dashain Offer &rarr;
+              View Offers &rarr;
             </Link>
           </div>
         </div>
@@ -472,11 +458,10 @@ export default async function ProductsPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 overflow-x-auto w-full max-w-full no-scrollbar">
           <Link
             href="/products"
-            className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-              !category
-                ? 'bg-[#3A6B35] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-            }`}
+            className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${!category
+              ? 'bg-[#3A6B35] text-white shadow-sm'
+              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              }`}
           >
             All Products
           </Link>
@@ -484,11 +469,10 @@ export default async function ProductsPage({
             <Link
               key={c.slug}
               href={`/category/${c.slug}`}
-              className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                category === c.slug
-                  ? 'bg-[#3A6B35] text-white shadow-sm'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
+              className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${category === c.slug
+                ? 'bg-[#3A6B35] text-white shadow-sm'
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
             >
               {c.name}
             </Link>
@@ -531,7 +515,7 @@ export default async function ProductsPage({
               <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#1A3826] mb-2">
                 {activeCategoryObj
                   ? `${activeCategoryObj.name} — Price, Net Weight & Unit Price Comparison in Nepal`
-                  : 'All 32 NaturesMud Products — Price, Net Weight & Unit Price Comparison in Nepal'}
+                  : `All ${filtered.length} NaturesMud Products — Price, Net Weight & Unit Price Comparison in Nepal`}
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 mb-5">
                 Compare official physical label names, Nepali names, net pack weights, NPR prices, and calculated unit prices across this category.

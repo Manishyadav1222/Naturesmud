@@ -7,6 +7,11 @@ export interface Product {
   official_label_name?: string;
   seo_title?: string;
   meta_description?: string;
+  metaKeywords?: string;
+  lowStockThreshold?: number;
+  isNew?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
   category: string;
   categorySlug: string;
   price: number;
@@ -56,11 +61,15 @@ export interface Product {
 
 export interface Category {
   id: string;
+  dbId?: number;
   slug: string;
   name: string;
   description: string;
   image: string;
   productCount: number;
+  isActive?: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export interface Recipe {

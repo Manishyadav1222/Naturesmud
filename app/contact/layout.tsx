@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact NaturesMud Nepal | Kathmandu Hub & Orders',
+  title: {
+    absolute: 'Contact NatureMud Nepal | Kathmandu Hub & Orders',
+  },
   description:
-    'Contact NaturesMud Nepal at +977-9713888002 or info@naturesmud.shop. Kathmandu hub, WhatsApp orders & partner outlets across Kathmandu & Pokhara.',
+    'Contact NatureMud Nepal at +977-9713888002 or info@naturesmud.com. Kathmandu hub, WhatsApp orders & partner outlets across Kathmandu & Pokhara.',
   alternates: {
-    canonical: 'https://naturesmud.shop/contact',
+    canonical: 'https://naturesmud.com/contact',
   },
   openGraph: {
-    title: 'Contact NaturesMud Nepal | Kathmandu Hub & Orders',
+    title: 'Contact NatureMud Nepal | Kathmandu Hub & Orders',
     description:
-      'Contact NaturesMud Nepal at +977-9713888002 or info@naturesmud.shop. Kathmandu hub, WhatsApp orders & partner outlets across Kathmandu & Pokhara.',
-    url: 'https://naturesmud.shop/contact',
-    siteName: 'NaturesMud Nepal',
+      'Contact NatureMud Nepal at +977-9713888002 or info@naturesmud.com. Kathmandu hub, WhatsApp orders & partner outlets across Kathmandu & Pokhara.',
+    url: 'https://naturesmud.com/contact',
+    siteName: 'NatureMud',
     type: 'website',
   },
 };
@@ -22,19 +24,19 @@ const contactJsonLd = {
   '@graph': [
     {
       '@type': 'ContactPage',
-      '@id': 'https://naturesmud.shop/contact#webpage',
-      url: 'https://naturesmud.shop/contact',
+      '@id': 'https://naturesmud.com/contact#webpage',
+      url: 'https://naturesmud.com/contact',
       name: 'Contact NaturesMud Nepal',
       description:
         'Customer service, direct WhatsApp orders, wholesale inquiries, and retail partner outlets across Nepal.',
-      isPartOf: { '@id': 'https://naturesmud.shop/#website' },
-      mainEntity: { '@id': 'https://naturesmud.shop/#organization' },
+      isPartOf: { '@id': 'https://naturesmud.com/#website' },
+      mainEntity: { '@id': 'https://naturesmud.com/#organization' },
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://naturesmud.shop' },
-        { '@type': 'ListItem', position: 2, name: 'Contact Us', item: 'https://naturesmud.shop/contact' },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://naturesmud.com' },
+        { '@type': 'ListItem', position: 2, name: 'Contact Us', item: 'https://naturesmud.com/contact' },
       ],
     },
   ],

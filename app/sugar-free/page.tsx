@@ -17,7 +17,9 @@ import { siteConfig } from '@/lib/site';
 import { getProductBySlug } from '@/lib/data/products';
 
 export const metadata: Metadata = {
-  title: '0% Added Sugar Foods & Natural Sweeteners Nepal | NaturesMud',
+  title: {
+    absolute: '0% Added Sugar Foods & Natural Sweeteners | NatureMud',
+  },
   description:
     'Shop 100% natural, 0% added sugar foods in Nepal: Pure Dates Powder natural sweetener, Dehydrated Apples, Mangoes, Figs & Papaya. 0 preservatives.',
   alternates: {

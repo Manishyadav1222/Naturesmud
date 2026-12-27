@@ -31,7 +31,10 @@ export default function MobileStickyAddToCart({ product }: MobileStickyAddToCart
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const isOutOfStock = product.inStock === false || (typeof product.stock === 'number' && product.stock <= 0);
+
   const handleAdd = () => {
+    if (isOutOfStock) return;
     addItem(product, 1);
     setIsAdded(true);
     setTimeout(() => setIsAdded(false), 1500);
@@ -73,23 +76,34 @@ export default function MobileStickyAddToCart({ product }: MobileStickyAddToCart
 
         {/* Right: Quick Action Buttons */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={handleAdd}
-            className="px-4 py-2.5 rounded-full bg-[#1A3826] hover:bg-[#254d35] active:scale-95 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
-          >
-            {isAdded ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Added!</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="w-3.5 h-3.5 text-[#D9A441]" />
-                <span>Add to Cart</span>
-              </>
-            )}
-          </button>
+          {isOutOfStock ? (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="px-4 py-2.5 rounded-full bg-stone-200 text-stone-500 border border-stone-300 font-bold text-xs uppercase tracking-wider cursor-not-allowed"
+            >
+              Out of Stock
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleAdd}
+              className="px-4 py-2.5 rounded-full bg-[#1A3826] hover:bg-[#254d35] active:scale-95 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
+            >
+              {isAdded ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Added!</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-3.5 h-3.5 text-[#D9A441]" />
+                  <span>Add to Cart</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
       </div>
     </div>

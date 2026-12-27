@@ -2,21 +2,29 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Clock, Users, ChefHat, ArrowLeft, Sparkles, ExternalLink, ShieldCheck } from 'lucide-react';
-import { recipes, getRecipeBySlug, RECIPE_REDIRECT_MAP } from '@/lib/data/recipes';
-import { products } from '@/lib/data/products';
+import { RECIPE_REDIRECT_MAP } from '@/lib/data/recipes';
+import { fetchLiveRecipeBySlug, fetchLiveRecipes, fetchLiveProducts } from '@/lib/live-catalog';
+import { Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
 import ProductImageGallery from '@/components/ProductImageGallery';
 import RecipeAddIngredientsButton from '@/components/RecipeAddIngredientsButton';
+import RecipeHybridStudio from '@/components/RecipeHybridStudio';
+import { getHybridProfileForRecipe, PUMPKIN_VIDEO_ANALYSIS } from '@/lib/data/hybrid-recipe-data';
+import { siteConfig } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-function matchIngredientToProduct(ingredientLine: string) {
+function matchIngredientToProduct(ingredientLine: string, catalog: Product[]) {
   const lower = ingredientLine.toLowerCase();
   if (!lower.includes('naturesmud')) return null;
 
   const rules: { match: string[]; slug: string }[] = [
     { match: ['sweet potato powder'], slug: 'sweet-potato-powder' },
+    { match: ['abc powder', 'apple beetroot carrot'], slug: 'abc-powder' },
+    { match: ['pumpkin powder', 'pharsi powder', 'pharsi ko dhulo'], slug: 'pumpkin-powder' },
+    { match: ['kiwi chips', 'dehydrated kiwi', 'sukako kiwi'], slug: 'kiwi-chips' },
+    { match: ['dried mix berries', 'mix berries', 'mixed berries'], slug: 'dried-mix-berries' },
     { match: ['dates powder'], slug: 'dates-powder' },
     { match: ['beetroot powder'], slug: 'beetroot-powder' },
     { match: ['carrot powder'], slug: 'carrot-powder' },
@@ -39,10 +47,12 @@ function matchIngredientToProduct(ingredientLine: string) {
     { match: ['cranberries'], slug: 'dried-cranberries' },
     { match: ['dehydrated mango', 'sun-dried mango'], slug: 'dehydrated-mango' },
     { match: ['dehydrated pineapple'], slug: 'dehydrated-pineapple' },
-    { match: ['dehydrated apple'], slug: 'dehydrated-apple' },
+    { match: ['dehydrated apple', 'apple rings'], slug: 'dehydrated-apple' },
     { match: ['dehydrated sweet papaya', 'papaya'], slug: 'dehydrated-papaya' },
     { match: ['coconut chips'], slug: 'dehydrated-coconut-chips' },
-    { match: ['makhana', 'fox nuts'], slug: 'fox-nuts-makhana' },
+    { match: ['makhana', 'fox nuts'], slug: 'makhana-fox-nuts' },
+    { match: ['dried prunes', 'prunes'], slug: 'dried-prunes' },
+    { match: ['amla'], slug: 'amla-powder' },
     { match: ['raisins', 'kismis'], slug: 'golden-raisins-kismis' },
     { match: ['figs', 'anjeer'], slug: 'dry-figs-anjeer' },
     { match: ['apricots'], slug: 'dried-apricots' },
@@ -57,7 +67,7 @@ function matchIngredientToProduct(ingredientLine: string) {
 
   for (const r of rules) {
     if (r.match.some((m) => lower.includes(m))) {
-      return products.find((p) => p.slug === r.slug) || null;
+      return catalog.find((p) => p.slug === r.slug) || null;
     }
   }
   return null;
@@ -71,10 +81,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     permanentRedirect(RECIPE_REDIRECT_MAP[slug]);
   }
 
-  const recipe = getRecipeBySlug(slug);
+  const recipe = await fetchLiveRecipeBySlug(slug);
   if (!recipe) return {};
 
-  const baseUrl = 'https://naturesmud.shop';
+  const baseUrl = 'https://naturesmud.com';
   const canonicalUrl = `${baseUrl}/recipes/${recipe.slug}`;
   const imgUrl = recipe.image?.startsWith('http')
     ? recipe.image
@@ -118,7 +128,10 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
     permanentRedirect(RECIPE_REDIRECT_MAP[slug]);
   }
 
-  const recipe = getRecipeBySlug(slug);
+  const [recipe, products] = await Promise.all([
+    fetchLiveRecipeBySlug(slug),
+    fetchLiveProducts(),
+  ]);
   if (!recipe) notFound();
 
   const matchedBySlugs = (recipe.productSlugs || [])
@@ -136,16 +149,19 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
     recipe.title.toLowerCase().includes('6+ months') ||
     recipe.title.toLowerCase().includes('babies');
 
-  const baseUrl = 'https://naturesmud.shop';
+  const baseUrl = 'https://naturesmud.com';
   const canonicalUrl = `${baseUrl}/recipes/${recipe.slug}`;
   const imgUrl = recipe.image?.startsWith('http')
     ? recipe.image
     : `${baseUrl}${recipe.image || '/products/superfood-mix.jpg'}`;
 
+  const hybridProfile = getHybridProfileForRecipe(recipe.slug, recipe.productSlugs || []);
+
   const recipeGalleryImages = Array.from(
     new Set(
       [
         recipe.image || '/products/superfood-mix.jpg',
+        ...hybridProfile.visualSteps.map((s) => s.image),
         ...relatedProducts.flatMap((p) =>
           Array.isArray(p.images) && p.images.length > 0 ? p.images.slice(0, 3) : [p.image]
         ),
@@ -171,9 +187,20 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
           </Link>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             <div>
-              <span className="text-xs font-bold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full">
-                {recipe.category}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full">
+                  {recipe.category}
+                </span>
+                <span className="text-xs font-bold text-[#996E18] uppercase tracking-wider bg-[#C9982A]/15 px-3 py-1 rounded-full">
+                  {hybridProfile.genre}
+                </span>
+                <a
+                  href="#hybrid-studio"
+                  className="text-xs font-extrabold text-emerald-900 bg-emerald-100 hover:bg-emerald-200 px-3 py-1 rounded-full transition-colors"
+                >
+                  Customize It Yourself ↓
+                </a>
+              </div>
               <h1 className="post-title font-heading font-extrabold text-dark mt-3">
                 {recipe.title}
               </h1>
@@ -233,7 +260,7 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
                 </div>
                 <ul className="space-y-3">
                   {recipe.ingredients.map((ingredient, i) => {
-                    const matchedProd = matchIngredientToProduct(ingredient);
+                    const matchedProd = matchIngredientToProduct(ingredient, products);
                     return (
                       <li key={i} className="flex items-start justify-between gap-3 bg-white rounded-xl p-4 border border-gray-100 shadow-2xs">
                         <div className="flex items-start gap-3">
@@ -307,6 +334,14 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
               </div>
             </div>
           </div>
+
+          <div id="hybrid-studio">
+            <RecipeHybridStudio
+              profile={hybridProfile}
+              recipe={recipe}
+              sourceVideoAnalysis={hybridProfile.productSlug === 'pumpkin-powder' ? PUMPKIN_VIDEO_ANALYSIS : null}
+            />
+          </div>
         </div>
       </section>
 
@@ -326,7 +361,15 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
                 author: {
                   '@type': 'Organization',
                   '@id': `${baseUrl}/#organization`,
-                  name: 'NaturesMud',
+                  name: 'NatureMud',
+                  founder: {
+                    '@type': 'Person',
+                    '@id': `${baseUrl}/#founder`,
+                    name: siteConfig.founder.name,
+                    alternateName: siteConfig.founder.alternateNames,
+                    jobTitle: siteConfig.founder.role,
+                    url: siteConfig.founder.profileUrl,
+                  },
                 },
                 prepTime: `PT${recipe.prepTime}M`,
                 cookTime: `PT${recipe.cookTime}M`,

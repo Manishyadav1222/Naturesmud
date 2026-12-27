@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../middlewares/auth';
 import { requireMinRole } from '../middlewares/rbac';
 import { laravelDb } from '../services/laravelDb';
+import { triggerStorefrontRevalidate } from '../services/revalidate.service';
 
 const router = Router();
 
@@ -96,6 +97,7 @@ router.get('/:id', requireMinRole('VIEWER'), async (req, res, next) => {
 router.post('/', requireMinRole('CONTENT_MANAGER'), async (req, res, next) => {
   try {
     const recipe = await laravelDb.createRecipe(req.body);
+    void triggerStorefrontRevalidate({ resource: 'recipes', slug: recipe?.slug });
     res.status(201).json({ data: recipe });
   } catch (err: any) {
     if (err.message?.includes('duplicate') || err.code === 'ER_DUP_ENTRY') {
@@ -112,6 +114,7 @@ router.put('/:id', requireMinRole('CONTENT_MANAGER'), async (req, res, next) => 
     if (!result) {
       return res.status(404).json({ message: 'Recipe not found' });
     }
+    void triggerStorefrontRevalidate({ resource: 'recipes', slug: result?.slug });
     res.json({ data: result });
   } catch (err: any) {
     if (err.message?.includes('duplicate slug') || err.message?.includes('ER_DUP_ENTRY')) {
@@ -128,6 +131,7 @@ router.delete('/:id', requireMinRole('ADMIN'), async (req, res, next) => {
     if (!result) {
       return res.status(404).json({ message: 'Recipe not found' });
     }
+    void triggerStorefrontRevalidate({ resource: 'recipes' });
     res.json({ data: { success: true } });
   } catch (err) {
     next(err);

@@ -41,10 +41,10 @@ export default function CartDrawer() {
             aria-label="Shopping cart"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-[#5a0b0b] via-[#7f1d1d] to-[#1a3826] text-white">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-[#1a3826] text-white">
               <div>
                 <h2 className="font-heading font-bold text-lg flex items-center gap-2">
-                  <ShoppingBag className="w-5 h-5 text-amber-300" /> Your Dashain Cart
+                  <ShoppingBag className="w-5 h-5 text-amber-300" /> Your Cart
                 </h2>
                 <p className="text-[11px] text-amber-200 font-semibold">
                   🎉 Free Delivery &gt; Rs. 3,000 · Free Pink Salt &gt; Rs. 5,000+
@@ -59,36 +59,36 @@ export default function CartDrawer() {
               </button>
             </div>
 
-            {/* 2-Tier Dashain Milestone Progress (Free Delivery > 3,000 & Free Pink Salt > 5,000) */}
+            {/* 2-Tier Offer Progress (Free Delivery > 3,000 & Free Pink Salt > 5,000) */}
             {items.length > 0 && (
-              <div className="px-5 py-3.5 bg-gradient-to-r from-amber-50 via-red-50/60 to-amber-50 border-b border-amber-200/80 space-y-2">
-                <div className="text-xs font-bold text-[#5a0b0b]">
+              <div className="px-5 py-3.5 bg-gradient-to-r from-emerald-50/90 via-amber-50/70 to-emerald-50/90 border-b border-emerald-200/80 space-y-2">
+                <div className="text-xs font-bold text-[#143025]">
                   {!unlockedFreeShipping ? (
                     <p className="flex items-center gap-1.5">
                       <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
                       <span>
-                        Add <strong className="text-red-700">{formatPrice(remainingForFreeShipping)}</strong> more for <strong>FREE Delivery</strong> (&amp; {formatPrice(remainingForFreePinkSalt)} for Free Pink Salt)!
+                        Add <strong className="text-emerald-800">{formatPrice(remainingForFreeShipping)}</strong> more for <strong>FREE Delivery</strong> (&amp; {formatPrice(remainingForFreePinkSalt)} for Free Pink Salt)!
                       </span>
                     </p>
                   ) : !unlockedFreePinkSalt ? (
                     <p className="flex items-center gap-1.5">
                       <Gift className="w-4 h-4 text-rose-600 shrink-0" />
                       <span>
-                        ✅ <strong>FREE Delivery Unlocked!</strong> Add <strong className="text-red-700">{formatPrice(remainingForFreePinkSalt)}</strong> more for a <strong>FREE Himalayan Pink Salt (200g)</strong>!
+                        ✅ <strong>FREE Delivery Unlocked!</strong> Add <strong className="text-rose-700">{formatPrice(remainingForFreePinkSalt)}</strong> more for a <strong>FREE Himalayan Pink Salt (200g)</strong>!
                       </span>
                     </p>
                   ) : (
                     <p className="flex items-center gap-1.5 text-emerald-800">
                       <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
                       <span>
-                        🎉 <strong>All Dashain Rewards Unlocked:</strong> FREE Delivery + FREE Himalayan Pink Salt!
+                        🎉 <strong>All Offers Unlocked:</strong> FREE Delivery + FREE Himalayan Pink Salt!
                       </span>
                     </p>
                   )}
                 </div>
-                <div className="relative h-2 bg-amber-200/70 rounded-full overflow-hidden">
+                <div className="relative h-2 bg-emerald-200/70 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-[#8b1515] via-amber-500 to-emerald-600 rounded-full"
+                    className="h-full bg-gradient-to-r from-[#2D5A27] via-amber-500 to-rose-500 rounded-full"
                     animate={{ width: `${progress}%` }}
                     transition={{ duration: 0.5 }}
                   />
@@ -116,7 +116,7 @@ export default function CartDrawer() {
                     onClick={closeDrawer}
                     className="px-6 py-3 bg-primary text-white rounded-full font-semibold text-sm hover:bg-primary-dark transition-colors"
                   >
-                    Shop Dashain Offer
+                    Shop All Products
                   </Link>
                 </div>
               ) : (
@@ -201,10 +201,10 @@ export default function CartDrawer() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <span className="inline-block px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-black uppercase tracking-wider mb-0.5">
-                          🎁 Free Dashain Gift Unlocked!
+                          🎁 Free Gift Unlocked!
                         </span>
                         <p className="font-heading font-bold text-xs text-gray-900">
-                          {DASHAIN_OFFER_CONFIG.freeGiftProduct.name} ({DASHAIN_OFFER_CONFIG.freeGiftProduct.weight})
+                          {DASHAIN_OFFER_CONFIG.freeGiftProduct.name.replace('FREE GIFT: ', '')} ({DASHAIN_OFFER_CONFIG.freeGiftProduct.weight})
                         </p>
                         <div className="flex items-center gap-2 mt-1">
                           <span className="text-xs font-black text-emerald-700">FREE (Rs. 0)</span>
@@ -235,9 +235,9 @@ export default function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={closeDrawer}
-                  className="block w-full py-3.5 bg-gradient-to-r from-[#7f1d1d] via-[#991b1b] to-[#1a3826] text-white text-center rounded-full font-bold hover:brightness-110 transition-all shadow-md"
+                  className="block w-full py-3.5 bg-primary text-white text-center rounded-full font-bold hover:bg-primary-dark transition-all shadow-md"
                 >
-                  Proceed to Dashain Checkout
+                  Proceed to Checkout
                 </Link>
                 <Link
                   href="/cart"

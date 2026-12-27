@@ -104,15 +104,24 @@ export default function AdminProductCreatePage() {
     categoryId: '',
     brandId: '',
     status: 'ACTIVE',
-    unit: 'PC',
+    unit: 'G',
     weight: '',
     length: '',
     width: '',
     height: '',
     isFeatured: false,
+    isBestSeller: false,
+    isNew: true,
     isPublished: true,
     isActive: true,
     barcode: '',
+    metaTitle: '',
+    metaDescription: '',
+    metaKeywords: '',
+    ingredients: '',
+    benefits: '',
+    usageInstructions: '',
+    storageInstructions: '',
   });
 
   const canManageProducts = hasPermission(PERMISSIONS.MANAGE_PRODUCTS);
@@ -160,7 +169,15 @@ export default function AdminProductCreatePage() {
         return next;
       });
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+      setFormData(prev => {
+        const next = { ...prev, [name]: value };
+        if (name === 'status') {
+          const isAct = value === 'ACTIVE';
+          next.isActive = isAct;
+          next.isPublished = isAct;
+        }
+        return next;
+      });
     }
   };
 
@@ -259,9 +276,18 @@ export default function AdminProductCreatePage() {
           height: formData.height ? parseFloat(formData.height) : null,
         },
         isFeatured: Boolean(formData.isFeatured),
+        isBestSeller: Boolean(formData.isBestSeller),
+        isNew: Boolean(formData.isNew),
         isPublished: Boolean(formData.isPublished),
         isActive: isEffectiveActive,
         barcode: formData.barcode || null,
+        metaTitle: formData.metaTitle.trim() || null,
+        metaDescription: formData.metaDescription.trim() || null,
+        metaKeywords: formData.metaKeywords.trim() || null,
+        ingredients: formData.ingredients.trim() ? formData.ingredients.split(/\r?\n/).map((v) => v.trim()).filter(Boolean) : null,
+        benefits: formData.benefits.trim() ? formData.benefits.split(/\r?\n/).map((v) => v.trim()).filter(Boolean) : null,
+        usageInstructions: formData.usageInstructions.trim() || null,
+        storageInstructions: formData.storageInstructions.trim() || null,
         images: uploadedImages,
       };
 
@@ -350,13 +376,18 @@ export default function AdminProductCreatePage() {
                 />
               </div>
               <div>
-                <Input
-                  label="Slug"
-                  name="slug"
-                  value={formData.slug}
-                  onChange={handleInputChange}
-                  placeholder="auto-generated from name"
-                />
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <Input
+                      label="Slug"
+                      name="slug"
+                      value={formData.slug}
+                      onChange={handleInputChange}
+                      placeholder="auto-generated from name"
+                    />
+                  </div>
+                  <Button type="button" variant="outline" size="sm" onClick={generateSlug}>Auto</Button>
+                </div>
               </div>
               <div>
                 <Input
@@ -504,13 +535,14 @@ export default function AdminProductCreatePage() {
           <CardContent>
             <div className="grid gap-6 md:grid-cols-4">
               <Input
-                label="Weight (kg)"
+                label={`Weight (${formData.unit === 'G' ? 'GM' : formData.unit})`}
                 name="weight"
                 type="number"
                 step="0.01"
                 value={formData.weight}
                 onChange={handleInputChange}
-                placeholder="0.00"
+                placeholder={formData.unit === 'G' ? 'e.g. 350' : '0.00'}
+                hint="Shown live on product cards & SEO schema"
               />
               <Input
                 label="Length (cm)"
@@ -662,6 +694,85 @@ export default function AdminProductCreatePage() {
             onCropComplete={handleCropComplete}
           />
         )}
+
+        {/* SEO & Storefront Content */}
+        <Card>
+          <CardHeader>
+            <CardTitle>SEO & Product Details (Instant Google / AI Search Sync)</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="md:col-span-2">
+                <Input
+                  label="SEO Title (optional, max 60 chars)"
+                  name="metaTitle"
+                  value={formData.metaTitle}
+                  onChange={handleInputChange}
+                  placeholder="e.g. Flax Seeds 350gm Price in Nepal | Omega-3 | NaturesMud"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Textarea
+                  label="Meta Description (optional, max 155 chars)"
+                  name="metaDescription"
+                  value={formData.metaDescription}
+                  onChange={handleInputChange}
+                  rows={2}
+                  placeholder="Price, weight, purity claim, and fast Nepal delivery..."
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Input
+                  label="SEO Keywords / Nepali Names (comma-separated)"
+                  name="metaKeywords"
+                  value={formData.metaKeywords}
+                  onChange={handleInputChange}
+                  placeholder="e.g. flax seeds, alash, alsi, आलसको बिया, omega-3 nepal"
+                />
+              </div>
+              <div>
+                <Textarea
+                  label="Ingredients (one per line)"
+                  name="ingredients"
+                  value={formData.ingredients}
+                  onChange={handleInputChange}
+                  rows={3}
+                  placeholder="100% Pure Whole Flax Seeds"
+                />
+              </div>
+              <div>
+                <Textarea
+                  label="Key Benefits (one per line)"
+                  name="benefits"
+                  value={formData.benefits}
+                  onChange={handleInputChange}
+                  rows={3}
+                  placeholder="Supports heart health&#10;Promotes healthy digestion"
+                />
+              </div>
+              <div>
+                <Textarea
+                  label="Usage Instructions"
+                  name="usageInstructions"
+                  value={formData.usageInstructions}
+                  onChange={handleInputChange}
+                  rows={2}
+                  placeholder="Stir 1 tbsp freshly ground seeds into oats, dahi, or smoothies."
+                />
+              </div>
+              <div>
+                <Textarea
+                  label="Storage Instructions"
+                  name="storageInstructions"
+                  value={formData.storageInstructions}
+                  onChange={handleInputChange}
+                  rows={2}
+                  placeholder="Store tightly sealed in a cool, dry place away from sunlight."
+                />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Settings */}
         <Card>

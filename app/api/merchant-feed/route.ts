@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { products } from '@/lib/data/products';
+import { fetchLiveProducts } from '@/lib/live-catalog';
 import { PRODUCT_SEO_DOSSIERS } from '@/lib/data/product-seo-dossier';
 import { getDarazTop10Listings } from '@/lib/data/daraz-top-10';
+import { DARAZ_STORE_CONFIG, getDarazAllListings } from '@/lib/data/daraz-catalog';
 import { siteConfig } from '@/lib/site';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 function escapeXml(str: string): string {
   return String(str || '')
@@ -44,9 +48,10 @@ function normalizeUnitMeasure(weightStr: string): { measure: string; baseMeasure
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const format = (searchParams.get('format') || 'xml').toLowerCase();
-  const baseUrl = siteConfig.url || 'https://naturesmud.shop';
+  const baseUrl = siteConfig.url || 'https://naturesmud.com';
 
-  const activeProducts = products.filter((p) => p.isActive !== false && p.isPublished !== false);
+  const liveProducts = await fetchLiveProducts();
+  const activeProducts = liveProducts.filter((p) => p.isActive !== false && p.isPublished !== false);
 
   // 1. JSON Format (used by live-consistency-check.mjs & AI/shopping indexers)
   if (format === 'json') {
@@ -55,7 +60,7 @@ export async function GET(request: NextRequest) {
       const primaryImage = p.image?.startsWith('http') ? p.image : `${baseUrl}${p.image}`;
       const dossier = PRODUCT_SEO_DOSSIERS[p.slug];
       return {
-        id: `NM-${p.slug.toUpperCase()}`,
+        id: p.sku || `NM-${p.slug.toUpperCase()}`,
         slug: p.slug,
         official_label_name: officialName,
         title: officialName,
@@ -100,7 +105,7 @@ export async function GET(request: NextRequest) {
       },
       {
         headers: {
-          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
         },
       }
     );
@@ -162,12 +167,110 @@ export async function GET(request: NextRequest) {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': 'inline; filename="naturesmud-meta-catalog-feed.csv"',
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
       },
     });
   }
 
-  // 3. Daraz Nepal Brand Store Top 10 SKUs JSON & CSV
+  // 3. Daraz Nepal Brand Store Full 34-SKU Catalog JSON & CSV
+  if (format === 'daraz_all_json') {
+    const listings = getDarazAllListings();
+    return NextResponse.json(
+      {
+        brand: 'NaturesMud',
+        marketplace: 'Daraz Nepal (daraz.com.np)',
+        seller_id: DARAZ_STORE_CONFIG.sellerId,
+        short_code: DARAZ_STORE_CONFIG.shortCode,
+        store_url: DARAZ_STORE_CONFIG.storeUrl,
+        pricing_rule: '+20% above website retail price (naturesmud.com)',
+        title_rule: 'Search-first SEO titles (clean generic product keywords, no brand/filler prefix)',
+        strategy: `Complete ${listings.length}-SKU Daraz Nepal Seller Center bulk upload & SEO feed (including Dried Prunes and Amla Powder) packed at Sitapaila, Nagarjun-4, Kathmandu.`,
+        count: listings.length,
+        listings,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      }
+    );
+  }
+
+  if (format === 'daraz_all_csv') {
+    const listings = getDarazAllListings();
+    const headers = [
+      'SKUIndex',
+      'Slug',
+      'SellerSKU',
+      'SellerID',
+      'ShortCode',
+      'StoreURL',
+      'CleanProductName',
+      'NepaliNameDevanagari',
+      'DarazProductTitle',
+      'DarazCategoryPath',
+      'WebsitePriceNPR',
+      'DarazPriceNPR_Plus20Pct',
+      'CompareAtPriceNPR',
+      'NetWeight',
+      'PackingType',
+      'ShippingPackageWeightKg',
+      'PackageDimensionsCm',
+      'ShelfLife',
+      'DarazCommissionNPR',
+      'NetEstimatedPayoutNPR',
+      'EstimatedNetMarginPct',
+      'PrimaryImageURL',
+      'GalleryImageURLs',
+      'BulletHighlights',
+      'SearchKeywords',
+      'CanonicalWebsiteURL',
+      'HTMLDescription',
+    ];
+    const rows = listings.map((item) =>
+      [
+        escapeCsv(item.skuIndex),
+        escapeCsv(item.slug),
+        escapeCsv(item.sellerSku),
+        escapeCsv(item.sellerId),
+        escapeCsv(item.shortCode),
+        escapeCsv(item.storeUrl),
+        escapeCsv(item.cleanProductName),
+        escapeCsv(item.nepaliNameDevanagari),
+        escapeCsv(item.darazTitle),
+        escapeCsv(item.darazCategoryPath),
+        escapeCsv(item.websitePriceNpr),
+        escapeCsv(item.retailPriceNpr),
+        escapeCsv(item.compareAtPriceNpr),
+        escapeCsv(item.netWeight),
+        escapeCsv(item.packingType),
+        escapeCsv(item.shippingPackageWeightKg),
+        escapeCsv(item.packageDimensionsCm),
+        escapeCsv(item.shelfLife),
+        escapeCsv(item.financialBreakdown.darazCommissionNpr),
+        escapeCsv(item.financialBreakdown.netEstimatedPayoutNpr),
+        escapeCsv(`${item.financialBreakdown.estimatedNetMarginPercent}%`),
+        escapeCsv(item.primaryImageUrl),
+        escapeCsv(item.galleryImageUrls.join(' | ')),
+        escapeCsv(item.shortHighlights.join(' • ')),
+        escapeCsv(item.searchKeywords.join(', ')),
+        escapeCsv(item.canonicalStorefrontUrl),
+        escapeCsv(item.htmlDescription),
+      ].join(',')
+    );
+
+    const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    return new NextResponse(csv, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="naturesmud-daraz-all-34-sku-listings.csv"',
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+      },
+    });
+  }
+
+  // 3b. Daraz Nepal Brand Store Top 10 SKUs JSON & CSV
   if (format === 'daraz_json') {
     const listings = getDarazTop10Listings();
     return NextResponse.json(
@@ -175,13 +278,13 @@ export async function GET(request: NextRequest) {
         brand: 'NaturesMud',
         marketplace: 'Daraz Nepal (daraz.com.np)',
         strategy:
-          'Top 10 high-velocity SKUs listed on Daraz Nepal to capture marketplace brand/category searches while preserving full 32-SKU catalog exclusivity and bundles on naturesmud.shop.',
+          'Top 10 high-velocity SKUs highlighted for Daraz Nepal alongside the full 34-SKU bulk feed on naturesmud.com.',
         count: listings.length,
         listings,
       },
       {
         headers: {
-          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
         },
       }
     );
@@ -238,7 +341,7 @@ export async function GET(request: NextRequest) {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': 'inline; filename="naturesmud-daraz-top-10-listings.csv"',
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
       },
     });
   }
@@ -263,7 +366,7 @@ export async function GET(request: NextRequest) {
       const displayTitle = isMetaXml ? `${officialName} (${p.weight})` : officialName;
 
       return `    <item>
-      <g:id>${escapeXml(`NM-${p.slug.toUpperCase()}`)}</g:id>
+      <g:id>${escapeXml(p.sku || `NM-${p.slug.toUpperCase()}`)}</g:id>
       <title>${escapeXml(displayTitle)}</title>
       <description>${escapeXml(p.description || p.shortDescription)}</description>
       <link>${escapeXml(`${baseUrl}/products/${p.slug}`)}</link>
@@ -309,7 +412,7 @@ ${additionalImagesXml ? additionalImagesXml + '\n' : ''}      <g:condition>new</
   <channel>
     <title>${escapeXml(feedTitle)}</title>
     <link>${escapeXml(baseUrl)}</link>
-    <description>Official first-party product feed for NaturesMud Nepal — 32 canonical single-ingredient dehydrated fruits, superfood powders, nuts, seeds, cold-pressed oils, and Himalayan salts.</description>
+    <description>Official first-party product feed for NatureMud Nepal — ${activeProducts.length} canonical single-ingredient dehydrated fruits, superfood powders, nuts, seeds, cold-pressed oils, and Himalayan salts.</description>
 ${xmlItems}
   </channel>
 </rss>`;
@@ -318,7 +421,7 @@ ${xmlItems}
     status: 200,
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
     },
   });
 }

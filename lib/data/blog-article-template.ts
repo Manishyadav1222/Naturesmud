@@ -108,11 +108,14 @@ export const PRODUCT_SLUGS = {
   datesPowder: 'dates-powder',                      
   carrotPowder: 'carrot-powder',
   beetrootPowder: 'beetroot-powder',
-  pumpkinPowder: 'pumpkin-powder',                  
+  pumpkinPowder: 'pumpkin-powder',
+  abcPowder: 'abc-powder',
   
   // Dried fruits (choking hazard whole - only as powder/puree for babies)
   driedBlueberries: 'dried-blueberries',            
-  driedCranberries: 'dried-cranberries',            
+  driedCranberries: 'dried-cranberries',
+  driedMixBerries: 'dried-mix-berries',
+  kiwiChips: 'kiwi-chips',            
   dehydratedMango: 'dehydrated-mango',              
   dehydratedApple: 'dehydrated-apple',              
   

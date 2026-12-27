@@ -16,14 +16,16 @@ Route::prefix('v1')->group(function () {
     Route::get('products', [ProductController::class, 'index']);
     Route::get('products/related/{product}', [ProductController::class, 'related']);
     Route::get('products/{product}', [ProductController::class, 'show']);
-    
-    Route::get('debug/{product}', function ($product) {
-        $model = new \App\Models\Product;
-        $result = $model->resolveRouteBinding($product);
-        return response()->json([
-            'param' => $product,
-            'result' => $result
-        ]);
+
+    // Internal cache invalidation webhook (protected by REVALIDATE_SECRET)
+    Route::post('internal/cache-clear', function (\Illuminate\Http\Request $request) {
+        $expected = (string) config('services.internal.revalidate_secret', '');
+        $provided = (string) ($request->header('x-revalidate-secret') ?: $request->bearerToken() ?: '');
+        if ($expected === '' || $provided === '' || !hash_equals($expected, $provided)) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+        \Illuminate\Support\Facades\Cache::flush();
+        return response()->json(['success' => true, 'flushed_at' => now()->toIso8601String()]);
     });
     Route::get('categories', [CategoryController::class, 'index']);
     Route::get('categories/{category}', [CategoryController::class, 'show']);

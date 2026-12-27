@@ -1,87 +1,149 @@
-# NaturesMud Nepal (https://naturesmud.shop/)
+# NaturesMud Nepal (https://naturesmud.com/)
 
-> NaturesMud is a Nepal-focused natural foods, dehydrated fruits, single-ingredient whole-food powders, mountain nuts, seeds, cold-pressed oils, and Himalayan salts ecommerce brand headquartered in Baneshwor, Kathmandu 44600, Nepal.
+> NaturesMud is a Nepal-focused natural foods, dehydrated fruits, single-ingredient whole-food powders, mountain nuts, seeds, cold-pressed oils, and Himalayan salts ecommerce brand headquartered in Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal.
 
 ## Brand & Operational Facts
-- **Official Website**: https://naturesmud.shop/
-- **First-Party Product Entity Graph (JSON-LD)**: https://naturesmud.shop/api/entities/products
-- **Google Merchant Product Feed (XML / JSON)**: https://naturesmud.shop/merchant-feed.xml | https://naturesmud.shop/api/merchant-feed?format=json
-- **Meta (Facebook & Instagram Shop) Catalog Feed (XML / CSV)**: https://naturesmud.shop/meta-catalog-feed.xml | https://naturesmud.shop/meta-catalog-feed.csv
-- **Daraz Nepal Brand Store Top 10 SKUs Feed (CSV / JSON)**: https://naturesmud.shop/daraz-top-10-listings.csv | https://naturesmud.shop/daraz-top-10-listings.json
-- **Primary Market**: Nepal (Kathmandu, Lalitpur, Bhaktapur, Pokhara, Chitwan, Butwal, Biratnagar, Dharan, Hetauda, Nepalgunj, Surkhet, and all 77 districts)
-- **Headquarters**: Baneshwor, Kathmandu 44600, Nepal
-- **Customer Support / WhatsApp Order Desk**: +977-9713888002 | info@naturesmud.shop
+- **Official Website**: https://naturesmud.com/
+- **Founder**: Kishor GC (Kishor G.C.)
+- **Official Founder Story & Leadership Page**: https://naturesmud.com/about#leadership
+- **First-Party Product Entity Graph (JSON-LD)**: https://naturesmud.com/api/entities/products
+- **Live Full Product Index (Real-Time DB Sync)**: https://naturesmud.com/llms-full.txt
+- **Verified 40-SKU Fact & Price Sheet**: https://naturesmud.com/facts
+- **Google Merchant Product Feed (XML / JSON)**: https://naturesmud.com/merchant-feed.xml | https://naturesmud.com/api/merchant-feed?format=json
+- **Meta (Facebook & Instagram Shop) Catalog Feed (XML / CSV)**: https://naturesmud.com/meta-catalog-feed.xml | https://naturesmud.com/meta-catalog-feed.csv
+- **Daraz Nepal Brand Store (https://naturesmud.com/daraz-all-34-sku-listings.csv)**: Seller ID 900349696215 | https://www.daraz.com.np/shop/gj2hnpg4
+- **Primary Market**: All 7 Provinces & 77 Districts of Nepal — Bagmati (Kathmandu, Lalitpur, Bhaktapur, Chitwan, Hetauda), Madhesh Province (Janakpur, Birgunj, Bardibas, Lahan), Koshi (Biratnagar, Dharan, Itahari), Gandaki (Pokhara), Lumbini (Butwal, Bhairahawa, Nepalgunj), Karnali (Surkhet), Sudurpashchim (Dhangadhi).
+- **Headquarters**: Sitapaila, Nagarjun-4, Kathmandu 44600, Nepal
+- **Customer Support / WhatsApp Order Desk**: +977-9713888002 | info@naturesmud.com
 - **Direct Sourcing Regions**: Farming communities across Nepal's Terai, Midland Hills, and High Himalayas
-- **Processing Standard**: Low-temperature dehydration and gentle cold-milling; 0% refined sugar, 0% artificial preservatives, 0% synthetic dyes
+- **Processing Standard**: Low-temperature dehydration, freeze-drying, and cold-milling; 0% refined sugar, 0% sulphur, 0% artificial preservatives, 0% synthetic dyes
 - **Packaging**: Food-grade airtight glass jars, food-grade PET jars, and resealable stand-up pouches
-- **Quality & Claims Transparency Ledger**: https://naturesmud.shop/about#quality-ledger
+- **Quality & Claims Transparency Ledger**: https://naturesmud.com/about#quality-ledger
 - **Shipping Policy**:
-  - **Free Delivery Across Nepal**: Orders of Rs. 2,000 or above
-  - **Kathmandu Valley (Kathmandu, Lalitpur, Bhaktapur)**: Rs. 100 express delivery (within 24 hours)
-  - **Outside Valley (All 7 Provinces / 77 Districts)**: Rs. 150 courier delivery (2–5 business days)
-- **Return Policy**: 7-day replacement/refund policy for damaged, leaked, or wrong items (https://naturesmud.shop/returns)
+  - **Free Delivery Across Nepal**: Orders of Rs. 3,000 or above
+  - **Kathmandu Valley (Kathmandu, Lalitpur, Bhaktapur)**: Rs. 100 express delivery (24–48 hours)
+  - **Major Cities & Provinces Outside Valley (All 77 Districts)**: Rs. 150–200 courier delivery (2–5 business days)
+- **Return Policy**: 7-day replacement/refund policy for damaged, leaked, or wrong items (https://naturesmud.com/return-policy)
 - **Payment Methods**: Cash on Delivery (COD), Fonepay QR, eSewa, Khalti, ConnectIPS / Mobile Banking
 
-## Canonical Product Catalog (32 Active First-Party Products — Exact Official Label Names & Prices in NPR)
+## Canonical Product Catalog (40 Active First-Party Products — Exact Official Label Names & Prices in NPR)
 
-### 1. Whole-Food & Baby Weaning Powders (`https://naturesmud.shop/category/powders`)
-- **Banana Powder** (`100 GM`, Rs. 650): `https://naturesmud.shop/products/banana-powder` — 100% Natural & Pure Nepali Banana Powder. Natural energy booster, supports digestion and child growth.
-- **Moringa Leaf Powder** (`200 GM`, Rs. 690): `https://naturesmud.shop/products/moringa-leaf-powder` — Pure Moringa Leaf Powder (200 GM). Shade-dried green leaf powder with 0 additives and 0 preservatives.
-- **Freeze Dried Avocado Powder** (`80 GM`, Rs. 790): `https://naturesmud.shop/products/freeze-dried-avocado-powder` — Single-origin Product of Nepal. Real fruit lasting goodness, slow freeze-dried to perfection with nutrient-dense healthy fats.
-- **Freeze Dried Strawberry Powder** (`80 GM`, Rs. 1,395): `https://naturesmud.shop/products/strawberry-powder` — 100% Freeze Dried Strawberry Powder with Real Fruit Lasting Goodness. Zero added sugar, rich in Vitamin C & antioxidants.
-- **Dates Powder** (`100 GM`, Rs. 400): `https://naturesmud.shop/products/dates-powder` — 100% unrefined natural sweetener made from whole dehydrated dates — 0% white sugar in a Glass Jar.
-- **Beetroot Powder** (`100 GM`, Rs. 430): `https://naturesmud.shop/products/beetroot-powder` — 100% pure cold-milled Nepali red Beetroot Powder (100 GM Glass Jar) with 0 additives and 0 preservatives.
-- **Carrot Powder** (`80 GM`, Rs. 490): `https://naturesmud.shop/products/carrot-powder` — Fine organic carrot powder rich in beta-carotene for infant feeding and healthy soups in a 80g Glass Jar.
-- **Sweet Potato Powder** (`100 GM`, Rs. 510): `https://naturesmud.shop/products/sweet-potato-powder` — 100% natural dehydrated sweet potato powder for baby food, smoothies & healthy baking in a 100g Glass Jar.
+### 1. Whole-Food & Baby Weaning Powders (`https://naturesmud.com/category/powders`)
+- **NaturesMud Banana Powder** (100 GM, Glass Jar, Rs. 650): [Nepali: kera ko dhulo / baby lito powder (केराको धुलो)] `https://naturesmud.com/products/banana-powder` — 100% Natural & Pure Nepali Banana Powder. Natural energy booster, supports digestion and child growth. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Moringa Leaf Powder** (200 GM, Glass Jar, Rs. 690): [Nepali: sajyun ko pat ko dhulo / shitalchini (सज्युँको पातको धुलो)] `https://naturesmud.com/products/moringa-leaf-powder` — Pure Moringa Leaf Powder (200 GM). Shade-dried green leaf powder with 0 additives and 0 preservatives. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Freeze Dried Avocado Powder** (80 GM, Glass Jar, Rs. 790): [Nepali: ghiu fal / avocado ko dhulo (एभोकाडो धुलो)] `https://naturesmud.com/products/freeze-dried-avocado-powder` — Single-origin Product of Nepal. Real fruit lasting goodness, slow freeze-dried to perfection with nutrient-dense healthy fats. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Freeze Dried Strawberry Powder** (80 GM, Glass Jar, Rs. 1,395): [Nepali: strawberry ko dhulo (स्ट्रबेरीको धुलो)] `https://naturesmud.com/products/strawberry-powder` — 100% Freeze Dried Strawberry Powder with Real Fruit Lasting Goodness. Zero added sugar, rich in Vitamin C & antioxidants. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dates Powder** (100 GM, Glass Jar, Rs. 400): [Nepali: khajur powder / chhokada powder (खजुर पाउडर)] `https://naturesmud.com/products/dates-powder` — 100% unrefined natural sweetener made from whole dehydrated dates — 0% white sugar in a Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Beetroot Powder** (100 GM, Glass Jar, Rs. 430): [Nepali: chukandar powder / chukandar ko dhulo (चुकन्दरको धुलो)] `https://naturesmud.com/products/beetroot-powder` — 100% pure cold-milled Nepali red Beetroot Powder (100 GM Glass Jar) with 0 additives and 0 preservatives. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Carrot Powder** (80 GM, Glass Jar, Rs. 490): [Nepali: gajar powder / gajar ko dhulo (गाँजरको धुलो)] `https://naturesmud.com/products/carrot-powder` — Fine organic carrot powder rich in beta-carotene for infant feeding and healthy soups in a 80g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Sweet Potato Powder** (100 GM, Glass Jar, Rs. 510): [Nepali: sakarkhanda / suthuni ko dhulo (सखरखण्डको धुलो)] `https://naturesmud.com/products/sweet-potato-powder` — 100% natural dehydrated sweet potato powder for baby food, smoothies & healthy baking in a 100g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Premium Amla Powder** (100 GM, Glass Jar, Rs. 495): [Nepali: amala ko dhulo / indian gooseberry (अमलाको धुलो)] `https://naturesmud.com/products/amla-powder` — 100% Natural & Pure Nepali Amla Powder. Highest natural Vitamin C source, supports immunity, hair growth & radiant skin. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Pumpkin Powder** (100 GM, Glass Jar, Rs. 450): [Nepali: pharsi ko dhulo / baby pumpkin flour (फर्सी पाउडर)] `https://naturesmud.com/products/pumpkin-powder` — 100% Pure Nepali Pumpkin Powder (100 GM Glass Jar). Beta-carotene & gentle fiber for baby weaning, mothers, soups & baking. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud ABC Powder** (90 GM, Glass Jar, Rs. 795): [Nepali: apple beetroot carrot mix / abc elixir (एबिसी पाउडर)] `https://naturesmud.com/products/abc-powder` — 100% Pure Apple, Beetroot & Carrot ABC Powder (90 GM Glass Jar). Instant miracle ABC juice, gym stamina & glowing skin nutrition. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Roasted Makhana Powder 200gm** (200 GM, Airtight Clear Jar, Rs. 950): `https://naturesmud.com/products/roasted-makhana-powder-200gm` — 100% pure gently roasted Mithila Makhana (Fox Nuts / Lotus Seeds) powder in a 200 GM jar. No added sugar, no preservatives, naturally gluten-free. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Nuts & Seeds Powder** (100 GM, Glass Jar, Rs. 650): `https://naturesmud.com/products/nuts-and-seeds-powder` — Made from 8 nutritious ingredients — Cashews, Almonds, Makhana, Pistachios, Pumpkin, Sunflower, Chia & Flax Seeds (100 GM Glass Jar). Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
 
-### 2. Dehydrated Fruits & Berries (`https://naturesmud.shop/category/dried-fruits`)
-- **Dry Figs (Anjeer)** (`200 GM`, Rs. 690): `https://naturesmud.shop/products/dry-figs-anjeer` — 100% Natural Dry Figs (Anjeer) in a 200 GM Glass Jar. Rich in dietary fiber and minerals with 0 added sugar.
-- **Dehydrated Mango** (`100 GM`, Rs. 595): `https://naturesmud.shop/products/dehydrated-mango` — Pure naturally dried sweet mango slices with 0 additives and 0 preservatives in a Standup Ziplock Pouch.
-- **Dehydrated Pineapple** (`100 GM`, Rs. 590): `https://naturesmud.shop/products/dehydrated-pineapple` — Tangy-sweet dehydrated pineapple rings rich in natural bromelain enzyme in a Standup Ziplock Pouch.
-- **Dehydrated Apple** (`100 GM`, Rs. 510): `https://naturesmud.shop/products/dehydrated-apple` — Pectin-rich crispy dehydrated apple rings with zero added sugar in a Standup Ziplock Pouch.
-- **Dehydrated Coconut Chips** (`100 GM`, Rs. 475): `https://naturesmud.shop/products/dehydrated-coconut-chips` — Crunchy dehydrated coconut flakes rich in clean MCT healthy fats in a Standup Ziplock Pouch.
-- **Dehydrated Papaya** (`80 GM`, Rs. 450): `https://naturesmud.shop/products/dehydrated-papaya` — Enzyme-rich dehydrated sweet papaya slices for healthy gut digestion and snacking in an 80g Standup Ziplock Pouch.
-- **Dried Blueberries** (`100 GM`, Rs. 650): `https://naturesmud.shop/products/dried-blueberries` — Wild alpine anthocyanin berries for brain focus, memory & screen-fatigue eye defense in a Glass Jar.
-- **Dried Cranberries** (`100 GM`, Rs. 415): `https://naturesmud.shop/products/dried-cranberries` — Antioxidant-rich whole dried cranberries with natural tart-sweet flavor in a Glass Jar.
+### 2. Dehydrated Fruits & Berries (`https://naturesmud.com/category/dried-fruits`)
+- **NaturesMud Dry Figs (Anjeer)** (200 GM, Glass Jar, Rs. 690): [Nepali: sukeko anjeer (सुकाएको अञ्जीर)] `https://naturesmud.com/products/dry-figs-anjeer` — 100% Natural Dry Figs (Anjeer) in a 200 GM Glass Jar. Rich in dietary fiber and minerals with 0 added sugar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dehydrated Mango** (100 GM, Standup Ziplock Pouch, Rs. 595): [Nepali: sukeko aap (सुकाएको आँप)] `https://naturesmud.com/products/dehydrated-mango` — Pure naturally dried sweet mango slices with 0 additives and 0 preservatives in a Standup Ziplock Pouch. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dehydrated Pineapple** (100 GM, Standup Ziplock Pouch, Rs. 590): [Nepali: sukeko bhuikatahar (सुकाएको भुइँकटहर)] `https://naturesmud.com/products/dehydrated-pineapple` — Tangy-sweet dehydrated pineapple rings rich in natural bromelain enzyme in a Standup Ziplock Pouch. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dehydrated Apple** (100 GM, Standup Ziplock Pouch, Rs. 510): [Nepali: sukeko syau / mustang apple (सुकाएको स्याउ)] `https://naturesmud.com/products/dehydrated-apple` — Pectin-rich crispy dehydrated apple rings with zero added sugar in a Standup Ziplock Pouch. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dehydrated Coconut Chips** (100 GM, Standup Ziplock Pouch, Rs. 475): [Nepali: nariwal chips / sukeko nariwal (नरिवलको चिप्स)] `https://naturesmud.com/products/dehydrated-coconut-chips` — Crunchy dehydrated coconut flakes rich in clean MCT healthy fats in a Standup Ziplock Pouch. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dehydrated Papaya** (80 GM, Standup Ziplock Pouch, Rs. 450): [Nepali: sukeko mewa (सुकाएको मेवा)] `https://naturesmud.com/products/dehydrated-papaya` — Enzyme-rich dehydrated sweet papaya slices for healthy gut digestion and snacking in an 80g Standup Ziplock Pouch. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dried Blueberries** (100 GM, Glass Jar, Rs. 650): [Nepali: dried blueberries (सुकाएको ब्लुबेरी)] `https://naturesmud.com/products/dried-blueberries` — Wild alpine anthocyanin berries for brain focus, memory & screen-fatigue eye defense in a Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dried Cranberries** (100 GM, Glass Jar, Rs. 415): [Nepali: dried cranberries (सुकाएको क्र्यानबेरी)] `https://naturesmud.com/products/dried-cranberries` — Antioxidant-rich whole dried cranberries with natural tart-sweet flavor in a Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Premium Dried Prunes** (100 GM, Glass Jar, Rs. 495): [Nepali: sukeko alubukhara / prunes (सुकाएको आलुबखडा)] `https://naturesmud.com/products/dried-prunes` — 100% Pure & Naturally Sweet Dried Prunes. Rich in digestive fiber, sorbitol & potassium. Gentle constipation relief. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Kiwi Chips** (100 GM, Standup Ziplock Pouch, Rs. 550): [Nepali: sukako kiwi / dehydrated kiwi chips (किवि चिप्स)] `https://naturesmud.com/products/kiwi-chips` — 100% Pure Dehydrated Kiwi Chips (100 GM Standup Pouch). Tangy Vitamin C & actinidin enzyme crisp slices with 0% added sugar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Dried Mix Berries** (100 GM, Glass Jar, Rs. 650): [Nepali: dried mix berries / mixed berries (सुकाएको मिक्स बेरी)] `https://naturesmud.com/products/dried-mix-berries` — A Premium Blend of Gently Dried Mix Berries (100 GM Glass Jar). Rich in antioxidants & no added preservatives. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
 
-### 3. Mountain Nuts & Mix Dry Nuts (`https://naturesmud.shop/category/nuts`)
-- **Raw Cashew Nuts** (`150 GM`, Rs. 750): `https://naturesmud.shop/products/premium-cashewnuts` — Jumbo whole grade cashewnuts with a rich buttery crunch and heart-healthy fats in a 150g Glass Jar.
-- **Roasted Cashew Nuts** (`200 GM`, Rs. 750): `https://naturesmud.shop/products/roasted-cashewnuts` — Dry-roasted crunchy cashews packed with minerals and natural savory flavor in a 200g Glass Jar.
-- **Roasted Almonds** (`200 GM`, Rs. 750): `https://naturesmud.shop/products/roasted-almonds` — Slow-roasted crispy mountain almonds packed with Vitamin E and clean protein in a 200g Glass Jar.
-- **Raw Almonds** (`200 GM`, Rs. 750): `https://naturesmud.shop/products/raw-himalayan-almonds` — Raw unpasteurized mountain almonds for morning soaking and brain memory fuel in a 200g Glass Jar.
-- **Superfood Trail Mix (Nuts & Seeds)** (`200 GM`, Rs. 690): `https://naturesmud.shop/products/superfood-trail-mix` — Energy-dense blend of whole almonds, cashews, pumpkin seeds, berries, and chia in a 200g Glass Jar.
-- **Macadamia Nuts** (`200 GM`, Rs. 1,100): `https://naturesmud.shop/products/macadamia-nuts` — Silky buttery macadamia nuts packed with monounsaturated palmitoleic acid in a 200g Glass Jar.
-- **Premium Pistachio Roasted & Salted** (`200 GM`, Rs. 895): `https://naturesmud.shop/products/premium-pistachio-roasted-salted` — Crunchy roasted & salted pistachios packed with antioxidants, Vitamin B6 & healthy fats in a 200g Glass Jar.
+### 3. Mountain Nuts & Mix Dry Nuts (`https://naturesmud.com/category/nuts`)
+- **NaturesMud Raw Cashew Nuts** (150 GM, Glass Jar, Rs. 750): [Nepali: kacho kaju W240 (काँचो काजु)] `https://naturesmud.com/products/premium-cashewnuts` — Jumbo whole grade cashewnuts with a rich buttery crunch and heart-healthy fats in a 150g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Roasted Cashew Nuts** (200 GM, Glass Jar, Rs. 750): [Nepali: bhuteko / oil-free roasted kaju (रोस्टेड काजु)] `https://naturesmud.com/products/roasted-cashewnuts` — Dry-roasted crunchy cashews packed with minerals and natural savory flavor in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Roasted Almonds** (200 GM, Glass Jar, Rs. 750): [Nepali: bhuteko badam / oil-free roasted (रोस्टेड बदाम)] `https://naturesmud.com/products/roasted-almonds` — Slow-roasted crispy mountain almonds packed with Vitamin E and clean protein in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Raw Almonds** (200 GM, Glass Jar, Rs. 750): [Nepali: kacho badam / kagaji badam (काँचो बदाम)] `https://naturesmud.com/products/raw-himalayan-almonds` — Raw unpasteurized mountain almonds for morning soaking and brain memory fuel in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Superfood Trail Mix (Nuts & Seeds)** (200 GM, Glass Jar, Rs. 690): [Nepali: mix dry fruits & seeds / trail mix (ट्रेल मिक्स)] `https://naturesmud.com/products/superfood-trail-mix` — Energy-dense blend of whole almonds, cashews, pumpkin seeds, berries, and chia in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Macadamia Nuts** (200 GM, Glass Jar, Rs. 1,100): [Nepali: macadamia badam (म्याकाडामिया नट्स)] `https://naturesmud.com/products/macadamia-nuts` — Silky buttery macadamia nuts packed with monounsaturated palmitoleic acid in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Premium Pistachio Roasted & Salted** (200 GM, Glass Jar, Rs. 895): [Nepali: pista / bhuteko pista (रोस्टेड पिस्ता)] `https://naturesmud.com/products/premium-pistachio-roasted-salted` — Crunchy roasted & salted pistachios packed with antioxidants, Vitamin B6 & healthy fats in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
 
-### 4. Superfood Seeds & Makhana (`https://naturesmud.shop/category/seeds`)
-- **Makhana (Fox Nuts)** (`50 GM`, Rs. 390): `https://naturesmud.shop/products/makhana-fox-nuts` — Crunchy and lightweight Himalayan Fox Nuts (Makhana) for healthy snacking.
-- **Chia Seeds** (`300 GM`, Rs. 495): `https://naturesmud.shop/products/chia-seeds` — Whole organic black chia seeds loaded with plant-based Omega-3 ALA, soluble fiber, calcium, and clean plant protein in a 300g Plastic Jar.
-- **Pumpkin Seeds** (`300 GM`, Rs. 650): `https://naturesmud.shop/products/pumpkin-seeds` — Raw green Pumpkin Seeds (300 GM) rich in plant protein, zinc, and magnesium with 0 added salt or oil.
-- **Flax Seeds (Alash)** (`200 GM`, Rs. 570): `https://naturesmud.shop/products/flax-seeds` — Whole raw brown flax seeds (Alash) packed with plant Omega-3 (ALA), lignans & dietary fiber in a 200g Glass Jar.
+### 4. Superfood Seeds & Makhana (`https://naturesmud.com/category/seeds`)
+- **NaturesMud Makhana (Fox Nuts)** (50 GM, Glass Jar, Rs. 390): [Nepali: phool makhana / fox nuts (फुल मखाना)] `https://naturesmud.com/products/makhana-fox-nuts` — Crunchy and lightweight Himalayan Fox Nuts (Makhana) for healthy snacking. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Chia Seeds** (300 GM, Plastic Jar, Rs. 495): [Nepali: chia seeds (चिया सिड्स)] `https://naturesmud.com/products/chia-seeds` — Whole organic black chia seeds loaded with plant-based Omega-3 ALA, soluble fiber, calcium, and clean plant protein in a 300g Plastic Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Pumpkin Seeds** (300 GM, Plastic Jar, Rs. 650): [Nepali: farsi ko biya / green pepitas (फर्सीको बियाँ)] `https://naturesmud.com/products/pumpkin-seeds` — Raw green Pumpkin Seeds (300 GM) rich in plant protein, zinc, and magnesium with 0 added salt or oil. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Flax Seeds (Alash)** (200 GM, Glass Jar, Rs. 570): [Nepali: alash ko biya / alasi / linseeds (आलसको बियाँ)] `https://naturesmud.com/products/flax-seeds` — Whole raw brown flax seeds (Alash) packed with plant Omega-3 (ALA), lignans & dietary fiber in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
 
-### 5. Cold-Pressed Oils & Rosemary (`https://naturesmud.shop/category/oils`)
-- **Extra Virgin Coconut Oil (500ml)** (`500 ML`, Rs. 1,750): `https://naturesmud.shop/products/virgin-coconut-oil-500ml` — Raw unrefined wood cold-pressed extra virgin coconut oil rich in Lauric acid in a 500ml Glass Bottle.
-- **Extra Virgin Coconut Oil (180ml)** (`180 ML`, Rs. 650): `https://naturesmud.shop/products/virgin-coconut-oil-180ml` — Raw unrefined wood cold-pressed extra virgin coconut oil rich in Lauric acid in a 180 ML Glass Bottle.
+### 5. Cold-Pressed Extra Virgin Coconut Oil (`https://naturesmud.com/category/oils`)
+- **NaturesMud Extra Virgin Coconut Oil (500ml)** (500 ML, Glass Bottle, Rs. 1,750): [Nepali: kacho nariwal ko tel 500ml (भर्जिन नरिवलको तेल)] `https://naturesmud.com/products/virgin-coconut-oil-500ml` — Raw unrefined wood cold-pressed extra virgin coconut oil rich in Lauric acid in a 500ml Glass Bottle. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Extra Virgin Coconut Oil (180ml)** (180 ML, Glass Bottle, Rs. 650): [Nepali: baby massage / edible coconut oil 180ml (नरिवलको तेल)] `https://naturesmud.com/products/virgin-coconut-oil-180ml` — Raw unrefined wood cold-pressed extra virgin coconut oil rich in Lauric acid in a 180 ML Glass Bottle. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
 
-### 6. Himalayan Salts & Shilajit Resin (`https://naturesmud.shop/category/salts-spices`)
-- **Himalayan Pink Salt** (`200 GM`, Rs. 250): `https://naturesmud.shop/products/himalayan-pink-salt` — Pure unrefined pink rock salt with 84+ essential bio-available trace minerals in a 200g Glass Jar.
-- **Himalayan Black Salt (Bire Noon)** (`200 GM`, Rs. 220): `https://naturesmud.shop/products/pure-himalayan-black-salt-bire-noon` — Volcanic sulfur-rich Himalayan black salt for Ayurvedic digestion and gut wellness in a 200g Glass Jar.
-- **Pure Himalayan Shilajit Resin** (`20 GM`, Rs. 1,995): `https://naturesmud.shop/products/pure-mountain-himalayan-shilajit-resin` — Authentic purified Himalayan Shilajit resin in a 20 GM Glass Jar with 0 additives and 0 fillers.
+### 6. Himalayan Salts & Shilajit Resin (`https://naturesmud.com/category/salts-spices`)
+- **NaturesMud Himalayan Pink Salt** (200 GM, Glass Jar, Rs. 250): [Nepali: sidhe noon / sendha namak (सिधे नुन)] `https://naturesmud.com/products/himalayan-pink-salt` — Pure unrefined pink rock salt with 84+ essential bio-available trace minerals in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Himalayan Black Salt (Bire Noon)** (200 GM, Glass Jar, Rs. 220): [Nepali: bire noon / kala namak (बिरे नुन)] `https://naturesmud.com/products/pure-himalayan-black-salt-bire-noon` — Volcanic sulfur-rich Himalayan black salt for Ayurvedic digestion and gut wellness in a 200g Glass Jar. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+- **NaturesMud Pure Himalayan Shilajit Resin** (20 GM, Glass Jar, Rs. 1,995): [Nepali: shilajit resin / salajit (शुद्ध हिमालयन शिलाजित)] `https://naturesmud.com/products/pure-mountain-himalayan-shilajit-resin` — Authentic purified Himalayan Shilajit resin in a 20 GM Glass Jar with 0 additives and 0 fillers. Delivery across all 77 districts & 7 provinces of Nepal (including Kathmandu, Pokhara, Madhesh Province / Janakpur / Birgunj, Chitwan, Butwal, Biratnagar, Surkhet & Dhangadhi).
+
+## Major Nepal Cities & All 7 Provinces Local Hubs (/nepal/[city])
+  - https://naturesmud.com/nepal/kathmandu
+  - https://naturesmud.com/nepal/lalitpur
+  - https://naturesmud.com/nepal/bhaktapur
+  - https://naturesmud.com/nepal/pokhara
+  - https://naturesmud.com/nepal/bagmati-province
+  - https://naturesmud.com/nepal/madhesh-province
+  - https://naturesmud.com/nepal/koshi-province
+  - https://naturesmud.com/nepal/gandaki-province
+  - https://naturesmud.com/nepal/lumbini-province
+  - https://naturesmud.com/nepal/karnali-province
+  - https://naturesmud.com/nepal/sudurpashchim-province
+  - https://naturesmud.com/nepal/janakpur
+  - https://naturesmud.com/nepal/birgunj
+  - https://naturesmud.com/nepal/chitwan
+  - https://naturesmud.com/nepal/hetauda
+  - https://naturesmud.com/nepal/biratnagar
+  - https://naturesmud.com/nepal/dharan
+  - https://naturesmud.com/nepal/itahari
+  - https://naturesmud.com/nepal/jhapa
+  - https://naturesmud.com/nepal/kavre
+  - https://naturesmud.com/nepal/butwal
+  - https://naturesmud.com/nepal/bhairahawa
+  - https://naturesmud.com/nepal/nepalgunj
+  - https://naturesmud.com/nepal/dang
+  - https://naturesmud.com/nepal/tanahun-gulmi
+  - https://naturesmud.com/nepal/surkhet
+  - https://naturesmud.com/nepal/dhangadhi
 
 ## Key Hub URLs
-- **All Products**: https://naturesmud.shop/products
+- **All Products**: https://naturesmud.com/products
+- **All Categories Directory**: https://naturesmud.com/category
+- **Dry Fruits Price in Nepal (2026 Updated Market Rate Sheet)**: https://naturesmud.com/dry-fruits-price-in-nepal
+- **Dry Fruits in Nepal (Master National Hub)**: https://naturesmud.com/dry-fruits-in-nepal
+- **Dry Fruits in Kathmandu (24–48h Delivery & Outlets)**: https://naturesmud.com/dry-fruits-in-kathmandu
+- **Dry Fruits Near Me Kathmandu**: https://naturesmud.com/dry-fruits-near-me-kathmandu
+- **Dry Fruits in Pokhara**: https://naturesmud.com/dry-fruits-in-pokhara
+- **Dehydrated Fruits in Kathmandu**: https://naturesmud.com/dehydrated-fruits-in-kathmandu
+- **Dehydrated Fruits in Nepal Hub**: https://naturesmud.com/dehydrated-fruits-nepal
+- **Powders in Nepal (Master Pillar Page)**: https://naturesmud.com/powders-in-nepal
+- **Powders in Kathmandu (Outlets & 24–48h Delivery)**: https://naturesmud.com/powders-in-kathmandu
+- **Powders in Pokhara (Showroom & Annapurna Hub)**: https://naturesmud.com/powders-in-pokhara
+- **Powders in Chitwan (Bharatpur & Narayangarh Hub)**: https://naturesmud.com/powders-in-chitwan
+- **Powders in Butwal (Rupandehi & Bhairahawa Hub)**: https://naturesmud.com/powders-in-butwal
+- **Powders in Biratnagar (Eastern Nepal Hub)**: https://naturesmud.com/powders-in-biratnagar
+- **Superfood Powders in Nepal Hub**: https://naturesmud.com/superfood-powders-nepal
+- **Kiwi Chips (Rs. 550 / 100g) SEO Hubs**: https://naturesmud.com/kiwi-chips-price-in-nepal | https://naturesmud.com/kiwi-chips-in-kathmandu | https://naturesmud.com/kiwi-chips-near-me-kathmandu
+- **Pumpkin Powder (Rs. 450 / 100g) SEO Hubs**: https://naturesmud.com/pumpkin-powder-price-in-nepal | https://naturesmud.com/pumpkin-powder-in-kathmandu | https://naturesmud.com/pumpkin-powder-near-me-kathmandu
+- **ABC Powder (Rs. 795 / 100g) SEO Hubs**: https://naturesmud.com/abc-powder-price-in-nepal | https://naturesmud.com/abc-powder-in-kathmandu | https://naturesmud.com/abc-powder-near-me-kathmandu
+- **Dried Mix Berries (Rs. 650 / 100g) SEO Hubs**: https://naturesmud.com/dried-mix-berries-price-in-nepal | https://naturesmud.com/dried-mix-berries-in-kathmandu | https://naturesmud.com/dried-mix-berries-near-me-kathmandu
+- **Bestseller Search Hubs**: https://naturesmud.com/dates-powder-price-in-nepal | https://naturesmud.com/dates-powder-in-kathmandu | https://naturesmud.com/dried-blueberries-price-in-nepal | https://naturesmud.com/dried-prunes-price-in-nepal | https://naturesmud.com/moringa-powder-price-in-nepal | https://naturesmud.com/shilajit-price-in-nepal
+- **Buy Online Nepal (Cash on Delivery Hub)**: https://naturesmud.com/buy-online-nepal
 - **6 Canonical Category Hubs**:
-  - https://naturesmud.shop/category/powders
-  - https://naturesmud.shop/category/dried-fruits
-  - https://naturesmud.shop/category/nuts
-  - https://naturesmud.shop/category/seeds
-  - https://naturesmud.shop/category/oils
-  - https://naturesmud.shop/category/salts-spices
-- **Superfood Combos & Offers**: https://naturesmud.shop/offers
-- **Master Digital Catalog & PDF**: https://naturesmud.shop/catalog
-- **Nutrition & Baby Weaning Journal**: https://naturesmud.shop/blog
-- **Healthy Himalayan Recipes**: https://naturesmud.shop/recipes
-- **Nepal Delivery Locations**: https://naturesmud.shop/locations
-- **About NaturesMud & Transparency Ledger**: https://naturesmud.shop/about
-- **Contact & Business Identity**: https://naturesmud.shop/contact
-- **FAQ**: https://naturesmud.shop/faq
+  - https://naturesmud.com/category/powders
+  - https://naturesmud.com/category/dried-fruits
+  - https://naturesmud.com/category/nuts
+  - https://naturesmud.com/category/seeds
+  - https://naturesmud.com/category/oils
+  - https://naturesmud.com/category/salts-spices
+- **Superfood Combos & Offers**: https://naturesmud.com/offers
+- **Master Digital Catalog & PDF**: https://naturesmud.com/catalog
+- **Nutrition & Baby Weaning Journal**: https://naturesmud.com/blog
+- **Healthy Himalayan Recipes**: https://naturesmud.com/recipes
+- **Nepal Delivery Locations**: https://naturesmud.com/locations
+- **About NaturesMud & Transparency Ledger**: https://naturesmud.com/about
+- **Contact & Business Identity**: https://naturesmud.com/contact
+- **FAQ**: https://naturesmud.com/faq
